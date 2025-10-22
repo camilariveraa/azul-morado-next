@@ -17,15 +17,14 @@ export const Hero = () => {
           {/* Left content */}
           <div className="text-center lg:text-left space-y-8 animate-fade-in">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              Forma parte de la{" "}
+              Construye el futuro de{" "}
               <span className="bg-gradient-primary bg-clip-text text-transparent">
-                NEXT generation
-              </span>{" "}
-              de LATAM
+                Latinoamérica
+              </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
-              Programa intensivo de 8 semanas en IA + Emprendimiento para jóvenes de 13–18 años.
+              Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
