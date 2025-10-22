@@ -1,4 +1,4 @@
-import { Hero } from "@/components/Hero";
+import { Hero3D } from "@/components/Hero3D";
 import { WhatIsNext } from "@/components/WhatIsNext";
 import { ProgramCards } from "@/components/ProgramCards";
 import { Journey } from "@/components/Journey";
@@ -11,7 +11,7 @@ import { Footer } from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Hero />
+      <Hero3D />
       <WhatIsNext />
       <ProgramCards />
       <Journey />
