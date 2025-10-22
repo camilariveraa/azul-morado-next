@@ -65,7 +65,7 @@ export const Footer = () => {
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
                 aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="w-5 h-5" strokeWidth={1.5} />
               </a>
               <a
                 href="https://linkedin.com"
@@ -74,7 +74,7 @@ export const Footer = () => {
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-5 h-5" strokeWidth={1.5} />
               </a>
               <a
                 href="https://tiktok.com"
@@ -83,7 +83,7 @@ export const Footer = () => {
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
                 aria-label="TikTok"
               >
-                <Music className="w-5 h-5" />
+                <Music className="w-5 h-5" strokeWidth={1.5} />
               </a>
             </div>
           </div>

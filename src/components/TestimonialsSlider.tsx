@@ -80,7 +80,7 @@ export const TestimonialsSlider = () => {
                 onClick={prev}
                 className="rounded-full border-accent/50 hover:border-accent hover:bg-accent/10"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
               </Button>
               
               <Button
@@ -89,7 +89,7 @@ export const TestimonialsSlider = () => {
                 onClick={next}
                 className="rounded-full border-accent/50 hover:border-accent hover:bg-accent/10"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
               </Button>
             </div>
             

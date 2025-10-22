@@ -46,7 +46,7 @@ export const ProgramCards = () => {
               
               <div className="relative space-y-6">
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${program.gradient} flex items-center justify-center shadow-lg`}>
-                  <program.icon className="w-8 h-8 text-white" />
+                  <program.icon className="w-8 h-8 text-white" strokeWidth={1.5} />
                 </div>
                 
                 <div className="space-y-3">

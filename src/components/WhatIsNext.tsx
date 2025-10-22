@@ -43,7 +43,7 @@ export const WhatIsNext = () => {
               
               <div className="relative space-y-4">
                 <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center">
-                  <feature.icon className="w-7 h-7 text-foreground" />
+                  <feature.icon className="w-7 h-7 text-foreground" strokeWidth={1.5} />
                 </div>
                 
                 <h3 className="text-2xl font-semibold">{feature.title}</h3>

@@ -37,7 +37,7 @@ export const Journey = () => {
               >
                 {/* Icon circle */}
                 <div className="relative z-10 w-16 h-16 rounded-full bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/50 group-hover:shadow-glow-purple transition-all duration-300 group-hover:scale-110">
-                  <item.icon className="w-7 h-7 text-foreground" />
+                  <item.icon className="w-7 h-7 text-foreground" strokeWidth={1.5} />
                 </div>
                 
                 <div className="space-y-2">
@@ -61,7 +61,7 @@ export const Journey = () => {
               
               {/* Icon */}
               <div className="relative z-10 flex-shrink-0 w-14 h-14 rounded-full bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/50">
-                <item.icon className="w-6 h-6 text-foreground" />
+                <item.icon className="w-6 h-6 text-foreground" strokeWidth={1.5} />
               </div>
               
               {/* Content */}

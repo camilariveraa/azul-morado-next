@@ -36,7 +36,7 @@ export const Hero = () => {
               >
                 <a href="https://typeform.com" target="_blank" rel="noopener noreferrer">
                   Aplicar ahora
-                  <ExternalLink className="ml-2 h-5 w-5" />
+                  <ExternalLink className="ml-2 h-5 w-5" strokeWidth={1.5} />
                 </a>
               </Button>
               
@@ -46,7 +46,7 @@ export const Hero = () => {
                 className="text-lg border-accent/50 hover:border-accent hover:bg-accent/10"
                 onClick={() => setShowVideo(true)}
               >
-                <Play className="mr-2 h-5 w-5" />
+                <Play className="mr-2 h-5 w-5" strokeWidth={1.5} />
                 Ver a Andrés Bilbao
               </Button>
             </div>

@@ -73,7 +73,7 @@ export const Mentors = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-accent hover:text-secondary transition-colors"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4" strokeWidth={1.5} />
                   LinkedIn
                 </a>
               </div>
