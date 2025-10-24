@@ -1,0 +1,115 @@
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.carousel-track {
+  display: flex;
+  cursor: grab;
+  user-select: none;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 
+    0 10px 25px -5px rgba(0, 0, 0, 0.1), 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-item:hover {
+  border-color: hsl(var(--accent) / 0.6);
+  box-shadow: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.15), 
+    0 8px 16px -4px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 40px hsl(266 100% 66% / 0.3);
+  transform: translateY(-4px);
+}
+
+.carousel-item:hover::before {
+  opacity: 1;
+}
+
+.carousel-item-content {
+  text-align: left;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.carousel-indicators-container {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.carousel-indicators {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.carousel-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-indicator.active {
+  background-color: hsl(var(--accent));
+  transform: scale(1.2);
+}
+
+.carousel-indicator.inactive {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+.carousel-indicator:hover {
+  background-color: hsl(var(--accent) / 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .carousel-item {
+    padding: 1.5rem;
+  }
+  
+  .carousel-indicators-container {
+    bottom: 0.5rem;
+  }
+}

@@ -1,63 +1,77 @@
-import { Code2, Trophy, Globe } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Cpu, Target, Network } from "lucide-react";
 
-const programs = [
+const programCards = [
   {
-    icon: Code2,
-    title: "Fundamentos Tech",
-    description: "Domina IA generativa, no-code, n8n y Supabase para crear aplicaciones sin límites.",
-    gradient: "from-blue-500 to-cyan-500",
+    icon: Cpu,
+    title: "Tecnología & IA",
+    description: "Domina las herramientas más avanzadas de inteligencia artificial y automatización.",
+    weeks: "Semanas 1-2",
+    highlights: [
+      "ChatGPT, Claude, Midjourney",
+      "Automatización con IA",
+      "Análisis de datos",
+      "Prototipado rápido"
+    ]
   },
   {
-    icon: Trophy,
-    title: "Proyecto Real",
-    description: "Construye tu MVP en 8 semanas y preséntalo en el Demo Day con premios de hasta $5,000 USD.",
-    gradient: "from-purple-500 to-pink-500",
+    icon: Target,
+    title: "Validación & MVP",
+    description: "Convierte tu idea en un producto real que los usuarios realmente quieren.",
+    weeks: "Semanas 3-6",
+    highlights: [
+      "Design thinking",
+      "Herramientas no-code",
+      "Validación de mercado",
+      "Pitch perfecto"
+    ]
   },
   {
-    icon: Globe,
-    title: "Red Global",
-    description: "Únete a una comunidad de fundadores jóvenes en toda Latinoamérica y accede a mentorías exclusivas.",
-    gradient: "from-indigo-500 to-purple-500",
-  },
+    icon: Network,
+    title: "Red & Mentores",
+    description: "Accede a la red más poderosa de emprendedores jóvenes de Latinoamérica.",
+    weeks: "Todo el programa",
+    highlights: [
+      "Mentores expertos",
+      "Networking LATAM",
+      "Demo Day exclusivo",
+      "Comunidad alumni"
+    ]
+  }
 ];
 
 export const ProgramCards = () => {
   return (
-    <section className="py-20 lg:py-32 bg-muted/30">
+    <section id="program" className="py-12 lg:py-16 bg-gradient-to-b from-muted/20 via-muted/30 to-muted/20">
       <div className="container px-4">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold">
+        <div className="text-center space-y-4 mb-8">
+          <h2 className="text-6xl md:text-7xl font-semibold">
             Programa diseñado <span className="text-accent">para ti</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Tres pilares fundamentales que te convertirán en un creador tecnológico
           </p>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {programs.map((program, index) => (
-            <Card
-              key={index}
-              className="group relative p-8 bg-card border-accent/20 hover:border-accent/50 transition-all duration-300 hover:shadow-glow-purple overflow-hidden"
-            >
-              {/* Gradient background on hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${program.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
-              
-              <div className="relative space-y-6">
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${program.gradient} flex items-center justify-center shadow-lg`}>
-                  <program.icon className="w-8 h-8 text-white" strokeWidth={1.5} />
-                </div>
-                
-                <div className="space-y-3">
-                  <h3 className="text-2xl font-bold">{program.title}</h3>
+        <div className="flex justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl">
+            {programCards.map((card, index) => (
+              <div key={index} className="p-8 rounded-2xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300">
+                <div className="text-center space-y-6 h-full flex flex-col justify-center">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-primary flex items-center justify-center mx-auto">
+                    <card.icon className="w-10 h-10 text-foreground" strokeWidth={1.5} />
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-foreground">
+                    {card.title}
+                  </h3>
+                  
                   <p className="text-muted-foreground leading-relaxed">
-                    {program.description}
+                    {card.description}
                   </p>
                 </div>
               </div>
-            </Card>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

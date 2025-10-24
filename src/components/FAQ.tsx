@@ -34,13 +34,13 @@ const faqs = [
 
 export const FAQ = () => {
   return (
-    <section className="py-20 lg:py-32 bg-background">
+    <section id="faq" className="py-12 lg:py-16 bg-gradient-to-b from-muted/20 via-background to-muted/30">
       <div className="container px-4">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold">
+        <div className="text-center space-y-4 mb-8">
+          <h2 className="text-6xl md:text-7xl font-semibold">
             Preguntas <span className="text-accent">frecuentes</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Todo lo que necesitas saber sobre NEXT
           </p>
         </div>
@@ -53,10 +53,10 @@ export const FAQ = () => {
                 value={`item-${index}`}
                 className="rounded-xl border border-accent/20 bg-card px-6 data-[state=open]:border-accent/50 transition-colors"
               >
-                <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline py-6">
+                <AccordionTrigger className="text-left text-xl font-semibold hover:no-underline py-6">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">
+                <AccordionContent className="text-lg text-muted-foreground pb-6 leading-relaxed">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

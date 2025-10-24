@@ -1,16 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Instagram, Linkedin, Music } from "lucide-react";
-import { useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export const Footer = () => {
-  const [showVideo, setShowVideo] = useState(false);
 
   return (
-    <footer className="relative py-20 lg:py-32 bg-gradient-to-b from-background to-muted/50 border-t border-accent/20">
+    <footer id="footer" className="relative py-12 lg:py-16 bg-gradient-to-b from-muted/30 via-muted/50 to-muted/70">
       <div className="container px-4">
         {/* CTA Section */}
-        <div className="max-w-4xl mx-auto text-center space-y-8 mb-16">
+        <div className="max-w-4xl mx-auto text-center space-y-8 mb-8">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
             ¿Listo para construir{" "}
             <span className="bg-gradient-primary bg-clip-text text-transparent">
@@ -24,18 +21,9 @@ export const Footer = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="hero" className="text-lg" asChild>
-              <a href="https://typeform.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">
                 Aplicar ahora →
               </a>
-            </Button>
-            
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg border-accent/50 hover:border-accent hover:bg-accent/10"
-              onClick={() => setShowVideo(true)}
-            >
-              Ver video de Andrés
             </Button>
           </div>
         </div>
@@ -48,8 +36,20 @@ export const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             {/* Brand */}
             <div className="text-center md:text-left">
-              <div className="text-2xl font-bold mb-2 bg-gradient-primary bg-clip-text text-transparent">
-                NEXT
+              <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
+                <img 
+                  src="/logo.png" 
+                  alt="NEXT Logo" 
+                  className="w-32 h-32 object-contain"
+                  onError={(e) => {
+                    // Fallback si no existe el logo
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.nextElementSibling.style.display = 'flex';
+                  }}
+                />
+                <div className="w-32 h-32 rounded-lg bg-gradient-primary flex items-center justify-center" style={{display: 'none'}}>
+                  <span className="text-white font-bold text-4xl">N</span>
+                </div>
               </div>
               <p className="text-sm text-muted-foreground">
                 La próxima generación de LATAM
@@ -59,7 +59,7 @@ export const Footer = () => {
             {/* Social Links */}
             <div className="flex gap-4">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/next.fellowship"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
@@ -68,7 +68,7 @@ export const Footer = () => {
                 <Instagram className="w-5 h-5" strokeWidth={1.5} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/nextgenbuild"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
@@ -77,13 +77,15 @@ export const Footer = () => {
                 <Linkedin className="w-5 h-5" strokeWidth={1.5} />
               </a>
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@next_fellowship"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-12 h-12 rounded-full border border-accent/30 hover:border-accent flex items-center justify-center transition-colors hover:bg-accent/10"
                 aria-label="TikTok"
               >
-                <Music className="w-5 h-5" strokeWidth={1.5} />
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
               </a>
             </div>
           </div>
@@ -102,23 +104,6 @@ export const Footer = () => {
           </div>
         </div>
       </div>
-      
-      {/* Video Modal */}
-      <Dialog open={showVideo} onOpenChange={setShowVideo}>
-        <DialogContent className="max-w-4xl p-0 bg-card border-accent/30">
-          <div className="aspect-video">
-            <iframe
-              width="100%"
-              height="100%"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              title="Andrés Bilbao - NEXT"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="rounded-lg"
-            />
-          </div>
-        </DialogContent>
-      </Dialog>
     </footer>
   );
 };

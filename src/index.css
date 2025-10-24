@@ -18,40 +18,40 @@ All colors MUST be HSL.
     --popover: 223 30% 9%;
     --popover-foreground: 0 0% 100%;
 
-    /* Primary gradient: Blue → Purple */
-    --primary: 248 100% 59%;   /* #3E29FF - Electric blue */
+    /* Primary gradient: Lavanda → Cielo */
+    --primary: 252 65% 66%;   /* #8377ec - PRINCIPAL LAVANDA */
     --primary-foreground: 0 0% 100%;
     
-    --primary-end: 266 100% 66%;  /* #8E4FFF - Vibrant purple */
+    --primary-end: 211 100% 65%;  /* #489bff - PRINCIPAL CIELO */
 
-    /* Secondary purple accent */
-    --secondary: 255 56% 77%;  /* #A88CFF - Neon purple */
+    /* Secondary accent */
+    --secondary: 211 100% 65%;  /* #489bff - PRINCIPAL CIELO */
     --secondary-foreground: 0 0% 100%;
 
     /* Muted text and borders */
     --muted: 223 20% 15%;
     --muted-foreground: 0 0% 77%; /* #C5C5C7 - Light gray */
 
-    /* Accent purple glow */
-    --accent: 255 56% 77%;     /* #A88CFF */
+    /* Accent - Principal Lavanda */
+    --accent: 252 65% 66%;     /* #8377ec - PRINCIPAL LAVANDA */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 245 100% 60% / 0.3;  /* Blue translucent */
-    --input: 245 100% 60% / 0.2;
-    --ring: 255 56% 77%;
+    --border: 211 100% 65% / 0.3;  /* Cielo translucent */
+    --input: 211 100% 65% / 0.2;
+    --ring: 252 65% 66%;  /* Lavanda */
 
     --radius: 1rem;  /* Rounded corners */
 
     /* Custom gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(248 100% 59%) 0%, hsl(266 100% 66%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(252 65% 66%) 0%, hsl(211 100% 65%) 100%);
     --gradient-hero: linear-gradient(180deg, hsl(223 47% 5%) 0%, hsl(240 30% 12%) 100%);
     
     /* Glow effects */
-    --glow-purple: 0 0 40px hsl(266 100% 66% / 0.4);
-    --glow-blue: 0 0 30px hsl(248 100% 59% / 0.3);
+    --glow-purple: 0 0 40px hsl(252 65% 66% / 0.4);
+    --glow-blue: 0 0 30px hsl(211 100% 65% / 0.3);
     
     /* Smooth transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -65,6 +65,17 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1.1;
   }
 }
 
