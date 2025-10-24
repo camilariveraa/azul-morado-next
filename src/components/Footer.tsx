@@ -44,7 +44,8 @@ export const Footer = () => {
                   onError={(e) => {
                     // Fallback si no existe el logo
                     e.currentTarget.style.display = 'none';
-                    e.currentTarget.nextElementSibling.style.display = 'flex';
+                    const nextSibling = e.currentTarget.nextElementSibling as HTMLElement;
+                    if (nextSibling) nextSibling.style.display = 'flex';
                   }}
                 />
                 <div className="w-32 h-32 rounded-lg bg-gradient-primary flex items-center justify-center" style={{display: 'none'}}>
