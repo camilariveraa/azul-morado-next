@@ -10,8 +10,9 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
   return (
     <Suspense 
       fallback={
-        <div className="w-full h-full flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full border-4 border-accent/30 border-t-accent animate-spin"></div>
+        <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-background/50">
+          <span className="loader"></span>
+          <p className="text-sm text-muted-foreground">Cargando escena 3D...</p>
         </div>
       }
     >

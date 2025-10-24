@@ -98,3 +98,45 @@ All colors MUST be HSL.
 .animate-spotlight {
   animation: spotlight 2s ease .75s 1 forwards;
 }
+
+/* iOS Safe Area Support */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Touch Optimizations - Solo Mobile */
+@media (max-width: 1023px) {
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  @media (hover: none) {
+    .hover\:scale-105:hover {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Loader para Spline */
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid hsl(var(--primary));
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

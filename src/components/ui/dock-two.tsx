@@ -51,7 +51,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
           <img 
             src="/logo.png" 
             alt="NEXT Logo" 
-            className="w-32 h-32 object-contain"
+            className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain"
             onError={(e) => {
               // Fallback si no existe el logo
               e.currentTarget.style.display = 'none';
@@ -59,8 +59,8 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
               if (nextSibling) nextSibling.style.display = 'flex';
             }}
           />
-          <div className="w-32 h-32 rounded-lg bg-gradient-primary flex items-center justify-center" style={{display: 'none'}}>
-            <span className="text-white font-bold text-4xl">N</span>
+          <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg bg-gradient-primary flex items-center justify-center" style={{display: 'none'}}>
+            <span className="text-white font-bold text-xl sm:text-2xl lg:text-4xl">N</span>
           </div>
         </div>
         

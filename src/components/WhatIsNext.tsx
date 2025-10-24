@@ -22,12 +22,12 @@ export const WhatIsNext = () => {
 
   return (
     <section id="what-is-next" className="py-12 lg:py-16 bg-gradient-to-b from-background via-background to-muted/20">
-      <div className="container px-4">
+      <div className="container px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center space-y-6 mb-8">
-          <h2 className="text-6xl md:text-7xl font-semibold">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-base sm:text-lg text-muted-foreground">
             Un programa intensivo que transforma jóvenes con curiosidad en 
             <span className="text-foreground font-medium"> creadores tecnológicos</span> listos 
             para construir el futuro de LATAM.
@@ -47,8 +47,8 @@ export const WhatIsNext = () => {
                     <feature.icon className="w-6 h-6 text-foreground" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-semibold">{feature.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <h3 className="text-xl sm:text-2xl font-semibold">{feature.title}</h3>
+                    <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>

@@ -138,17 +138,17 @@ function MentorsCarousel() {
           <Carousel setApi={setApi} className="w-full">
             <CarouselContent>
               {mentorsData.map((mentor, index) => (
-                <CarouselItem className="basis-1/2 md:basis-1/3 lg:basis-1/4" key={index}>
-                  <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300 h-56">
+                <CarouselItem className="basis-full sm:basis-4/5 md:basis-1/2 lg:basis-1/3 xl:basis-1/4" key={index}>
+                  <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300 min-h-64">
                     {/* LinkedIn logo in top right corner */}
                     <a
                       href={mentor.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="absolute top-3 right-3 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+                      className="absolute top-3 right-3 w-8 h-8 sm:w-6 sm:h-6 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
                       aria-label={`LinkedIn de ${mentor.name}`}
                     >
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 sm:w-3 sm:h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                       </svg>
                     </a>
@@ -157,6 +157,7 @@ function MentorsCarousel() {
                       <img
                         src={mentor.image}
                         alt={mentor.name}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                       />
                     </div>

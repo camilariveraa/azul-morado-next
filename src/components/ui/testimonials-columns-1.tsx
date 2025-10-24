@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
 import { User } from "lucide-react";
 
@@ -14,10 +14,12 @@ export const TestimonialsColumn = (props: {
   testimonials: Testimonial[];
   duration?: number;
 }) => {
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
     <div className={props.className}>
       <motion.div
-        animate={{
+        animate={isPaused ? {} : {
           translateY: "-50%",
         }}
         transition={{
@@ -26,13 +28,17 @@ export const TestimonialsColumn = (props: {
           ease: "linear",
           repeatType: "loop",
         }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
         className="flex flex-col gap-6 pb-6 bg-background"
       >
         {[
           ...new Array(2).fill(0).map((_, index) => (
             <React.Fragment key={index}>
               {props.testimonials.map(({ text, name, role }, i) => (
-                <div className="p-10 rounded-3xl border border-border shadow-lg shadow-primary/10 max-w-xs w-full bg-card" key={i}>
+                <div className="p-10 rounded-3xl border border-border shadow-lg shadow-primary/10 max-w-sm sm:max-w-md lg:max-w-xs w-full bg-card" key={i}>
                   <div className="text-foreground">{text}</div>
                   <div className="flex items-center gap-2 mt-5">
                     <div className="h-10 w-10 rounded-full bg-gradient-primary flex items-center justify-center">

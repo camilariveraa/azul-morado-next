@@ -51,12 +51,12 @@ const journeyData = [
 export const Journey = () => {
   return (
     <section id="journey" className="py-12 lg:py-16 bg-gradient-to-b from-muted/20 via-background to-muted/20">
-      <div className="container px-4">
+      <div className="container px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-8">
-          <h2 className="text-6xl md:text-7xl font-semibold">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
             La <span className="text-accent">travesía</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             8 semanas intensivas que transformarán tu idea en realidad
           </p>
         </div>

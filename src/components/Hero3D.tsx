@@ -7,36 +7,36 @@ import { SplineScene } from "@/components/ui/splite";
 export const Hero3D = () => {
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
       {/* Remove Card wrapper to integrate with parent background */}
-      <div className="w-full min-h-screen relative overflow-hidden">
+      <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
         <Spotlight
           className="-top-40 left-0 md:left-60 md:-top-20"
           fill="#A88CFF"
         />
         
-        <div className="flex flex-col lg:flex-row h-full min-h-screen">
+        <div className="flex flex-col lg:flex-row h-full min-h-[calc(100vh-80px)] lg:min-h-screen">
           {/* Left content */}
-          <div className="flex-1 p-8 lg:p-16 relative z-10 flex flex-col justify-center">
-            <div className="max-w-2xl space-y-8 animate-fade-in">
+          <div className="flex-1 p-6 sm:p-8 lg:p-16 relative z-10 flex flex-col justify-center">
+            <div className="max-w-2xl space-y-6 sm:space-y-8 animate-fade-in">
               <div className="space-y-4">
-                <h1 className="text-6xl md:text-7xl lg:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
                   Construye el futuro de{" "}
                   <span className="bg-gradient-primary bg-clip-text text-transparent">
                     Latinoamérica
                   </span>
                 </h1>
                 
-                <p className="text-lg text-muted-foreground">
+                <p className="text-base sm:text-lg text-muted-foreground">
                   Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <Button 
                   size="lg" 
                   variant="hero"
-                  className="text-lg"
+                  className="text-base sm:text-lg min-h-12 px-6 sm:px-8"
                   asChild
                 >
                   <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">
@@ -47,17 +47,17 @@ export const Hero3D = () => {
               </div>
 
               {/* Stats or badges */}
-              <div className="flex flex-wrap gap-8 pt-8">
+              <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8">
                 <div>
-                  <div className="text-3xl font-bold text-accent">8</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">8</div>
                   <div className="text-sm text-muted-foreground">Semanas</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-accent">100%</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">100%</div>
                   <div className="text-sm text-muted-foreground">Virtual</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-accent">LATAM</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">LATAM</div>
                   <div className="text-sm text-muted-foreground">Pan-regional</div>
                 </div>
               </div>
@@ -65,7 +65,7 @@ export const Hero3D = () => {
           </div>
 
           {/* Right content - 3D Scene */}
-          <div className="flex-1 relative min-h-[500px] lg:min-h-screen">
+          <div className="flex-1 relative min-h-[400px] sm:min-h-[500px] lg:min-h-screen">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary-end/20" />
             <SplineScene 
               scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
