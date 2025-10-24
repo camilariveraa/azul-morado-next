@@ -1,180 +1,177 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  Carousel,
-  CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/shadcn-carousel";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Linkedin } from "lucide-react";
 
-// Get mentor image from public folder
+// Get mentor image from public folder - Normalize filenames
 const getMentorImage = (name: string) => {
-  return `/mentors/${name}`;
+  const normalized = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // Remove accents/tildes
+    .replace(/\s+/g, "-") // Spaces to dashes
+    .toLowerCase();
+  return `/mentors/${normalized}.jpg`;
 };
 
 const mentorsData = [
   {
     name: "Martha Hurtado",
     title: "Angel Investor & Entrepreneurship",
-    image: getMentorImage("Martha Hurtado.jpg"),
+    image: getMentorImage("Martha Hurtado"),
     linkedin: "https://linkedin.com/in/marthahurtadocarrasco"
   },
   {
     name: "Mateo Bolivar",
     title: "Founder & CEO at Contler",
-    image: getMentorImage("Mateo Bolivar.jpg"),
+    image: getMentorImage("Mateo Bolivar"),
     linkedin: "https://linkedin.com/in/mateo-bolívar"
   },
   {
     name: "Julián Otálora",
     title: "CEO of Fluxi",
-    image: getMentorImage("Julián Otálora.jpg"),
+    image: getMentorImage("Julián Otálora"),
     linkedin: "https://linkedin.com/in/julián-otálora-6764a516b"
   },
   {
     name: "Fernando Hamon",
     title: "Founding Team AISummit 2026 & Chief of Staff Colombia Tech Week",
-    image: getMentorImage("Fernando Hamón.jpg"),
+    image: getMentorImage("Fernando Hamón"),
     linkedin: "https://linkedin.com/in/fernandohamon"
   },
   {
     name: "Dylan Rosemberg",
     title: "Founder & CEO Growth Rockstar",
-    image: getMentorImage("Dylan Rosemberg.jpg"),
+    image: getMentorImage("Dylan Rosemberg"),
     linkedin: "https://linkedin.com/in/dylanrosemberg"
   },
   {
     name: "María José Echeverri",
     title: "Co-founder at Colombia Tech Week",
-    image: getMentorImage("María José Echeverri.jpg"),
+    image: getMentorImage("María José Echeverri"),
     linkedin: "https://linkedin.com/in/maria-josé-echeverri-giraldo"
   },
   {
     name: "Nicolás Cruz",
     title: "Co-founder at Colombia Tech Week & Phylo Legal",
-    image: getMentorImage("Nicolás Cruz.jpg"),
+    image: getMentorImage("Nicolás Cruz"),
     linkedin: "https://linkedin.com/in/nicolascruzf"
   },
   {
     name: "Samuel Santa",
     title: "Co-founder Camaral, Grayola & Suuper",
-    image: getMentorImage("Samuel Santa.jpg"),
+    image: getMentorImage("Samuel Santa"),
     linkedin: "https://linkedin.com/in/devsanta"
   },
   {
     name: "Nicolás Rojas",
     title: "CEO & Founder Dapta",
-    image: getMentorImage("Nicolás Rojas.jpg"),
+    image: getMentorImage("Nicolás Rojas"),
     linkedin: "https://linkedin.com/in/nicolasimagine"
   },
   {
     name: "Juan Pisco",
     title: "CEO & Co-founder Cifrato (YC W25)",
-    image: getMentorImage("Juan Pisco.jpg"),
+    image: getMentorImage("Juan Pisco"),
     linkedin: "https://linkedin.com/in/juan-pisco"
   },
   {
     name: "Juan Sebastián Henao",
     title: "Co-Founder Alter & Lab10",
-    image: getMentorImage("Juan Sebastián Henao.jpg"),
+    image: getMentorImage("Juan Sebastián Henao"),
     linkedin: "https://linkedin.com/in/juanhenaoparra"
   },
   {
     name: "Valentina Ponce de León",
     title: "Co-Founder Alter & Lab10",
-    image: getMentorImage("Valentina Ponce de León.jpg"),
+    image: getMentorImage("Valentina Ponce de León"),
     linkedin: "https://linkedin.com/in/vpdl"
   },
   {
     name: "Daniel Bilbao",
     title: "Co-founder & CEO Truora",
-    image: getMentorImage("Daniel Bilbao.jpg"),
+    image: getMentorImage("Daniel Bilbao"),
     linkedin: "https://linkedin.com/in/danielbilbao"
   },
   {
     name: "Andrés Bilbao",
     title: "Rappi Co-Founder, 30X Co-Founder, Makers Founder, Next Co-Founder & Achievers Co-Founder",
-    image: getMentorImage("Andrés Bilbao.jpg"),
+    image: getMentorImage("Andrés Bilbao"),
     linkedin: "https://linkedin.com/in/ahbilbao"
   }
 ];
 
 function MentorsCarousel() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      if (api.selectedScrollSnap() + 1 === api.scrollSnapList().length) {
-        setCurrent(0);
-        api.scrollTo(0);
-      } else {
-        api.scrollNext();
-        setCurrent(current + 1);
-      }
-    }, 2000); // Cambia cada 2 segundos para velocidad similar a testimonios
-
-    return () => clearTimeout(timer);
-  }, [api, current]);
+  const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <div className="w-full py-12 lg:py-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col gap-6">
-          <div className="text-center space-y-4">
-            <h2 className="text-6xl md:text-7xl font-semibold">
-              Aprende de los <span className="text-accent">mejores</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Mentores de las empresas más innovadoras de Latinoamérica
-            </p>
-          </div>
-          
-          <Carousel setApi={setApi} className="w-full">
-            <CarouselContent>
-              {mentorsData.map((mentor, index) => (
-                <CarouselItem className="basis-full sm:basis-4/5 md:basis-1/2 lg:basis-1/3 xl:basis-1/4" key={index}>
-                  <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300 min-h-64">
-                    {/* LinkedIn logo in top right corner */}
-                    <a
-                      href={mentor.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="absolute top-3 right-3 w-8 h-8 sm:w-6 sm:h-6 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
-                      aria-label={`LinkedIn de ${mentor.name}`}
-                    >
-                      <svg className="w-4 h-4 sm:w-3 sm:h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                      </svg>
-                    </a>
-                    
-                    <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-accent/20">
-                      <img
-                        src={mentor.image}
-                        alt={mentor.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
-                      {mentor.name}
-                    </h3>
-                    
-                    <p className="text-xs text-muted-foreground leading-tight">
-                      {mentor.title}
-                    </p>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+    <div className="w-full py-12 lg:py-24 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center space-y-4 mb-12">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
+            Aprende de los <span className="text-accent">mejores</span>
+          </h2>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Mentores de las empresas más innovadoras de Latinoamérica
+          </p>
         </div>
+
+        <div className="relative">
+          <motion.div
+            className="flex gap-6"
+            animate={isPaused ? {} : { x: ["0%", "-50%"] }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
+              repeatType: "loop",
+            }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+          >
+            {/* Duplicate array for seamless loop */}
+            {[...mentorsData, ...mentorsData].map((mentor, index) => (
+              <div key={index} className="flex-shrink-0 w-[280px] sm:w-[300px]">
+                <div className="relative group h-full p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-accent/20 hover:border-accent/50 transition-all duration-300">
+                  <a
+                    href={mentor.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute top-3 right-3 z-10 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+                    aria-label={`LinkedIn de ${mentor.name}`}
+                  >
+                    <Linkedin className="w-4 h-4 text-white" />
+                  </a>
+
+                  <div className="relative w-32 h-32 mx-auto mb-4">
+                    <img
+                      src={mentor.image}
+                      alt={mentor.name}
+                      onError={(e) => {
+                        e.currentTarget.src = "/placeholder.svg";
+                      }}
+                      loading="lazy"
+                      className="w-full h-full rounded-full object-cover border-4 border-accent/20"
+                    />
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-center mb-2 text-foreground">
+                    {mentor.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground text-center leading-snug">
+                    {mentor.title}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        <p className="text-center text-xs text-muted-foreground mt-6 opacity-60">
+          {isPaused ? "Pausado" : "Desliza o haz hover para pausar"}
+        </p>
       </div>
     </div>
   );
