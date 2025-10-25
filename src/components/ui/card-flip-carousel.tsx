@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Heart, Share, Star, Linkedin } from "lucide-react";
+import { Star, Linkedin } from "lucide-react";
 
 const CardFlipCarousel = () => {
   const mentorsData = [
@@ -90,92 +90,31 @@ const CardFlipCarousel = () => {
     },
   ];
 
-  const cards = [
-    {
-      front: "/mentors/andres-bilbao.jpg",
-      title: "Andrés Bilbao",
-      subtitle:
-        "Rappi Co-Founder, 30X Co-Founder, Makers Founder, Next Co-Founder & Achievers Co-Founder",
-      backTitle: "Mentor Details",
-      backContent:
-        "Learn from successful entrepreneurs and innovators in the tech industry.",
-      rating: 5,
-      price: "$299",
-      linkedin: "https://linkedin.com/in/ahbilbao",
-    },
-    {
-      front: "/mentors/daniel-bilbao.jpg",
-      title: "Daniel Bilbao",
-      subtitle: "Co-founder & CEO Truora",
-      backTitle: "Mentor Details",
-      backContent:
-        "Learn from successful entrepreneurs and innovators in the tech industry.",
-      rating: 5,
-      price: "$399",
-      linkedin: "https://linkedin.com/in/danielbilbao",
-    },
-    {
-      front: "/mentors/diana-carvajal.jpg",
-      title: "Diana Carvajal",
-      subtitle: "Mentor",
-      backTitle: "Mentor Details",
-      backContent:
-        "Learn from successful entrepreneurs and innovators in the tech industry.",
-      rating: 5,
-      price: "$199",
-      linkedin: "https://linkedin.com/in/diana-carvajal",
-    },
-    {
-      front: "/mentors/dylan-rosemberg.jpg",
-      title: "Dylan Rosemberg",
-      subtitle: "Founder & CEO Growth Rockstar",
-      backTitle: "Mentor Details",
-      backContent:
-        "Learn from successful entrepreneurs and innovators in the tech industry.",
-      rating: 5,
-      price: "$349",
-      linkedin: "https://linkedin.com/in/dylanrosemberg",
-    },
-    {
-      front: "/mentors/fernando-hamón.jpg",
-      title: "Fernando Hamon",
-      subtitle:
-        "Founding Team AISummit 2026 & Chief of Staff Colombia Tech Week",
-      backTitle: "Mentor Details",
-      backContent:
-        "Learn from successful entrepreneurs and innovators in the tech industry.",
-      rating: 5,
-      price: "$249",
-      linkedin: "https://linkedin.com/in/fernandohamon",
-    },
-  ];
+  const cards = mentorsData.map((mentor) => ({
+    front: mentor.image,
+    title: mentor.name,
+    subtitle: mentor.title,
+    backTitle: "Mentor Details",
+    backContent:
+      "Learn from successful entrepreneurs and innovators in the tech industry.",
+    rating: 5,
+    price: "$299",
+    linkedin: mentor.linkedin,
+  }));
 
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [hoveredCard, setHoveredCard] = useState(null);
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % cards.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + cards.length) % cards.length);
-  };
-
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex gap-6 flex-nowrap">
       {cards.map((card, index) => (
         <div
-          className="absolute"
+          className="relative flex-shrink-0"
           key={index}
-          style={{
-            transform: `rotateY(${index * 60}deg) translateZ(350px)`,
-            transformStyle: "preserve-3d",
-          }}
           onMouseEnter={() => setHoveredCard(index)}
           onMouseLeave={() => setHoveredCard(null)}
         >
           <div
-            className="relative w-80 h-96"
+            className="relative w-64 h-80"
             style={{
               transformStyle: "preserve-3d",
               transition: "transform 0.6s",
@@ -185,76 +124,74 @@ const CardFlipCarousel = () => {
           >
             {/* front side  */}
             <div
-              className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/20"
+              className="absolute inset-0 w-full h-full rounded-2xl bg-gray-900 overflow-hidden shadow-2xl border border-white/20 flex flex-col"
               style={{ backfaceVisibility: "hidden" }}
             >
-              <img
-                src={card.front}
-                alt={card.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-              <div className="absolute bottom-6 left-6 text-white">
-                <h3 className="text-2xl font-bold mt-2">{card.title}</h3>
-                <p className="text-sm opacity-80">{card.subtitle}</p>
-                <div className="flex items-center mt-2">
+              <div className="flex justify-center mt-6">
+                <img
+                  src={card.front}
+                  alt={card.title}
+                  className="w-24 h-24 rounded-full object-cover border-4 border-white/20"
+                />
+              </div>
+              <div className="flex-1 flex flex-col justify-center items-center text-center px-6 pb-6">
+                <h3 className="text-xl font-bold text-white mb-2">
+                  {card.title}
+                </h3>
+                <p className="text-sm text-gray-300 mb-4">{card.subtitle}</p>
+                <div className="flex items-center">
                   {[...Array(5)].map((_, index) => (
                     <Star
                       key={index}
-                      className={` w-4 h-4 ${
+                      className={`w-4 h-4 ${
                         index < Math.floor(card.rating)
                           ? "text-yellow-400 fill-current"
                           : "text-gray-400"
                       }`}
                     />
                   ))}
-                  <span className="ml-2 text-sm">{card.rating}</span>
-                </div>
-              </div>
-              <div className="absolute top-6 right-6">
-                <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
-                  <Heart className="w-5 h-5 text-white" />
+                  <span className="ml-2 text-sm text-gray-300">
+                    {card.rating}
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* back side  */}
             <div
-              className="absolute inset-0 w-full h-full rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 p-6 text-white shadow-2xl"
+              className="absolute inset-0 w-full h-full rounded-2xl bg-gray-800 p-6 text-white shadow-2xl flex flex-col"
               style={{
                 backfaceVisibility: "hidden",
                 transform: "rotateY(180deg)",
               }}
             >
-              <div className="flex-flex-col h-full justify-between">
-                <div>
-                  <h2 className="text-2xl font-bold mb-4">{card.backTitle}</h2>
-                  <p className="text-white/90 mb-6 leading-relaxed">
-                    {card.backContent}
-                  </p>
-                  <div className="flex items-center justify-between mb-4">
-                    {[...Array(5)].map((_, index) => (
-                      <Star
-                        key={index}
-                        className={` w-4 h-4 ${
-                          index < Math.floor(card.rating)
-                            ? "text-yellow-400 fill-current"
-                            : "text-gray-400"
-                        }`}
-                      />
-                    ))}
-                    <span className="ml-2 text-sm">{card.rating}</span>
-                  </div>
-                  <span className="text-2xl font-bold">{card.price}</span>
+              <div className="flex-1 flex flex-col justify-center items-center text-center">
+                <h2 className="text-xl font-bold mb-4">{card.backTitle}</h2>
+                <p className="text-gray-300 mb-6 leading-relaxed">
+                  {card.backContent}
+                </p>
+                <div className="flex items-center mb-4">
+                  {[...Array(5)].map((_, index) => (
+                    <Star
+                      key={index}
+                      className={`w-4 h-4 ${
+                        index < Math.floor(card.rating)
+                          ? "text-yellow-400 fill-current"
+                          : "text-gray-400"
+                      }`}
+                    />
+                  ))}
+                  <span className="ml-2 text-sm text-gray-300">
+                    {card.rating}
+                  </span>
                 </div>
               </div>
-              <div className="flex">
+              <div className="flex justify-center">
                 <a
                   href={card.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-lg py-3 px-4 transition-all duration-300 flex items-center justify-center"
+                  className="bg-blue-600 hover:bg-blue-700 rounded-lg py-2 px-4 transition-colors flex items-center"
                 >
                   <Linkedin className="w-4 h-4 mr-2" />
                   LinkedIn

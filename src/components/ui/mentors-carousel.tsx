@@ -1,21 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CardFlipCarousel from "./card-flip-carousel";
-import { motion } from "framer-motion";
-
-// Get mentor image from public folder - Normalize filenames
-const getMentorImage = (name: string) => {
-  const normalized = name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // Remove accents/tildes
-    .replace(/\s+/g, "-") // Spaces to dashes
-    .toLowerCase();
-  return `/mentors/${normalized}.jpg`;
-};
+import { motion, useAnimation } from "framer-motion";
 
 function MentorsCarousel() {
   const [isPaused, setIsPaused] = useState(false);
+  const controls = useAnimation();
+
+  useEffect(() => {
+    if (!isPaused) {
+      controls.start({
+        x: "-50%",
+        transition: {
+          duration: 15,
+          ease: "linear",
+        },
+      });
+    } else {
+      controls.stop();
+    }
+  }, [isPaused, controls]);
+
+  const handleAnimationComplete = () => {
+    if (!isPaused) {
+      controls.set({ x: 0 });
+      controls.start({
+        x: "-50%",
+        transition: {
+          duration: 15,
+          ease: "linear",
+        },
+      });
+    }
+  };
 
   return (
     <div className="w-full py-12 lg:py-24 overflow-hidden">
@@ -31,13 +49,8 @@ function MentorsCarousel() {
         <div className="relative">
           <motion.div
             className="flex gap-6"
-            animate={isPaused ? {} : { x: ["0%", "-50%"] }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear",
-              repeatType: "loop",
-            }}
+            animate={controls}
+            onAnimationComplete={handleAnimationComplete}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={() => setIsPaused(true)}
