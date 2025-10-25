@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import CardFlipCarousel from "./card-flip-carousel";
+import { motion } from "framer-motion";
 
 // Get mentor image from public folder - Normalize filenames
 const getMentorImage = (name: string) => {
@@ -27,7 +28,24 @@ function MentorsCarousel() {
             Mentores de las empresas más innovadoras de Latinoamérica
           </p>
         </div>
-        <CardFlipCarousel />
+        <div className="relative">
+          <motion.div
+            className="flex gap-6"
+            animate={isPaused ? {} : { x: ["0%", "-50%"] }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
+              repeatType: "loop",
+            }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+          >
+            <CardFlipCarousel />
+          </motion.div>
+        </div>
       </div>
     </div>
   );
