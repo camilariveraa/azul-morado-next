@@ -124,7 +124,6 @@ const CardFlipCarousel = () => {
     subtitle: mentor.title,
     backTitle: "Detalles del Mentor",
     backContent: mentor.description,
-    rating: 5,
     linkedin: mentor.linkedin,
   }));
 
@@ -153,7 +152,7 @@ const CardFlipCarousel = () => {
               className="absolute inset-0 w-full h-full rounded-2xl bg-gray-900 overflow-hidden shadow-2xl border border-white/20 flex flex-col"
               style={{ backfaceVisibility: "hidden" }}
             >
-              <div className="flex justify-center mt-6">
+              <div className="flex justify-center mt-12">
                 <img
                   src={card.front}
                   alt={card.title}
@@ -165,21 +164,6 @@ const CardFlipCarousel = () => {
                   {card.title}
                 </h3>
                 <p className="text-sm text-gray-300 mb-4">{card.subtitle}</p>
-                <div className="flex items-center">
-                  {[...Array(5)].map((_, index) => (
-                    <Star
-                      key={index}
-                      className={`w-4 h-4 ${
-                        index < Math.floor(card.rating)
-                          ? "text-yellow-400 fill-current"
-                          : "text-gray-400"
-                      }`}
-                    />
-                  ))}
-                  <span className="ml-2 text-sm text-gray-300">
-                    {card.rating}
-                  </span>
-                </div>
               </div>
             </div>
 
