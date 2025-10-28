@@ -57,6 +57,10 @@ export const ChatWidget = () => {
           },
           body: JSON.stringify({
             message: inputMessage,
+            conversation_history: messages.map(m => ({
+              role: m.role,
+              content: m.content
+            }))
           }),
         }
       );
@@ -71,7 +75,7 @@ export const ChatWidget = () => {
       // Extract the assistant's response from the API
       const assistantMessage: Message = {
         role: "assistant",
-        content: data.response || data.message || "Lo siento, no pude procesar tu mensaje. ¿Podrías intentarlo de nuevo?",
+        content: data.message || "Lo siento, no pude procesar tu mensaje. ¿Podrías intentarlo de nuevo?",
         timestamp: new Date(),
       };
 

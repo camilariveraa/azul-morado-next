@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { message } = await req.json();
+    const { message, conversation_history } = await req.json();
     console.log('Received message:', message);
 
     const CODEWORDS_API_KEY = Deno.env.get('CODEWORDS_API_KEY');
@@ -21,14 +21,16 @@ serve(async (req) => {
     }
 
     // Call CodeWords AI API
-    const response = await fetch('https://runtime.codewords.ai/run/next_whatsapp_ai_agent_1a3c1a6e', {
+    const response = await fetch('https://runtime.codewords.ai/run/next_chatbot_api_2c31df77', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${CODEWORDS_API_KEY}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        phone_number: "+573187948883"
+        message,
+        conversation_history: conversation_history || [],
+        user_id: 'web_user'
       })
     });
 
@@ -41,7 +43,7 @@ serve(async (req) => {
     const data = await response.json();
     console.log('CodeWords response:', data);
 
-    return new Response(JSON.stringify(data), {
+    return new Response(JSON.stringify({ message: data.message }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
