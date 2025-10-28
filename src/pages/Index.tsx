@@ -7,6 +7,7 @@ import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { DockDemo } from "@/components/DockDemo";
+import { ChatWidget } from "@/components/ChatWidget";
 
 const Index = () => {
   return (
@@ -77,6 +78,9 @@ const Index = () => {
       <div className="relative -mt-0 lg:-mt-8">
         <Footer />
       </div>
+
+      {/* Chat Widget */}
+      <ChatWidget />
     </div>
   );
 };
