@@ -1,4 +1,0 @@
-project_id = "c94c2ec4-a28f-40fd-9a4e-40d0d30549d8"
-
-[functions.chat-codewords]
-verify_jwt = false
