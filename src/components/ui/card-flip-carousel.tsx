@@ -122,7 +122,7 @@ const CardFlipCarousel = () => {
     front: mentor.image,
     title: mentor.name,
     subtitle: mentor.title,
-    backTitle: "Detalles del Mentor",
+    backTitle: mentor.name,
     backContent: mentor.description,
     linkedin: mentor.linkedin,
   }));
@@ -176,11 +176,11 @@ const CardFlipCarousel = () => {
               }}
             >
               <div className="flex-1 flex flex-col justify-center items-center text-center">
-                <h2 className="text-xl font-bold mb-4">{card.backTitle}</h2>
-                <p className="text-gray-300 mb-6 leading-relaxed">
-                  {card.backContent.length <= 124
+                <h2 className="text-xl font-bold mb-3">{card.backTitle}</h2>
+                <p className="text-gray-300 text-sm leading-relaxed max-h-36 overflow-y-auto">
+                  {card.backContent.length <= 150
                     ? card.backContent
-                    : `${card.backContent.slice(0, 124)}...`}
+                    : `${card.backContent.slice(0, 150)}...`}
                 </p>
               </div>
               <div className="flex justify-center">
