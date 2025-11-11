@@ -35,31 +35,55 @@ export function Spotlight({
     }
   }, []);
 
-  const handleMouseMove = useCallback(
-    (event: MouseEvent) => {
-      if (!parentElement) return;
-      const { left, top } = parentElement.getBoundingClientRect();
-      mouseX.set(event.clientX - left);
-      mouseY.set(event.clientY - top);
-    },
-    [mouseX, mouseY, parentElement]
-  );
 
   useEffect(() => {
     if (!parentElement) return;
 
-    parentElement.addEventListener('mousemove', handleMouseMove);
-    parentElement.addEventListener('mouseenter', () => setIsHovered(true));
-    parentElement.addEventListener('mouseleave', () => setIsHovered(false));
+    let raf = 0;
+
+    const update = (clientX: number, clientY: number) => {
+      const rect = parentElement.getBoundingClientRect();
+      mouseX.set(clientX - rect.left);
+      mouseY.set(clientY - rect.top);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => update(e.clientX, e.clientY));
+    };
+
+    const onPointerEnter = () => setIsHovered(true);
+    const onPointerLeave = () => setIsHovered(false);
+
+    // Listeners en fase de captura
+    parentElement.addEventListener('pointermove', onPointerMove, { capture: true });
+    parentElement.addEventListener('pointerenter', onPointerEnter, { capture: true });
+    parentElement.addEventListener('pointerleave', onPointerLeave, { capture: true });
+
+    // Fallback global: asegura seguimiento incluso sobre canvas/webgl
+    const onWindowPointerMove = (e: PointerEvent) => {
+      const rect = parentElement.getBoundingClientRect();
+      const inside =
+        e.clientX >= rect.left && e.clientX <= rect.right &&
+        e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+      if (inside) {
+        if (!isHovered) setIsHovered(true);
+        update(e.clientX, e.clientY);
+      } else {
+        if (isHovered) setIsHovered(false);
+      }
+    };
+    window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
 
     return () => {
-      parentElement.removeEventListener('mousemove', handleMouseMove);
-      parentElement.removeEventListener('mouseenter', () => setIsHovered(true));
-      parentElement.removeEventListener('mouseleave', () =>
-        setIsHovered(false)
-      );
+      if (raf) cancelAnimationFrame(raf);
+      parentElement.removeEventListener('pointermove', onPointerMove, { capture: true } as any);
+      parentElement.removeEventListener('pointerenter', onPointerEnter, { capture: true } as any);
+      parentElement.removeEventListener('pointerleave', onPointerLeave, { capture: true } as any);
+      window.removeEventListener('pointermove', onWindowPointerMove as any);
     };
-  }, [parentElement, handleMouseMove]);
+  }, [parentElement, mouseX, mouseY, isHovered]);
 
   return (
     <motion.div

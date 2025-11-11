@@ -11,7 +11,7 @@ export const Hero3D = () => {
       {/* Remove Card wrapper to integrate with parent background */}
       <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
         <Spotlight
-          className="z-[1]"
+          className="z-20"
           size={350}
           springOptions={{ bounce: 0.1 }}
         />
@@ -67,7 +67,7 @@ export const Hero3D = () => {
 
           {/* Right content - 3D Scene */}
           <div className="flex-1 relative min-h-[400px] sm:min-h-[500px] lg:min-h-screen">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary-end/20" />
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-primary-end/20" />
             <SplineScene 
               scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
               className="w-full h-full"
