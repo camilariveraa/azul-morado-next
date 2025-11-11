@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Spotlight } from "@/components/ui/spotlight";
+import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 
 export const Hero3D = () => {
@@ -11,8 +11,9 @@ export const Hero3D = () => {
       {/* Remove Card wrapper to integrate with parent background */}
       <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
         <Spotlight
-          className="-top-40 left-0 md:left-60 md:-top-20"
-          fill="#A88CFF"
+          className="z-[1]"
+          size={350}
+          springOptions={{ bounce: 0.1 }}
         />
         
         <div className="flex flex-col lg:flex-row h-full min-h-[calc(100vh-80px)] lg:min-h-screen">
