@@ -58,11 +58,6 @@ function DockDemo() {
       icon: HelpCircle, 
       label: "FAQ", 
       onClick: () => scrollToSection('faq')
-    },
-    { 
-      icon: Mail, 
-      label: "Contacto", 
-      onClick: () => scrollToSection('footer')
     }
   ]
 
