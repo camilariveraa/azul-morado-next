@@ -26,10 +26,6 @@ const faqs = [
     question: "¿Recibiré un certificado al finalizar?",
     answer: "Sí, al completar el programa recibirás un certificado de finalización de NEXT que podrás agregar a tu portafolio y LinkedIn.",
   },
-  {
-    question: "¿Hay oportunidades después del Demo Day?",
-    answer: "Los mejores proyectos pueden recibir inversión seed, mentoría continua y acceso a la red de alumni NEXT para seguir creciendo.",
-  },
 ];
 
 export const FAQ = () => {
