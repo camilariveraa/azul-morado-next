@@ -177,7 +177,13 @@ const CardFlipCarousel = () => {
             >
               <div className="flex-1 flex flex-col justify-center items-center text-center">
                 <h2 className="text-xl font-bold mb-3">{card.backTitle}</h2>
-                <p className="text-gray-300 text-sm leading-relaxed max-h-40 overflow-y-auto px-2 scrollbar-thin scrollbar-thumb-accent/40 scrollbar-track-transparent">
+                <p 
+                  className="text-gray-300 text-sm leading-relaxed max-h-40 overflow-y-auto px-2"
+                  style={{
+                    scrollbarWidth: 'thin',
+                    scrollbarColor: 'rgba(168, 140, 255, 0.4) transparent'
+                  }}
+                >
                   {card.backContent}
                 </p>
               </div>
