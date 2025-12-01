@@ -30,7 +30,7 @@ export const Hero3D = () => {
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-6 sm:px-8" asChild>
-                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="ml-[2px] mt-[2px] mb-[2px] mr-[2px] text-2xl">
+                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="ml-[2px] mt-[2px] mb-[2px] mr-[2px] text-2xl mx-px my-px">
                     Aplica al cohorte de febrero          
                     <ExternalLink className="ml-2 h-5 w-5" strokeWidth={1.5} />
                   </a>
