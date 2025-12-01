@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     question: "¿Cuál es el costo del programa?",
-    answer: "El programa tiene un costo accesible con opciones de becas disponibles para estudiantes destacados. Contáctanos para más información sobre planes de pago.",
+    answer: "El programa tiene un costo accesible con opciones de becas disponibles para estudiantes destacados. Puedes reservar tu cupo con un pago inicial de 200 USD. Contáctanos para más información sobre planes de pago.",
   },
   {
     question: "¿El programa es 100% virtual?",
