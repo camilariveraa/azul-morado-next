@@ -3,18 +3,13 @@ import { ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
-
 export const Hero3D = () => {
-
-  return (
-    <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
+  return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
       {/* Remove Card wrapper to integrate with parent background */}
       <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
-        <Spotlight
-          className="z-20"
-          size={350}
-          springOptions={{ bounce: 0.1 }}
-        />
+        <Spotlight className="z-20" size={350} springOptions={{
+        bounce: 0.1
+      }} />
         
         <div className="flex flex-col lg:flex-row h-full min-h-[calc(100vh-80px)] lg:min-h-screen">
           {/* Left content */}
@@ -34,14 +29,9 @@ export const Hero3D = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <Button 
-                  size="lg" 
-                  variant="hero"
-                  className="text-base sm:text-lg min-h-12 px-6 sm:px-8"
-                  asChild
-                >
-                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">
-                    Aplicar ahora
+                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-6 sm:px-8" asChild>
+                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="ml-[2px] mt-[2px] mb-[2px] mr-[2px] text-2xl">
+                    Aplica al cohorte de febrero          
                     <ExternalLink className="ml-2 h-5 w-5" strokeWidth={1.5} />
                   </a>
                 </Button>
@@ -68,13 +58,9 @@ export const Hero3D = () => {
           {/* Right content - 3D Scene */}
           <div className="flex-1 relative min-h-[400px] sm:min-h-[500px] lg:min-h-screen">
             <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-primary-end/20" />
-            <SplineScene 
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full"
-            />
+            <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="w-full h-full" />
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
