@@ -18,7 +18,7 @@ export const Footer = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="hero" className="text-lg" asChild>
-              <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-2xl">
+              <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
                 Aplica al cohorte de febrero →
               </a>
             </Button>
