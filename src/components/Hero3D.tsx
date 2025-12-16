@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 import { Snowfall } from "@/components/Snowfall";
+import santaHat from "@/assets/santa-hat.png";
 
 export const Hero3D = () => {
   return (
@@ -21,12 +22,12 @@ export const Hero3D = () => {
                 {/* Title with Santa Hat */}
                 <div className="relative">
                   {/* Santa Hat */}
-                  <span 
-                    className="absolute -top-6 sm:-top-8 lg:-top-10 -left-2 sm:-left-4 text-3xl sm:text-4xl lg:text-5xl transform -rotate-12 z-10"
-                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))' }}
-                  >
-                    🎅
-                  </span>
+                  <img 
+                    src={santaHat} 
+                    alt="Santa hat" 
+                    className="absolute -top-8 sm:-top-10 lg:-top-14 -left-4 sm:-left-6 lg:-left-8 w-12 sm:w-16 lg:w-20 h-auto z-10 transform -rotate-6"
+                    style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}
+                  />
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
                     Construye el futuro de{" "}
                     <span className="bg-gradient-primary bg-clip-text text-transparent">
