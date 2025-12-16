@@ -140,3 +140,26 @@ All colors MUST be HSL.
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* Snowfall Animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+  }
+  25% {
+    transform: translateY(25vh) translateX(10px);
+  }
+  50% {
+    transform: translateY(50vh) translateX(-10px);
+  }
+  75% {
+    transform: translateY(75vh) translateX(10px);
+  }
+  100% {
+    transform: translateY(110vh) translateX(0);
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}

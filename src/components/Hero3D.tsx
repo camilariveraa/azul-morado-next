@@ -1,27 +1,39 @@
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
+import { Snowfall } from "@/components/Snowfall";
+
 export const Hero3D = () => {
-  return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Remove Card wrapper to integrate with parent background */}
+  return (
+    <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Snowfall Effect */}
+      <Snowfall />
+      
       <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
-        <Spotlight className="z-20" size={350} springOptions={{
-        bounce: 0.1
-      }} />
+        <Spotlight className="z-20" size={350} springOptions={{ bounce: 0.1 }} />
         
         <div className="flex flex-col lg:flex-row h-full min-h-[calc(100vh-80px)] lg:min-h-screen">
           {/* Left content */}
           <div className="flex-1 p-6 sm:p-8 lg:p-16 relative z-10 flex flex-col justify-center">
             <div className="max-w-2xl space-y-6 sm:space-y-8 animate-fade-in">
               <div className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-                  Construye el futuro de{" "}
-                  <span className="bg-gradient-primary bg-clip-text text-transparent">
-                    Latinoamérica
+                {/* Title with Santa Hat */}
+                <div className="relative">
+                  {/* Santa Hat */}
+                  <span 
+                    className="absolute -top-6 sm:-top-8 lg:-top-10 -left-2 sm:-left-4 text-3xl sm:text-4xl lg:text-5xl transform -rotate-12 z-10"
+                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))' }}
+                  >
+                    🎅
                   </span>
-                </h1>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
+                    Construye el futuro de{" "}
+                    <span className="bg-gradient-primary bg-clip-text text-transparent">
+                      Latinoamérica
+                    </span>
+                  </h1>
+                </div>
                 
                 <p className="text-base sm:text-lg text-muted-foreground">
                   Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
@@ -62,5 +74,6 @@ export const Hero3D = () => {
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
