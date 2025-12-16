@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 import { Snowfall } from "@/components/Snowfall";
+import santaHat from "@/assets/santa-hat.png";
 
 export const Hero3D = () => {
   return (
@@ -18,7 +19,13 @@ export const Hero3D = () => {
           <div className="flex-1 p-6 sm:p-8 lg:p-16 relative z-10 flex flex-col justify-center">
             <div className="max-w-2xl space-y-6 sm:space-y-8 animate-fade-in">
               <div className="space-y-4">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground relative">
+                  <img 
+                    src={santaHat} 
+                    alt="Santa hat" 
+                    className="absolute -top-6 sm:-top-8 md:-top-10 lg:-top-12 xl:-top-16 -left-2 sm:-left-3 md:-left-4 lg:-left-5 w-10 sm:w-12 md:w-16 lg:w-20 xl:w-24 h-auto z-10 transform -rotate-12"
+                    style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}
+                  />
                   Construye el futuro de{" "}
                   <span className="bg-gradient-primary bg-clip-text text-transparent">
                     Latinoamérica
