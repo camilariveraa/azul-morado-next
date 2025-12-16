@@ -23,7 +23,7 @@ export const Hero3D = () => {
                   <img 
                     src={santaHat} 
                     alt="Santa hat" 
-                    className="absolute -top-4 sm:-top-5 md:-top-6 lg:-top-8 xl:-top-10 left-1 sm:left-2 md:left-3 lg:left-4 xl:left-5 w-8 sm:w-10 md:w-12 lg:w-16 xl:w-20 h-auto z-10 transform -rotate-6"
+                    className="absolute -top-6 sm:-top-8 md:-top-10 lg:-top-12 xl:-top-16 -left-2 sm:-left-3 md:-left-4 lg:-left-5 w-10 sm:w-12 md:w-16 lg:w-20 xl:w-24 h-auto z-10 transform -rotate-12"
                     style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}
                   />
                   Construye el futuro de{" "}
