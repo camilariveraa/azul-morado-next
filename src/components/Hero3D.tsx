@@ -3,7 +3,6 @@ import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 import { Snowfall } from "@/components/Snowfall";
-import santaHat from "@/assets/santa-hat.png";
 
 export const Hero3D = () => {
   return (
@@ -19,22 +18,12 @@ export const Hero3D = () => {
           <div className="flex-1 p-6 sm:p-8 lg:p-16 relative z-10 flex flex-col justify-center">
             <div className="max-w-2xl space-y-6 sm:space-y-8 animate-fade-in">
               <div className="space-y-4">
-                {/* Title with Santa Hat */}
-                <div className="relative">
-                  {/* Santa Hat */}
-                  <img 
-                    src={santaHat} 
-                    alt="Santa hat" 
-                    className="absolute -top-8 sm:-top-10 lg:-top-14 -left-4 sm:-left-6 lg:-left-8 w-12 sm:w-16 lg:w-20 h-auto z-10 transform -rotate-6"
-                    style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}
-                  />
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
-                    Construye el futuro de{" "}
-                    <span className="bg-gradient-primary bg-clip-text text-transparent">
-                      Latinoamérica
-                    </span>
-                  </h1>
-                </div>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold leading-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground">
+                  Construye el futuro de{" "}
+                  <span className="bg-gradient-primary bg-clip-text text-transparent">
+                    Latinoamérica
+                  </span>
+                </h1>
                 
                 <p className="text-base sm:text-lg text-muted-foreground">
                   Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
