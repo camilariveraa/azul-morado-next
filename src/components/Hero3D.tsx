@@ -2,12 +2,9 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
-import { Snowfall } from "@/components/Snowfall";
 import santaHat from "@/assets/santa-hat.png";
 export const Hero3D = () => {
   return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Snowfall Effect */}
-      <Snowfall />
       
       <div className="w-full min-h-[calc(100vh-80px)] lg:min-h-screen relative overflow-hidden">
         <Spotlight className="z-20" size={350} springOptions={{
