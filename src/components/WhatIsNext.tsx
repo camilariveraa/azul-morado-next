@@ -71,37 +71,15 @@ export const WhatIsNext = () => {
 
           {/* Right side - Video Preview */}
           <div className="relative flex justify-center lg:sticky lg:top-8">
-            <div className="w-full max-w-sm aspect-[9/16] rounded-2xl bg-card border border-accent/20 overflow-hidden shadow-lg relative">
+            <div className="w-full max-w-sm aspect-[9/16] rounded-2xl bg-card border border-accent/20 overflow-hidden shadow-lg">
               <iframe
                 width="100%"
                 height="100%"
-                src="https://drive.google.com/file/d/1tFs1akZ1vJKSyJe_kH6MZFFcgEZQEo1k/preview"
-                title="Andrés Bilbao - NEXT"
+                src="https://www.youtube.com/embed/S8PV0NvGHuo"
+                title="NEXT Program - YouTube"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
-                className="rounded-lg pointer-events-auto"
-                sandbox="allow-scripts allow-same-origin allow-presentation"
-              />
-              {/* Overlay to block popup button in top-right corner */}
-              <div 
-                className="absolute top-0 right-0 w-20 h-20 z-20 cursor-not-allowed"
-                style={{ 
-                  background: 'transparent',
-                  pointerEvents: 'auto'
-                }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                title=""
+                className="rounded-lg"
               />
             </div>
           </div>
