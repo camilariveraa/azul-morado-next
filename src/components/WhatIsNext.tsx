@@ -75,7 +75,7 @@ export const WhatIsNext = () => {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/S8PV0NvGHuo"
+                src="https://www.youtube.com/embed/wQ3kRhRvVVY"
                 title="NEXT Program - YouTube"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
