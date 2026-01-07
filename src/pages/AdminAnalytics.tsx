@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { StatsCards } from '@/components/analytics/StatsCards';
 import { SourcesChart } from '@/components/analytics/SourcesChart';
 import { VisitsTable } from '@/components/analytics/VisitsTable';
 import { UTMGenerator } from '@/components/analytics/UTMGenerator';
 import { Button } from '@/components/ui/button';
-import { RefreshCw, ArrowLeft } from 'lucide-react';
+import { RefreshCw, ArrowLeft, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { subDays } from 'date-fns';
+import { User } from '@supabase/supabase-js';
 
 interface Visit {
   id: string;
@@ -22,6 +24,35 @@ interface Visit {
 const AdminAnalytics = () => {
   const [visits, setVisits] = useState<Visit[]>([]);
   const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const navigate = useNavigate();
+
+  // Check authentication
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user ?? null);
+      setAuthLoading(false);
+      if (!session) {
+        navigate('/auth');
+      }
+    });
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      setAuthLoading(false);
+      if (!session) {
+        navigate('/auth');
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate('/auth');
+  };
 
   const fetchVisits = async () => {
     setLoading(true);
@@ -36,8 +67,10 @@ const AdminAnalytics = () => {
   };
 
   useEffect(() => {
-    fetchVisits();
-  }, []);
+    if (user) {
+      fetchVisits();
+    }
+  }, [user]);
 
   // Calculate stats
   const totalVisits = visits.length;
@@ -75,6 +108,18 @@ const AdminAnalytics = () => {
     .sort((a, b) => b.value - a.value)
     .slice(0, 8);
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
@@ -91,10 +136,15 @@ const AdminAnalytics = () => {
               <p className="text-muted-foreground">Seguimiento de visitas con UTM</p>
             </div>
           </div>
-          <Button onClick={fetchVisits} variant="outline" disabled={loading}>
-            <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-            Actualizar
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button onClick={fetchVisits} variant="outline" disabled={loading}>
+              <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+              Actualizar
+            </Button>
+            <Button onClick={handleSignOut} variant="ghost" size="icon">
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
         {/* Stats Cards */}
