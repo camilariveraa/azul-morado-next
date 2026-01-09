@@ -25,25 +25,55 @@ const AdminAnalytics = () => {
   const [visits, setVisits] = useState<Visit[]>([]);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
 
-  // Check authentication
+  // Check authentication and admin role
+  const checkAdminRole = async (userId: string) => {
+    const { data: roleData } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+    
+    if (!roleData) {
+      navigate('/auth');
+      return false;
+    }
+    return true;
+  };
+
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
-      setAuthLoading(false);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!session) {
+        setUser(null);
+        setIsAdmin(false);
+        setAuthLoading(false);
         navigate('/auth');
+        return;
       }
+      
+      setUser(session.user);
+      const adminStatus = await checkAdminRole(session.user.id);
+      setIsAdmin(adminStatus);
+      setAuthLoading(false);
     });
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      setAuthLoading(false);
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) {
+        setUser(null);
+        setIsAdmin(false);
+        setAuthLoading(false);
         navigate('/auth');
+        return;
       }
+      
+      setUser(session.user);
+      const adminStatus = await checkAdminRole(session.user.id);
+      setIsAdmin(adminStatus);
+      setAuthLoading(false);
     });
 
     return () => subscription.unsubscribe();
@@ -116,7 +146,7 @@ const AdminAnalytics = () => {
     );
   }
 
-  if (!user) {
+  if (!user || !isAdmin) {
     return null;
   }
 
