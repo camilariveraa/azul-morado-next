@@ -4,6 +4,7 @@ import { ProgramCards } from "@/components/ProgramCards";
 import { Journey } from "@/components/Journey";
 import { Mentors } from "@/components/Mentors";
 import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { Webinars } from "@/components/Webinars";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { DockDemo } from "@/components/DockDemo";
@@ -65,6 +66,13 @@ const Index = () => {
       
       <div className="relative -mt-0 lg:-mt-12">
         <TestimonialsSlider />
+      </div>
+      
+      <div className="relative -mt-0 lg:-mt-8">
+        <Webinars />
+        
+        {/* Transition overlay */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none bg-gradient-to-b from-transparent to-muted/20" />
       </div>
       
       <div className="relative -mt-0 lg:-mt-8">
