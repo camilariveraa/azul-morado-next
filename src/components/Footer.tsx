@@ -16,10 +16,15 @@ export const Footer = () => {
             Únete a la próxima generación de emprendedores tecnológicos de LATAM
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col gap-4 justify-center items-center">
             <Button size="lg" variant="hero" className="text-lg" asChild>
               <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
                 Aplica al cohorte de febrero →
+              </a>
+            </Button>
+            <Button size="lg" variant="hero" className="text-lg" asChild>
+              <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
+                Reúnete con alguien del equipo →
               </a>
             </Button>
           </div>
