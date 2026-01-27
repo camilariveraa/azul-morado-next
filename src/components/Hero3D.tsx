@@ -38,7 +38,7 @@ export const Hero3D = () => {
                 </Button>
                 <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-6 sm:px-8" asChild>
                   <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="ml-[2px] mt-[2px] mb-[2px] mr-[2px] mx-px my-px text-3xl">
-                    Reúnete con alguien del equipo
+                    Habla con el equipo
                     <ExternalLink className="ml-2 h-5 w-5" strokeWidth={1.5} />
                   </a>
                 </Button>

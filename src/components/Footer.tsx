@@ -24,7 +24,7 @@ export const Footer = () => {
             </Button>
             <Button size="lg" variant="hero" className="text-lg" asChild>
               <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
-                Reúnete con alguien del equipo →
+                Habla con el equipo →
               </a>
             </Button>
           </div>
