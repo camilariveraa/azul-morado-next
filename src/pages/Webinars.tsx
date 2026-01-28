@@ -13,7 +13,7 @@ const webinars = [{
 }, {
   id: 2,
   title: "Dobla tus videos a cualquier idioma con IA con Eleven Labs",
-  description: "Estrategias y consejos para levantar capital en el ecosistema latinoamericano.",
+  description: "En esta clase práctica, aprenderás paso a paso cómo utilizar ElevenLabs, la herramienta de IA líder en síntesis de voz, para traducir y doblar tus videos automáticamente, conservando la entonación y emoción original.",
   date: "Próximamente",
   duration: "90 min",
   attendees: "200+",
