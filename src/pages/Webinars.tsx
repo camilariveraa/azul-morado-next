@@ -28,6 +28,14 @@ const webinars = [{
   attendees: "180+",
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/WUhlXW897r7SSJ9yqD25-wIboYp7k8ef5wE-H4zNM5V7VwvTq9f_A0JHyhY0eNG5.mC6IKVfMwAk4oJUe"
+}, {
+  id: 4,
+  title: "Nuevo Webinar",
+  description: "Descripción del webinar.",
+  date: "Próximamente",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming"
 }];
 const Webinars = () => {
   return <div className="min-h-screen bg-background text-foreground">
