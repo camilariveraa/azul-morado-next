@@ -1,40 +1,33 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Video, Calendar, Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const webinars = [
-  {
-    id: 1,
-    title: "Cómo validar tu idea de startup",
-    description: "Aprende las metodologías más efectivas para validar tu idea antes de invertir tiempo y recursos.",
-    date: "Próximamente",
-    duration: "60 min",
-    attendees: "150+",
-    status: "upcoming"
-  },
-  {
-    id: 2,
-    title: "Fundraising para startups en Latam",
-    description: "Estrategias y consejos para levantar capital en el ecosistema latinoamericano.",
-    date: "Próximamente",
-    duration: "90 min",
-    attendees: "200+",
-    status: "upcoming"
-  },
-  {
-    id: 3,
-    title: "Product-Market Fit: Señales y métricas",
-    description: "Identifica si tu producto realmente resuelve un problema del mercado.",
-    date: "Próximamente",
-    duration: "75 min",
-    attendees: "180+",
-    status: "upcoming"
-  }
-];
-
+const webinars = [{
+  id: 1,
+  title: "Cómo validar tu idea de startup",
+  description: "Aprende las metodologías más efectivas para validar tu idea antes de invertir tiempo y recursos.",
+  date: "Próximamente",
+  duration: "60 min",
+  attendees: "150+",
+  status: "upcoming"
+}, {
+  id: 2,
+  title: "Fundraising para startups en Latam",
+  description: "Estrategias y consejos para levantar capital en el ecosistema latinoamericano.",
+  date: "Próximamente",
+  duration: "90 min",
+  attendees: "200+",
+  status: "upcoming"
+}, {
+  id: 3,
+  title: "Product-Market Fit: Señales y métricas",
+  description: "Identifica si tu producto realmente resuelve un problema del mercado.",
+  date: "Próximamente",
+  duration: "75 min",
+  attendees: "180+",
+  status: "upcoming"
+}];
 const Webinars = () => {
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -60,10 +53,7 @@ const Webinars = () => {
             Aprende de los mejores
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Sesiones en vivo y grabaciones con founders exitosos, inversores y expertos 
-            del ecosistema de startups en Latinoamérica.
-          </p>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Acá podrás acceder a las grabaciones de los webinars pasados de los martes. </p>
         </div>
       </section>
 
@@ -71,11 +61,7 @@ const Webinars = () => {
       <section className="py-12 px-4 sm:px-6 lg:px-8 pb-24">
         <div className="container mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {webinars.map((webinar) => (
-              <div 
-                key={webinar.id}
-                className="group relative rounded-2xl bg-card border border-border p-6 hover:border-accent/50 transition-all duration-300"
-              >
+            {webinars.map(webinar => <div key={webinar.id} className="group relative rounded-2xl bg-card border border-border p-6 hover:border-accent/50 transition-all duration-300">
                 {/* Status badge */}
                 <div className="absolute top-4 right-4">
                   <span className="px-3 py-1 text-xs font-medium rounded-full bg-accent/10 text-accent border border-accent/20">
@@ -112,14 +98,10 @@ const Webinars = () => {
                   </div>
                 </div>
 
-                <Button 
-                  className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20"
-                  variant="ghost"
-                >
+                <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost">
                   Más información
                 </Button>
-              </div>
-            ))}
+              </div>)}
           </div>
 
           {/* CTA */}
@@ -127,17 +109,12 @@ const Webinars = () => {
             <p className="text-muted-foreground mb-4">
               ¿Quieres recibir notificaciones sobre próximos webinars?
             </p>
-            <Button 
-              size="lg"
-              className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8"
-            >
+            <Button size="lg" className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8">
               Suscribirse a notificaciones
             </Button>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Webinars;
