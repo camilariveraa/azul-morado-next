@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Video, Calendar, Clock, Users } from "lucide-react";
+import { ArrowLeft, Video, Calendar, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 const webinars = [{
   id: 1,
@@ -64,9 +64,7 @@ const Webinars = () => {
             {webinars.map(webinar => <div key={webinar.id} className="group relative rounded-2xl bg-card border border-border p-6 hover:border-accent/50 transition-all duration-300">
                 {/* Status badge */}
                 <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 text-xs font-medium rounded-full bg-accent/10 text-accent border border-accent/20">
-                    {webinar.status === "upcoming" ? "Próximo" : "Disponible"}
-                  </span>
+                  
                 </div>
 
                 <div className="mb-4">
@@ -89,13 +87,10 @@ const Webinars = () => {
                     <span>{webinar.date}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4" strokeWidth={1.5} />
-                    <span>{webinar.duration}</span>
+                    
+                    
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Users className="w-4 h-4" strokeWidth={1.5} />
-                    <span>{webinar.attendees}</span>
-                  </div>
+                  
                 </div>
 
                 <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost">
