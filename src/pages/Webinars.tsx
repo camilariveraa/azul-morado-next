@@ -13,7 +13,7 @@ const webinars = [{
 }, {
   id: 2,
   title: "Dobla tus videos a cualquier idioma con IA con Eleven Labs",
-  description: "En esta clase práctica, aprenderás paso a paso cómo utilizar ElevenLabs, la herramienta de IA líder en síntesis de voz, para traducir y doblar tus videos automáticamente, conservando la entonación y emoción original.",
+  description: "En esta sesión práctica de 60 minutos, aprenderás a construir tu primer flujo de automatización con n8n, la herramienta de flujo de trabajo líder en el mercado.",
   date: "20 de enero / 2026",
   duration: "90 min",
   attendees: "200+",
