@@ -28,7 +28,7 @@ export const Webinars = () => {
               </p>
             </div>
             
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex flex-col sm:flex-row gap-4">
               <Link to="/webinars">
                 <Button 
                   size="lg" 
@@ -38,6 +38,16 @@ export const Webinars = () => {
                   <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
                 </Button>
               </Link>
+              <a href="https://luma.com/calendar/cal-X9tMShLCAGk9NQA?period=past" target="_blank" rel="noopener noreferrer">
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="group border-accent/50 hover:bg-accent/10 text-foreground px-8 py-6 text-lg rounded-xl"
+                >
+                  Suscríbete al calendario
+                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                </Button>
+              </a>
             </div>
           </div>
         </div>
