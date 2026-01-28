@@ -14,7 +14,7 @@ const webinars = [{
   id: 2,
   title: "Uso empresarial con n8n",
   description: "En esta sesión práctica de 60 minutos, aprenderás a construir tu primer flujo de automatización con n8n, la herramienta de flujo de trabajo líder en el mercado.",
-  date: "20 de enero / 2026",
+  date: "23 de diciembre / 2025",
   duration: "90 min",
   attendees: "200+",
   status: "upcoming",
