@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Video, Calendar, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import NeuralBackground from "@/components/ui/flow-field-background";
+
 const webinars = [{
   id: 1,
   title: "La evolución de las startups",
@@ -38,6 +40,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/hFjG5EQ2QhMq5Jh1hpUEXGM8Jekj6nY6eDd-pfwFODurH779hooW0I6enqY1G_sN.KRFZfNeNppedRoCa"
 }];
+
 const Webinars = () => {
   return <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
@@ -53,9 +56,17 @@ const Webinars = () => {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto max-w-4xl text-center">
+      {/* Hero with Neural Background */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <NeuralBackground 
+          className="absolute inset-0 -z-10" 
+          particleCount={500}
+          speed={0.8}
+          trailOpacity={0.12}
+          color="#A88CFF"
+        />
+        
+        <div className="container mx-auto max-w-4xl text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
             <Video className="w-4 h-4 text-accent" strokeWidth={1.5} />
             <span className="text-sm text-accent font-medium">Webinars NEXT</span>
@@ -65,7 +76,7 @@ const Webinars = () => {
             Aprende de los mejores
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Acá podrás acceder a las grabaciones de los webinars pasados de los martes. </p>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Acá podrás acceder a las grabaciones de los webinars pasados de los martes. </p>
         </div>
       </section>
 
