@@ -60,10 +60,11 @@ const Webinars = () => {
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <NeuralBackground 
           className="absolute inset-0 -z-10" 
-          particleCount={500}
+          color="#818cf8"
+          scale={1}
+          trailOpacity={0.1}
           speed={0.8}
-          trailOpacity={0.12}
-          color="#A88CFF"
+          particleCount={600}
         />
         
         <div className="container mx-auto max-w-4xl text-center relative z-10">

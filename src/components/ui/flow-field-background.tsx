@@ -5,7 +5,6 @@ interface NeuralBackgroundProps {
   className?: string;
   /**
    * Color of the particles. 
-   * Defaults to a cyan/indigo mix if not specified.
    */
   color?: string;
   /**
@@ -15,21 +14,26 @@ interface NeuralBackgroundProps {
    */
   trailOpacity?: number;
   /**
-   * Number of particles. Default: 800
+   * Number of particles. Default: 600
    */
   particleCount?: number;
   /**
    * Speed multiplier. Default: 1
    */
   speed?: number;
+  /**
+   * Scale multiplier for the flow field. Default: 1
+   */
+  scale?: number;
 }
 
 export default function NeuralBackground({
   className,
   color = "#6366f1",
-  trailOpacity = 0.15,
+  trailOpacity = 0.1,
   particleCount = 600,
   speed = 1,
+  scale = 1,
 }: NeuralBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,7 +70,7 @@ export default function NeuralBackground({
       }
 
       update() {
-        const angle = (Math.cos(this.x * 0.005) + Math.sin(this.y * 0.005)) * Math.PI;
+        const angle = (Math.cos(this.x * 0.005 * scale) + Math.sin(this.y * 0.005 * scale)) * Math.PI;
         
         this.vx += Math.cos(angle) * 0.2 * speed;
         this.vy += Math.sin(angle) * 0.2 * speed;
@@ -130,8 +134,9 @@ export default function NeuralBackground({
     };
 
     const animate = () => {
-      // Clear with transparent background to blend with page
-      ctx.clearRect(0, 0, width, height);
+      // Trail effect: draw semi-transparent background to create fade trails
+      ctx.fillStyle = `rgba(9, 9, 11, ${trailOpacity})`;
+      ctx.fillRect(0, 0, width, height);
 
       particles.forEach((p) => {
         p.update();
@@ -171,7 +176,7 @@ export default function NeuralBackground({
       container.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [color, trailOpacity, particleCount, speed]);
+  }, [color, trailOpacity, particleCount, speed, scale]);
 
   return (
     <div ref={containerRef} className={cn("absolute inset-0 overflow-hidden", className)}>
