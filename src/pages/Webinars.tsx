@@ -5,7 +5,7 @@ const webinars = [{
   id: 1,
   title: "La evolución de las startups",
   description: "Este webinar presenta un recorrido claro por la historia real de las startups, desde sus primeras ideas hasta sus decisiones clave de crecimiento.",
-  date: "27 de enero / 2026",
+  date: "21 de enero / 2026",
   duration: "60 min",
   attendees: "150+",
   status: "upcoming",
