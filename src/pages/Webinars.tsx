@@ -12,7 +12,7 @@ const webinars = [{
   recordingUrl: "https://us06web.zoom.us/rec/share/o7267NP2hlj5gFrwQDJL6diF6-b4W_XK2QxuZumpLXKn1mK-ZUQNC7BxVF7glAE8.RYMhdzouKCWhekIx"
 }, {
   id: 2,
-  title: "Fundraising para startups en Latam",
+  title: "Dobla tus videos a cualquier idioma con IA con Eleven Labs",
   description: "Estrategias y consejos para levantar capital en el ecosistema latinoamericano.",
   date: "Próximamente",
   duration: "90 min",
