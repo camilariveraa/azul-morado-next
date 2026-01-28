@@ -8,7 +8,8 @@ const webinars = [{
   date: "27 de enero / 2026",
   duration: "60 min",
   attendees: "150+",
-  status: "upcoming"
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/o7267NP2hlj5gFrwQDJL6diF6-b4W_XK2QxuZumpLXKn1mK-ZUQNC7BxVF7glAE8.RYMhdzouKCWhekIx"
 }, {
   id: 2,
   title: "Fundraising para startups en Latam",
@@ -93,9 +94,17 @@ const Webinars = () => {
                   
                 </div>
 
-                <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost">
-                  Ver webinar
-                </Button>
+                {webinar.recordingUrl ? (
+                  <a href={webinar.recordingUrl} target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost">
+                      Ver webinar
+                    </Button>
+                  </a>
+                ) : (
+                  <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost" disabled>
+                    Próximamente
+                  </Button>
+                )}
               </div>)}
           </div>
 
