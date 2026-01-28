@@ -32,7 +32,7 @@ const webinars = [{
   id: 4,
   title: "Crea tu website con agente integrado de atención al cliente",
   description: "Un webinar donde vamos a enseñar paso a paso cómo integrar un agente de atención al cliente que habla, entiende, responde y resuelve… directo en una página web.",
-  date: "Próximamente",
+  date: "9 de diciembre / 2025",
   duration: "60 min",
   attendees: "100+",
   status: "upcoming"
