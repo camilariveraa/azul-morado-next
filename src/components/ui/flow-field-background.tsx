@@ -130,8 +130,8 @@ export default function NeuralBackground({
     };
 
     const animate = () => {
-      ctx.fillStyle = `rgba(0, 0, 0, ${trailOpacity})`; 
-      ctx.fillRect(0, 0, width, height);
+      // Clear with transparent background to blend with page
+      ctx.clearRect(0, 0, width, height);
 
       particles.forEach((p) => {
         p.update();
