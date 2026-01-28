@@ -94,7 +94,7 @@ const Webinars = () => {
                 </div>
 
                 <Button className="w-full mt-6 bg-accent/10 hover:bg-accent/20 text-accent border border-accent/20" variant="ghost">
-                  Más información
+                  Ver webinar
                 </Button>
               </div>)}
           </div>
