@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const webinars = [{
   id: 1,
   title: "La evolución de las startups",
-  description: "Aprende las metodologías más efectivas para validar tu idea antes de invertir tiempo y recursos.",
+  description: "Recorrido por la historia real de las startups: cómo nacen, qué problemas resuelven, decisiones clave y errores comunes. Enfoque práctico y analítico. No se requiere experiencia previa.",
   date: "Próximamente",
   duration: "60 min",
   attendees: "150+",
