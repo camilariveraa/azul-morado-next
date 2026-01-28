@@ -17,7 +17,8 @@ const webinars = [{
   date: "20 de enero / 2026",
   duration: "90 min",
   attendees: "200+",
-  status: "upcoming"
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/22vFkprvcCBmNU1_2e9jkL6AiQrRzYE8TmmTiRpd3wo05Y_bh1V61rBqwJS0Y6FN.HpzSJNJbGuL2mAws"
 }, {
   id: 3,
   title: "Contenido Líder",
@@ -25,7 +26,8 @@ const webinars = [{
   date: "13 de enero / 2026",
   duration: "75 min",
   attendees: "180+",
-  status: "upcoming"
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/WUhlXW897r7SSJ9yqD25-wIboYp7k8ef5wE-H4zNM5V7VwvTq9f_A0JHyhY0eNG5.mC6IKVfMwAk4oJUe"
 }];
 const Webinars = () => {
   return <div className="min-h-screen bg-background text-foreground">
