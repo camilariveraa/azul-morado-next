@@ -30,7 +30,7 @@ const webinars = [{
   recordingUrl: "https://us06web.zoom.us/rec/share/WUhlXW897r7SSJ9yqD25-wIboYp7k8ef5wE-H4zNM5V7VwvTq9f_A0JHyhY0eNG5.mC6IKVfMwAk4oJUe"
 }, {
   id: 4,
-  title: "Nuevo Webinar",
+  title: "Crea tu website con agente integrado de atención al cliente",
   description: "Descripción del webinar.",
   date: "Próximamente",
   duration: "60 min",
