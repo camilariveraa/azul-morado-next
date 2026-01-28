@@ -22,7 +22,7 @@ const webinars = [{
   id: 3,
   title: "Contenido Líder",
   description: "En esta clase vas a aprender cómo crear videos y publicidad que realmente vendan, aunque no tengas experiencia previa ni equipos costosos.",
-  date: "Próximamente",
+  date: "13 de enero / 2026",
   duration: "75 min",
   attendees: "180+",
   status: "upcoming"
