@@ -12,15 +12,6 @@ const webinars = [{
   recordingUrl: "https://us06web.zoom.us/rec/share/o7267NP2hlj5gFrwQDJL6diF6-b4W_XK2QxuZumpLXKn1mK-ZUQNC7BxVF7glAE8.RYMhdzouKCWhekIx"
 }, {
   id: 2,
-  title: "Uso empresarial con n8n",
-  description: "En esta sesión práctica de 60 minutos, aprenderás a construir tu primer flujo de automatización con n8n, la herramienta de flujo de trabajo líder en el mercado.",
-  date: "23 de diciembre / 2025",
-  duration: "90 min",
-  attendees: "200+",
-  status: "upcoming",
-  recordingUrl: "https://us06web.zoom.us/rec/share/22vFkprvcCBmNU1_2e9jkL6AiQrRzYE8TmmTiRpd3wo05Y_bh1V61rBqwJS0Y6FN.HpzSJNJbGuL2mAws"
-}, {
-  id: 3,
   title: "Contenido Líder",
   description: "En esta clase vas a aprender cómo crear videos y publicidad que realmente vendan, aunque no tengas experiencia previa ni equipos costosos.",
   date: "13 de enero / 2026",
@@ -28,6 +19,15 @@ const webinars = [{
   attendees: "180+",
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/WUhlXW897r7SSJ9yqD25-wIboYp7k8ef5wE-H4zNM5V7VwvTq9f_A0JHyhY0eNG5.mC6IKVfMwAk4oJUe"
+}, {
+  id: 3,
+  title: "Uso empresarial con n8n",
+  description: "En esta sesión práctica de 60 minutos, aprenderás a construir tu primer flujo de automatización con n8n, la herramienta de flujo de trabajo líder en el mercado.",
+  date: "23 de diciembre / 2025",
+  duration: "90 min",
+  attendees: "200+",
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/22vFkprvcCBmNU1_2e9jkL6AiQrRzYE8TmmTiRpd3wo05Y_bh1V61rBqwJS0Y6FN.HpzSJNJbGuL2mAws"
 }, {
   id: 4,
   title: "Crea tu website con agente integrado de atención al cliente",
