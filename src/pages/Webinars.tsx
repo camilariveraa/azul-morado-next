@@ -21,7 +21,7 @@ const webinars = [{
 }, {
   id: 3,
   title: "Contenido Líder",
-  description: "Identifica si tu producto realmente resuelve un problema del mercado.",
+  description: "En esta clase vas a aprender cómo crear videos y publicidad que realmente vendan, aunque no tengas experiencia previa ni equipos costosos.",
   date: "Próximamente",
   duration: "75 min",
   attendees: "180+",
