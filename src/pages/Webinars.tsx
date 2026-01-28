@@ -35,7 +35,8 @@ const webinars = [{
   date: "9 de diciembre / 2025",
   duration: "60 min",
   attendees: "100+",
-  status: "upcoming"
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/hFjG5EQ2QhMq5Jh1hpUEXGM8Jekj6nY6eDd-pfwFODurH779hooW0I6enqY1G_sN.KRFZfNeNppedRoCa"
 }];
 const Webinars = () => {
   return <div className="min-h-screen bg-background text-foreground">
