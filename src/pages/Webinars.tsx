@@ -20,7 +20,7 @@ const webinars = [{
   status: "upcoming"
 }, {
   id: 3,
-  title: "Product-Market Fit: Señales y métricas",
+  title: "Contenido Líder",
   description: "Identifica si tu producto realmente resuelve un problema del mercado.",
   date: "Próximamente",
   duration: "75 min",
