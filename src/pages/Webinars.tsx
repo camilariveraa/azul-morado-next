@@ -3,7 +3,7 @@ import { ArrowLeft, Video, Calendar, Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 const webinars = [{
   id: 1,
-  title: "Cómo validar tu idea de startup",
+  title: "La evolución de las startups",
   description: "Aprende las metodologías más efectivas para validar tu idea antes de invertir tiempo y recursos.",
   date: "Próximamente",
   duration: "60 min",
