@@ -281,15 +281,48 @@ export default function LiquidGradientBackground({
     const container = containerRef.current;
     if (!container) return;
 
-    if (appRef.current) appRef.current.cleanup();
-    appRef.current = new App(container, color1, color2, speed, intensity);
+    // Function to initialize when dimensions are valid
+    const initializeApp = () => {
+      if (container.clientWidth === 0 || container.clientHeight === 0) {
+        return false;
+      }
+      if (appRef.current) appRef.current.cleanup();
+      appRef.current = new App(container, color1, color2, speed, intensity);
+      return true;
+    };
+
+    // Try to initialize immediately
+    if (!initializeApp()) {
+      // If it fails, use ResizeObserver to wait for valid dimensions
+      const resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+            initializeApp();
+            resizeObserver.disconnect();
+            break;
+          }
+        }
+      });
+      resizeObserver.observe(container);
+
+      return () => {
+        resizeObserver.disconnect();
+        if (appRef.current) appRef.current.cleanup();
+      };
+    }
 
     return () => {
       if (appRef.current) appRef.current.cleanup();
     };
   }, [color1, color2, speed, intensity]);
 
-  return <div ref={containerRef} className={className} />;
+  return (
+    <div 
+      ref={containerRef} 
+      className={className}
+      style={{ minWidth: '100%', minHeight: '100%' }}
+    />
+  );
 }
 
 export { LiquidGradientBackground };
