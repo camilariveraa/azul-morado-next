@@ -134,7 +134,7 @@ const Webinars = () => {
           {/* CTA */}
           <div className="mt-16 text-center">
             <p className="text-muted-foreground mb-4">
-              ¿Quieres recibir notificaciones sobre próximos webinars?
+              ¿Quieres tener acceso a nuestro calendario de webinars?
             </p>
             <Button size="lg" className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8">
               Subscríbete a nuestro calendario de webinars
