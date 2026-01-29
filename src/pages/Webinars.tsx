@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Video, Calendar, Users } from "lucide-react";
+import { ArrowLeft, Video, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import NeuralBackground from "@/components/ui/flow-field-background";
+import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
   id: 1,
@@ -56,15 +56,14 @@ const Webinars = () => {
         </div>
       </header>
 
-      {/* Hero with Neural Background */}
+      {/* Hero with Liquid Gradient Background */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <NeuralBackground 
+        <LiquidGradientBackground 
           className="absolute inset-0 -z-10" 
-          color="#818cf8"
-          scale={1}
-          trailOpacity={0.1}
+          color1={[0.506, 0.553, 0.969]} // Purple/accent matching your theme
+          color2={[0.129, 0.137, 0.255]} // Dark blue
           speed={0.8}
-          particleCount={600}
+          intensity={1.6}
         />
         
         <div className="container mx-auto max-w-4xl text-center relative z-10">
