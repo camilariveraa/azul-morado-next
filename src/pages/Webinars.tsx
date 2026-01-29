@@ -82,7 +82,7 @@ const Webinars = () => {
       </section>
 
       {/* Webinars Grid */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 pb-24">
+      <section className="pt-0 pb-24 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {webinars.map(webinar => <div key={webinar.id} className="group relative rounded-2xl bg-card border border-border p-6 hover:border-accent/50 transition-all duration-300">
