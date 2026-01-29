@@ -137,7 +137,7 @@ const Webinars = () => {
               ¿Quieres recibir notificaciones sobre próximos webinars?
             </p>
             <Button size="lg" className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8">
-              Suscribirse a notificaciones
+              Subscríbete a nuestro calendario de webinars
             </Button>
           </div>
         </div>
