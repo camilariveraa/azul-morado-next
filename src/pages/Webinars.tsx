@@ -59,7 +59,7 @@ const Webinars = () => {
       {/* Hero with Liquid Gradient Background */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <LiquidGradientBackground 
-          className="absolute inset-0 -z-10" 
+          className="absolute inset-0 -z-10 w-full h-full" 
           color1={[0.506, 0.553, 0.969]} // Purple/accent matching your theme
           color2={[0.129, 0.137, 0.255]} // Dark blue
           speed={0.8}
