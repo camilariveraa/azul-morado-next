@@ -136,9 +136,11 @@ const Webinars = () => {
             <p className="text-muted-foreground mb-4">
               ¿Quieres tener acceso a nuestro calendario de webinars?
             </p>
-            <Button size="lg" className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8">
-              Subscríbete a nuestro calendario de webinars
-            </Button>
+            <a href="https://luma.com/calendar/cal-X9tMShLCAGk9NQA?period=past" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="bg-gradient-to-r from-accent to-secondary hover:opacity-90 text-white px-8">
+                Subscríbete a nuestro calendario de webinars
+              </Button>
+            </a>
           </div>
         </div>
       </section>
