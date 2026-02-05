@@ -7,7 +7,7 @@ const webinars = [{
   id: 0,
   title: "Startups vs. empresas tradicionales",
   description: "Descubre las diferencias clave entre startups y empresas tradicionales, sus modelos de negocio, cultura organizacional y estrategias de crecimiento.",
-  date: "28 de enero / 2026",
+  date: "3 de febrero / 2026",
   duration: "60 min",
   attendees: "120+",
   status: "upcoming",
