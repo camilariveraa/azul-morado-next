@@ -11,7 +11,7 @@ const webinars = [{
   duration: "60 min",
   attendees: "120+",
   status: "upcoming",
-  recordingUrl: ""
+  recordingUrl: "https://us06web.zoom.us/rec/share/qNS_aD5eWxHjwdrKKJSzX3I7FtUqwhsvPFxNFrJjeKLdD6BgaDEmrvUhQ-oF5ng2.g-0sQdMB4RAdQHVl?startTime=1770160172000"
 }, {
   id: 1,
   title: "La evolución de las startups",
