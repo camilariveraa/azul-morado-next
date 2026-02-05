@@ -8,7 +8,7 @@ import {
   Users,
   MessageSquare,
   HelpCircle,
-  Mail,
+  Video,
   Menu
 } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -53,6 +53,11 @@ function DockDemo() {
       icon: MessageSquare, 
       label: "Testimonios", 
       onClick: () => scrollToSection('testimonials')
+    },
+    { 
+      icon: Video, 
+      label: "Webinars", 
+      onClick: () => scrollToSection('webinars')
     },
     { 
       icon: HelpCircle, 

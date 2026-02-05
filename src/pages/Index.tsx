@@ -68,7 +68,7 @@ const Index = () => {
         <TestimonialsSlider />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-8">
+      <div id="webinars" className="relative -mt-0 lg:-mt-8">
         <Webinars />
         
         {/* Transition overlay */}
