@@ -4,6 +4,15 @@ import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
+  id: 0,
+  title: "Startups vs. empresas tradicionales",
+  description: "Descubre las diferencias clave entre startups y empresas tradicionales, sus modelos de negocio, cultura organizacional y estrategias de crecimiento.",
+  date: "28 de enero / 2026",
+  duration: "60 min",
+  attendees: "120+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
   id: 1,
   title: "La evolución de las startups",
   description: "Este webinar presenta un recorrido claro por la historia real de las startups, desde sus primeras ideas hasta sus decisiones clave de crecimiento.",
