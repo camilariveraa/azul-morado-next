@@ -4,6 +4,15 @@ import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
+  id: -1,
+  title: "Ingeniería de Prompts y Toolkits para nuevos techies",
+  description: "Aprende a dominar el arte de crear prompts efectivos y descubre los toolkits esenciales que todo nuevo profesional tech necesita conocer.",
+  date: "10 de febrero / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: "https://us06web.zoom.us/rec/share/bnmYM19qR7OsZXI3K5pvAhjWHIk932Dsfxl6dxIvSMklYsGSvbm87Mr9Rzu68vZb.CJoReoyJJvErnBXe"
+}, {
   id: 0,
   title: "Startups vs. empresas tradicionales",
   description: "Descubre las diferencias clave entre startups y empresas tradicionales, sus modelos de negocio, cultura organizacional y estrategias de crecimiento.",
