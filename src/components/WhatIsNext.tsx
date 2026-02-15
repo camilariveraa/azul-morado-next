@@ -1,4 +1,4 @@
-import { Brain, Rocket, Users } from "lucide-react";
+import { Brain, Rocket, Users, Heart } from "lucide-react";
 
 const features = [
   {
@@ -17,6 +17,12 @@ const features = [
     icon: Users,
     title: "Comunidad",
     description: "Conecta con jóvenes emprendedores de toda Latinoamérica",
+  },
+  {
+    icon: Heart,
+    title: "Compromiso Social",
+    description:
+      "Desarrolla soluciones tecnológicas con impacto positivo en tu comunidad y en Latinoamérica",
   },
 ];
 
