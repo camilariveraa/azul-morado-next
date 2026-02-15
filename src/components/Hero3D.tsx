@@ -59,8 +59,8 @@ export const Hero3D = () => {
                   <div className="text-sm text-muted-foreground">Pan-regional</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-accent">2x</div>
-                  <div className="text-sm text-muted-foreground">Becas por cupo</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">2 becas</div>
+                  <div className="text-sm text-muted-foreground">Por cada pago</div>
                 </div>
               </div>
             </div>
