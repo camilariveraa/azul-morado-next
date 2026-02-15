@@ -18,12 +18,6 @@ const features = [
     title: "Comunidad",
     description: "Conecta con jóvenes emprendedores de toda Latinoamérica",
   },
-  {
-    icon: Heart,
-    title: "Compromiso Social",
-    description:
-      "Desarrolla soluciones tecnológicas con impacto positivo en tu comunidad y en Latinoamérica",
-  },
 ];
 
 export const WhatIsNext = () => {
@@ -87,6 +81,25 @@ export const WhatIsNext = () => {
                 allowFullScreen
                 className="rounded-lg"
               />
+            </div>
+          </div>
+        </div>
+
+        {/* Compromiso Social */}
+        <div className="max-w-6xl mx-auto mt-8 lg:mt-10">
+          <div className="relative p-6 lg:p-8 rounded-2xl bg-card border border-accent/30 hover:border-accent/50 transition-all duration-300">
+            <div className="flex items-start space-x-4 lg:space-x-5">
+              <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-gradient-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Heart className="w-6 h-6 lg:w-7 lg:h-7 text-foreground" strokeWidth={1.5} />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-2">
+                  Compromiso Social
+                </h3>
+                <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed">
+                  Por cada cupo pago, becamos a 2 high performers que no pueden acceder al programa.
+                </p>
+              </div>
             </div>
           </div>
         </div>
