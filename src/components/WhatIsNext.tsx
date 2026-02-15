@@ -71,7 +71,7 @@ export const WhatIsNext = () => {
 
           {/* Right side - Video Preview */}
           <div className="relative flex justify-center lg:sticky lg:top-8">
-            <div className="w-full max-w-sm aspect-[9/16] rounded-2xl bg-card border border-accent/20 overflow-hidden shadow-lg">
+            <div className="w-full max-w-sm aspect-[9/14] rounded-2xl bg-card border border-accent/20 overflow-hidden shadow-lg">
               <iframe
                 width="100%"
                 height="100%"
