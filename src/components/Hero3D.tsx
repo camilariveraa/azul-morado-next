@@ -29,9 +29,14 @@ export const Hero3D = () => {
                 </p>
               </div>
               
-              <div className="flex flex-col gap-3 sm:gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                 <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-4 sm:px-6 w-fit" asChild>
                   <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg">Aplica ahora
+                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
+                  </a>
+                </Button>
+                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-4 sm:px-6 w-fit" asChild>
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg">Aplica a la beca
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
