@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { Dock } from "@/components/ui/dock-two"
 import {
   Home,
@@ -9,12 +10,14 @@ import {
   MessageSquare,
   HelpCircle,
   Video,
-  Menu
+  Menu,
+  Sparkles
 } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 
 function DockDemo() {
   const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
@@ -63,6 +66,11 @@ function DockDemo() {
       icon: HelpCircle, 
       label: "FAQ", 
       onClick: () => scrollToSection('faq')
+    },
+    {
+      icon: Sparkles,
+      label: "Impacto",
+      onClick: () => navigate('/impacto')
     }
   ]
 
