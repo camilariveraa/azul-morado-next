@@ -29,19 +29,19 @@ export const Hero3D = () => {
                 </p>
               </div>
               
-              <div className="flex flex-row gap-3 w-full max-w-2xl">
-                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-4 sm:px-6 flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg">Aplica ahora
+              <div className="flex flex-col sm:flex-row gap-3 w-full">
+                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
+                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">Aplica ahora
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
-                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-4 sm:px-6 flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg">Aplica a la beca
+                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer">Aplica a la beca
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
-                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-12 px-4 sm:px-6 flex-1" asChild>
-                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg">¿Dudas? Hablemos
+                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
+                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">¿Dudas? Hablemos
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
