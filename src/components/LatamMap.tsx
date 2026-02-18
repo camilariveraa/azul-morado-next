@@ -57,7 +57,7 @@ export function LatamMap() {
           projectionConfig={{
             rotate: [70, 5, 0],
             scale: 220,
-            translate: [280, 420],
+            translate: [280, 380],
           }}
           width={560}
           height={900}

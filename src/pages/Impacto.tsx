@@ -1,114 +1,280 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Heart, MapPin, Monitor, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { LatamMap } from "@/components/LatamMap";
+import { DockDemo } from "@/components/DockDemo";
+import { Footer } from "@/components/Footer";
+
+const stats = [
+  { value: "2:1", label: "Becas por cada cupo pago", icon: Heart },
+  { value: "10+", label: "Países en Latinoamérica", icon: MapPin },
+  { value: "500+", label: "Estudiantes becados", icon: Users },
+  { value: "100%", label: "Sin requisito técnico", icon: Monitor },
+];
 
 export default function Impacto() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Back link */}
-      <div className="max-w-6xl mx-auto px-6 pt-8">
-        <Link
-          to="/"
-          className="text-muted-foreground hover:text-foreground transition-colors text-sm inline-flex items-center gap-1"
-        >
-          ← Volver al inicio
-        </Link>
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+
+      {/* ── Navbar ── */}
+      <div className="sticky top-0 left-0 right-0 z-50 bg-gradient-to-b from-background/95 via-background/90 to-transparent backdrop-blur-sm">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-4 py-4">
+          <DockDemo />
+        </div>
       </div>
 
-      <main className="max-w-6xl mx-auto px-6 py-12 space-y-10">
-        {/* 1. Título principal */}
-        <section>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-left max-w-4xl">
-            En Next, por cada estudiante pago becamos a 2 estudiantes que no
-            tienen la capacidad económica para acceder al programa
+      {/* ── Hero ── */}
+      <section className="relative pt-8 pb-20 bg-gradient-to-b from-background via-background to-muted/20 overflow-hidden">
+        {/* Radial glow behind title */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-accent/8 rounded-full blur-3xl" />
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+          {/* Label */}
+          <div className="flex justify-center mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-medium">
+              <Heart className="w-3.5 h-3.5" />
+              Compromiso Social
+            </span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] text-center max-w-4xl mx-auto">
+            Por cada estudiante pago{" "}
+            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              becamos a 2
+            </span>{" "}
+            que no pueden acceder
           </h1>
-        </section>
 
-        {/* 2. Sección central – 2 columnas */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Columna izquierda – Mapa real */}
-          <div className="rounded-2xl border border-border bg-card min-h-72 md:min-h-96 flex flex-col overflow-visible">
-            <LatamMap />
-          </div>
-
-          {/* Columna derecha – Texto + botón */}
-          <div className="rounded-2xl border border-border bg-card flex flex-col items-center justify-center gap-8 p-8 min-h-72 md:min-h-96">
-            <p className="text-center text-base sm:text-lg leading-relaxed text-foreground font-medium max-w-sm">
-              Para las becas buscamos a personas
-              <br />
-              que sean proactivas y que sean
-              <br />
-              curiosas hacia
-              <br />
-              la tecnología y el emprendimiento
-              <br />
-              <br />
-              <span className="text-muted-foreground font-normal">
-                no hay ningún requisito técnico
-              </span>
-            </p>
-
-            <Button
-              size="lg"
-              className="w-full max-w-xs text-base min-h-12 font-semibold bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity rounded-xl"
-              asChild
-            >
-              <Link to="/becas">APLICA YA</Link>
-            </Button>
-          </div>
-        </section>
-
-        {/* 3. Bloque de aliados */}
-        <section className="rounded-2xl border border-border bg-card p-10 flex flex-col items-center gap-6">
-          <span className="text-muted-foreground font-semibold tracking-widest text-sm uppercase text-center">
-            ROOSTER DE LOGOS DE FUNDACIONES ALIADAS
-          </span>
-          <Button
-            size="lg"
-            variant="outline"
-            className="min-h-12 px-8 rounded-xl text-base border-border hover:bg-muted"
-            asChild
-          >
-            <Link to="/aliados">INSCRIBE TU FUNDACIÓN</Link>
-          </Button>
-        </section>
-
-        {/* 4. Texto donación de computadores */}
-        <section className="text-center max-w-3xl mx-auto">
-          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
-            Además recolectamos y formateamos computadores por medio de una
-            donación condicionada, que si terminan el curso, pueden quedarse con
-            el computador.
+          <p className="mt-6 text-center text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+            En Next creemos que el talento no tiene precio. Nuestro modelo garantiza acceso equitativo al programa para jóvenes de toda Latinoamérica.
           </p>
-        </section>
+        </div>
+      </section>
 
-        {/* 5. Dos CTAs finales */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-16">
-          <Button
-            size="lg"
-            className="min-h-20 h-auto px-6 py-5 rounded-2xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
-            asChild
-          >
-            <Link to="/donar-computadores">
-              ¿No tienes un computador? Puedes ayudar a financiar la
-              recuperación de los computadores aquí
-            </Link>
-          </Button>
+      {/* Transition line */}
+      <div className="relative h-px">
+        <div className="absolute left-1/2 -translate-x-1/2 w-px h-16 -mt-8 bg-gradient-to-b from-accent/50 via-accent/20 to-transparent" />
+      </div>
 
-          <Button
-            size="lg"
-            variant="outline"
-            className="min-h-20 h-auto px-6 py-5 rounded-2xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal border-border hover:bg-muted"
-            asChild
-          >
-            <a href="mailto:hola@next.com">
-              ¿Tienes un computador? Escríbenos
-              <ExternalLink className="ml-2 h-4 w-4 shrink-0" strokeWidth={1.5} />
-            </a>
-          </Button>
-        </section>
-      </main>
+      {/* ── Stats ── */}
+      <section className="py-16 bg-gradient-to-b from-muted/20 via-background to-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {stats.map((stat, i) => (
+              <div
+                key={i}
+                className="group relative p-6 rounded-2xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300 text-center"
+              >
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-3">
+                    <stat.icon className="w-5 h-5 text-white" strokeWidth={1.5} />
+                  </div>
+                  <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-1">
+                    {stat.value}
+                  </div>
+                  <div className="text-sm text-muted-foreground leading-snug">
+                    {stat.label}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Mapa + Beca ── */}
+      <section className="py-16 bg-gradient-to-b from-background via-background to-muted/20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold">
+              Nuestra <span className="text-accent">presencia</span> en LATAM
+            </h2>
+            <p className="mt-3 text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
+              Operamos en los países destacados del mapa. Próximamente en más regiones.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+            {/* Map card */}
+            <div className="group relative rounded-2xl border border-accent/20 bg-card overflow-visible hover:border-accent/40 transition-all duration-300">
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <LatamMap />
+            </div>
+
+            {/* Scholarship card */}
+            <div className="flex flex-col gap-6">
+
+              {/* Criteria card */}
+              <div className="group relative p-8 rounded-2xl border border-accent/20 bg-card hover:border-accent/40 transition-all duration-300 flex-1">
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="relative">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                      <Heart className="w-5 h-5 text-white" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-xl font-semibold">¿Quién puede aplicar a la beca?</h3>
+                  </div>
+
+                  <div className="space-y-3 mb-8">
+                    {[
+                      "Personas proactivas con ganas de aprender",
+                      "Curiosidad hacia la tecnología y el emprendimiento",
+                      "Sin ningún requisito técnico previo",
+                      "Jóvenes de cualquier país de Latinoamérica",
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-start gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2.5 shrink-0" />
+                        <p className="text-muted-foreground text-base leading-relaxed">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button
+                    size="lg"
+                    className="w-full text-base font-semibold bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 transition-opacity rounded-xl min-h-12"
+                    asChild
+                  >
+                    <Link to="/becas">Aplica a la beca →</Link>
+                  </Button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Glow connector */}
+      <div className="relative">
+        <div className="absolute left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+      </div>
+
+      {/* ── Aliados ── */}
+      <section className="py-20 bg-gradient-to-b from-muted/20 via-background to-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="group relative rounded-2xl border border-accent/20 bg-card p-12 hover:border-accent/40 transition-all duration-300 text-center overflow-hidden">
+            {/* Background glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-secondary/5 pointer-events-none" />
+            
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-medium mb-6">
+                <Users className="w-3.5 h-3.5" />
+                Fundaciones aliadas
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4">
+                Red de <span className="text-accent">fundaciones</span>
+              </h2>
+              <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                Trabajamos con fundaciones y organizaciones que nos ayudan a identificar y conectar con los mejores talentos sin recursos en toda la región.
+              </p>
+
+              {/* Logo placeholder grid */}
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 mb-10 max-w-2xl mx-auto">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="aspect-[3/2] rounded-xl border border-border/50 bg-muted/30 flex items-center justify-center"
+                  >
+                    <span className="text-muted-foreground/40 text-xs">Logo</span>
+                  </div>
+                ))}
+              </div>
+
+              <Button
+                size="lg"
+                variant="outline"
+                className="min-h-12 px-8 rounded-xl text-base border-accent/30 hover:bg-accent/10 hover:border-accent/50 transition-all duration-300"
+                asChild
+              >
+                <Link to="/aliados">Inscribe tu fundación →</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Computadores ── */}
+      <section className="py-20 bg-gradient-to-b from-background to-muted/20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="text-center mb-12">
+            <div className="flex justify-center mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                <Monitor className="w-6 h-6 text-white" strokeWidth={1.5} />
+              </div>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4">
+              Computadores para <span className="text-accent">todos</span>
+            </h2>
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+              Recolectamos y formateamos computadores a través de una donación condicionada. Si el estudiante termina el curso, puede{" "}
+              <span className="text-foreground font-medium">quedarse con el computador</span>.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {/* CTA 1 */}
+            <div className="group relative p-8 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-secondary/10 hover:border-primary/50 transition-all duration-300 flex flex-col gap-4">
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <div className="relative">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4">
+                  <Heart className="w-5 h-5 text-white" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-lg font-semibold mb-2">¿No tienes computador?</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  Puedes ayudar a financiar la recuperación y formateo de computadores para que lleguen a quienes más los necesitan.
+                </p>
+                <Button
+                  size="default"
+                  className="w-full bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 transition-opacity rounded-xl font-semibold"
+                  asChild
+                >
+                  <Link to="/donar-computadores">Financiar aquí →</Link>
+                </Button>
+              </div>
+            </div>
+
+            {/* CTA 2 */}
+            <div className="group relative p-8 rounded-2xl border border-accent/20 bg-card hover:border-accent/40 transition-all duration-300 flex flex-col gap-4">
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <div className="relative">
+                <div className="w-10 h-10 rounded-xl bg-card border border-accent/30 flex items-center justify-center mb-4">
+                  <Monitor className="w-5 h-5 text-accent" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-lg font-semibold mb-2">¿Tienes un computador?</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  Escríbenos directamente y cuéntanos sobre el equipo. Podemos recogerlo y darle una segunda vida.
+                </p>
+                <Button
+                  size="default"
+                  variant="outline"
+                  className="w-full border-accent/30 hover:bg-accent/10 hover:border-accent/50 rounded-xl transition-all duration-300"
+                  asChild
+                >
+                  <a href="mailto:hola@next.com" className="flex items-center justify-center gap-2">
+                    Escríbenos
+                    <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final transition to footer */}
+      <div className="relative">
+        <div className="h-16 bg-gradient-to-b from-muted/20 to-muted/30" />
+      </div>
+
+      <Footer />
     </div>
   );
 }
