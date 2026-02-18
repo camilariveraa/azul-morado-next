@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { LatamMap } from "@/components/LatamMap";
 
 export default function Impacto() {
   return (
@@ -26,11 +27,9 @@ export default function Impacto() {
 
         {/* 2. Sección central – 2 columnas */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Columna izquierda – Mapa placeholder */}
-          <div className="rounded-2xl border border-border bg-card flex items-center justify-center min-h-72 md:min-h-96">
-            <span className="text-muted-foreground font-semibold tracking-widest text-sm uppercase text-center px-6">
-              MAPA DE LATAM
-            </span>
+          {/* Columna izquierda – Mapa real */}
+          <div className="rounded-2xl border border-border bg-card overflow-hidden min-h-72 md:min-h-96 flex flex-col">
+            <LatamMap />
           </div>
 
           {/* Columna derecha – Texto + botón */}
