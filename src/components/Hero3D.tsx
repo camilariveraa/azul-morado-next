@@ -32,7 +32,7 @@ export const Hero3D = () => {
               
               <div className="flex flex-col sm:flex-row gap-3 w-full">
                 <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">Aplica ahora
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">Aplica ahora
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
