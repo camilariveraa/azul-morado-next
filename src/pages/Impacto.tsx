@@ -13,7 +13,7 @@ const fundacionesLogos = [
   { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos", invert: true },
   { src: "/fundaciones/fundacion-acres.png", alt: "Fundación Acres", width: 180, height: 60 },
   { src: "/fundaciones/tecnolochicas.png", alt: "Tecnolochicas México" },
-  { src: "/fundaciones/posible-2026.png", alt: "POSiBLE 2026", invert: true },
+  { src: "/fundaciones/posible-2026.png", alt: "POSiBLE 2026" },
 ];
 
 
