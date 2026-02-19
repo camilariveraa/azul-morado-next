@@ -32,7 +32,7 @@ export default function Impacto() {
       <main className="max-w-6xl mx-auto px-6">
         {/* 1. Map + Card section */}
         <section className="py-16">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
             {/* Left column — label + map + legend */}
             <div className="md:col-span-3 flex flex-col">
               <span className="text-xs tracking-widest text-violet-400 uppercase mb-2">
@@ -42,8 +42,8 @@ export default function Impacto() {
             </div>
 
             {/* Right column — heading + card */}
-            <div className="md:col-span-2 flex flex-col">
-              <h1 className="text-2xl font-bold text-white leading-snug mb-4">
+            <div className="md:col-span-2 flex flex-col self-start">
+              <h1 className="text-xl md:text-2xl font-bold text-white leading-snug mb-4">
                 En Next, por cada estudiante pago becamos a 2 estudiantes que no tienen la capacidad económica para acceder al programa
               </h1>
               <div
