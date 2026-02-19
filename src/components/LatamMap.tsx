@@ -39,14 +39,12 @@ function LatamMap() {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; content: string } | null>(null);
 
   return (
-    <div className="w-full h-full flex flex-col">
-      {/* Label */}
-      <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED] mb-2">
+    <div className="w-full flex flex-col">
+      <span className="text-xs font-semibold tracking-widest text-violet-500 uppercase mb-3">
         Países con presencia
       </span>
 
-      {/* Map */}
-      <div className="relative w-full flex-1 min-h-0 max-h-[300px] md:max-h-none overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ height: 480 }}>
         {tooltip && (
           <div
             className="pointer-events-none absolute z-50 rounded-lg bg-gray-900/90 px-3 py-1.5 text-xs text-white shadow-lg whitespace-nowrap"
@@ -57,7 +55,7 @@ function LatamMap() {
         )}
         <ComposableMap
           projection="geoNaturalEarth1"
-          projectionConfig={{ scale: 160, center: [-80, 5] }}
+          projectionConfig={{ scale: 200, center: [-75, 5] }}
           width={800}
           height={900}
           style={{ width: "100%", height: "100%", background: "transparent" }}
@@ -108,11 +106,10 @@ function LatamMap() {
         </ComposableMap>
       </div>
 
-      {/* Legend */}
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 pt-3">
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">
         {LEGEND.map((item) => (
-          <div key={item.name} className="flex items-center gap-1.5 text-xs sm:text-sm text-foreground whitespace-nowrap">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm shrink-0" style={{ backgroundColor: "#7C3AED" }} />
+          <div key={item.name} className="flex items-center gap-1.5 text-xs text-gray-400 whitespace-nowrap">
+            <span className="inline-block h-2 w-2 rounded-sm shrink-0 bg-violet-600" />
             <span>{item.flag} {item.name}</span>
           </div>
         ))}

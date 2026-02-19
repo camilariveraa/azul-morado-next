@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { LogoCloud } from "@/components/ui/logo-cloud";
@@ -8,6 +8,12 @@ const fundacionesLogos = [
   { src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
   { src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
   { src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" },
+];
+
+const CHECKLIST = [
+  "Sin requisitos técnicos",
+  "100% online y flexible",
+  "Mentoría personalizada",
 ];
 
 export default function Impacto() {
@@ -24,57 +30,56 @@ export default function Impacto() {
       </div>
 
       <main className="max-w-6xl mx-auto px-6">
-        {/* 1. Hero heading */}
-        <section className="py-20">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-left max-w-4xl">
+        {/* 1. Scholarships section */}
+        <section className="py-16">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight max-w-4xl mb-10">
             En Next, por cada estudiante pago becamos a 2 estudiantes que no
             tienen la capacidad económica para acceder al programa
           </h1>
-        </section>
 
-        <div className="border-t border-white/5" />
-
-        {/* 2. Map + Card — two columns */}
-        <section className="py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             {/* Left — Map */}
-            <div className="flex flex-col h-full">
-              <LatamMap />
-            </div>
+            <LatamMap />
 
-            {/* Right — Info card */}
-            <div className="rounded-2xl border border-white/10 bg-[#111118] flex flex-col items-center justify-center gap-8 p-8">
-              <p className="text-center text-base sm:text-lg leading-relaxed text-foreground font-medium max-w-sm">
-                Para las becas buscamos a personas
-                <br />
-                que sean proactivas y que sean
-                <br />
-                curiosas hacia
-                <br />
-                la tecnología y el emprendimiento
-                <br />
-                <br />
-                <span className="text-gray-400 font-normal">
-                  no hay ningún requisito técnico
-                </span>
+            {/* Right — Redesigned card */}
+            <div className="bg-zinc-900 border border-white/10 rounded-2xl p-8 flex flex-col">
+              <span className="bg-violet-600/20 text-violet-400 text-xs px-3 py-1 rounded-full inline-block self-start mb-5">
+                🎯 Beca Next
+              </span>
+
+              <p className="text-white text-xl font-medium leading-relaxed text-center mb-6">
+                Buscamos personas proactivas y curiosas hacia la tecnología y el emprendimiento
               </p>
+
+              <div className="space-y-3 mb-6">
+                {CHECKLIST.map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-gray-300 text-sm">
+                    <Check className="h-4 w-4 text-violet-400 shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
 
               <Button
                 size="lg"
-                className="w-full max-w-xs text-base py-4 px-8 font-semibold bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity rounded-xl"
+                className="w-full py-4 font-bold text-base bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-xl hover:opacity-90 transition"
                 asChild
               >
-                <Link to="/becas">APLICA YA</Link>
+                <Link to="/becas">APLICA YA →</Link>
               </Button>
+
+              <p className="text-gray-500 text-xs italic text-center mt-4">
+                "Por cada estudiante pago, becamos a 2 más"
+              </p>
             </div>
           </div>
         </section>
 
         <div className="border-t border-white/5" />
 
-        {/* 3. Foundations */}
-        <section className="py-20 flex flex-col items-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED] mb-4">
+        {/* 2. Foundations */}
+        <section className="py-16 flex flex-col items-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-violet-500 mb-4">
             Nuestros aliados
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-foreground text-center">
@@ -98,8 +103,8 @@ export default function Impacto() {
 
         <div className="border-t border-white/5" />
 
-        {/* 4. Computer donation text */}
-        <section className="py-20 text-center max-w-3xl mx-auto">
+        {/* 3. Computer donation */}
+        <section className="py-16 text-center max-w-3xl mx-auto">
           <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
             Además recolectamos y formateamos computadores por medio de una
             donación condicionada, que si terminan el curso, pueden quedarse con
@@ -107,8 +112,8 @@ export default function Impacto() {
           </p>
         </section>
 
-        {/* 5. Two CTAs */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-20">
+        {/* 4. Two CTAs */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-16">
           <Button
             size="lg"
             className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
