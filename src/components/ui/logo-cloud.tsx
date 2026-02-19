@@ -23,7 +23,7 @@ export function LogoCloud({ className, logos, ...props }: LogoCloudProps) {
             alt={logo.alt}
             width={logo.width ?? 120}
             height={logo.height ?? 40}
-            className="h-16 sm:h-20 w-auto object-contain brightness-0 invert opacity-70 hover:opacity-100 transition-opacity"
+            className="h-16 sm:h-20 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
           />
         ))}
       </InfiniteSlider>
