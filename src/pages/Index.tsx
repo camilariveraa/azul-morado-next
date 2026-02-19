@@ -4,6 +4,7 @@ import { Journey } from "@/components/Journey";
 import { Mentors } from "@/components/Mentors";
 import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 import { MidPageCTA } from "@/components/MidPageCTA";
+import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { Webinars } from "@/components/Webinars";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -40,6 +41,8 @@ const Index = () => {
       <div className="py-24">
         <TestimonialsSlider />
       </div>
+
+      <ProjectsGallery />
 
       <MidPageCTA />
 
