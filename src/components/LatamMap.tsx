@@ -17,9 +17,8 @@ const HIGHLIGHTED_COUNTRIES: Record<string, { name: string; flag: string }> = {
   "124": { name: "Canadá", flag: "🇨🇦" },
 };
 
-// All country IDs in the Americas
 const AMERICAS_IDS = new Set([
-  "840","124","484","170","604","032","068", // highlighted
+  "840","124","484","170","604","032","068",
   "076","152","218","600","858","862","328","740","254","320",
   "340","558","188","591","214","332","044","192","388","780",
   "222","084","630","238","533","136","052",
@@ -40,14 +39,17 @@ function LatamMap() {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; content: string } | null>(null);
 
   return (
-    <div className="w-full h-full flex flex-col gap-2">
-      <h3 className="text-base sm:text-lg font-bold text-center bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] bg-clip-text text-transparent">
-        Países con builders becados
-      </h3>
-      <div className="relative w-full h-full overflow-hidden">
+    <div className="w-full h-full flex flex-col">
+      {/* Label */}
+      <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED] mb-2">
+        Países con presencia
+      </span>
+
+      {/* Map */}
+      <div className="relative w-full flex-1 min-h-0 max-h-[300px] md:max-h-none overflow-hidden">
         {tooltip && (
           <div
-            className="pointer-events-none absolute z-50 rounded-lg bg-gray-900 px-3 py-1.5 text-xs text-white shadow-lg whitespace-nowrap"
+            className="pointer-events-none absolute z-50 rounded-lg bg-gray-900/90 px-3 py-1.5 text-xs text-white shadow-lg whitespace-nowrap"
             style={{ left: tooltip.x, top: tooltip.y, transform: "translate(-50%, -120%)" }}
           >
             {tooltip.content}
@@ -106,10 +108,11 @@ function LatamMap() {
         </ComposableMap>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-4 px-2">
+      {/* Legend */}
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 pt-3">
         {LEGEND.map((item) => (
-          <div key={item.name} className="flex items-center gap-2 text-sm text-foreground">
-            <span className="inline-block h-3 w-3 rounded-sm shrink-0" style={{ backgroundColor: "#7C3AED" }} />
+          <div key={item.name} className="flex items-center gap-1.5 text-xs sm:text-sm text-foreground whitespace-nowrap">
+            <span className="inline-block h-2.5 w-2.5 rounded-sm shrink-0" style={{ backgroundColor: "#7C3AED" }} />
             <span>{item.flag} {item.name}</span>
           </div>
         ))}
