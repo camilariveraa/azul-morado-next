@@ -40,7 +40,10 @@ function LatamMap() {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; content: string } | null>(null);
 
   return (
-    <div className="w-full h-full flex flex-col gap-4">
+    <div className="w-full h-full flex flex-col gap-2">
+      <h3 className="text-sm font-medium text-muted-foreground text-center">
+        Países con builders becados
+      </h3>
       <div className="relative w-full h-full overflow-hidden">
         {tooltip && (
           <div
@@ -52,7 +55,7 @@ function LatamMap() {
         )}
         <ComposableMap
           projection="geoNaturalEarth1"
-          projectionConfig={{ scale: 180, center: [-80, 10] }}
+          projectionConfig={{ scale: 160, center: [-80, 5] }}
           width={800}
           height={900}
           style={{ width: "100%", height: "100%", background: "transparent" }}
