@@ -1,62 +1,94 @@
 
-# 3 Mejoras rapidas de UX y UI
 
-Basado en tus respuestas:
-- **CTA principal**: Aplicar al programa
-- **Problema**: Demasiados botones en el hero y demasiados items en el dock
-- **Estilo**: Futurista y llamativo, pero minimalista
+# Mejora del flujo principal (UX) de la app
 
----
+## Analisis del flujo actual
 
-## Mejora 1: Hero simplificado -- un solo CTA dominante
-
-**Problema actual**: 3 botones compiten por atencion (Aplica ahora, Impacto, Dudas Hablemos). El visitante no sabe que hacer primero.
-
-**Solucion**: Jerarquia visual clara con 1 boton principal + 2 secundarios mas discretos.
-
-- "Aplica ahora" se queda como boton grande con gradiente (variant hero) -- es el unico con color
-- "Impacto" y "Dudas? Hablemos" se convierten en botones ghost/outline mas pequenos debajo, en una fila separada con texto mas chico
-- Esto crea una jerarquia visual clara: accion principal arriba, secundarias abajo
+Hoy un visitante en tu homepage recorre **9 secciones** antes de llegar al footer:
 
 ```text
-[ ========= APLICA AHORA ========= ]   <-- grande, gradiente, protagonista
-
-   Impacto    |    Dudas? Hablemos     <-- links discretos tipo ghost, mas pequenos
+Hero --> Que es NEXT --> Programa --> Travesia --> Mentores --> Testimonios --> Webinars --> FAQ --> Footer
 ```
 
-**Archivos a modificar**: `src/components/Hero3D.tsx`
+**Problemas detectados:**
+
+1. **3 secciones explican lo mismo** (Que es NEXT, Programa, Travesia) -- el visitante se pierde en detalles antes de convencerse
+2. **0 CTAs intermedios** -- hay un CTA en el hero y otro al final. Si alguien scrollea 5 secciones y esta convencido, no tiene donde hacer click hasta llegar abajo
+3. **El Footer tiene un Typeform distinto** al del Hero -- hay que unificar
+4. **Demasiado scroll** para llegar a la prueba social (testimonios estan en la seccion 6 de 9)
 
 ---
 
-## Mejora 2: Dock reducido a lo esencial
+## Flujo propuesto: 5 pasos claros
 
-**Problema actual**: 9 items en el dock (Inicio, Que es NEXT, Programa, Travesia, Mentores, Testimonios, Webinars, FAQ, Impacto). Demasiadas opciones genera paralisis.
+La logica es: **Enganchar --> Explicar --> Probar --> Resolver dudas --> Convertir**
 
-**Solucion**: Reducir a 4-5 items clave agrupando conceptos:
-
-1. **Inicio** (Home)
-2. **Programa** (agrupa "Que es NEXT" + "Programa" + "Travesia")
-3. **Mentores** (se queda)
-4. **FAQ** (agrupa dudas generales)
-5. **Impacto** (link a /impacto)
-
-Se eliminan como items separados: "Que es NEXT", "Travesia", "Testimonios", "Webinars" (siguen existiendo en la pagina, solo no estan en el dock).
-
-**Archivos a modificar**: `src/components/DockDemo.tsx`
+```text
+PASO 1: Hero (enganchar + CTA principal)
+   |
+PASO 2: Que es NEXT + Programa (explicar -- consolidado en 1 seccion)
+   |
+PASO 3: Mentores + Testimonios (prueba social)
+   |
+   --- CTA intermedio: "Aplica ahora" ---
+   |
+PASO 4: Webinars + FAQ (resolver dudas restantes)
+   |
+PASO 5: Footer (ultimo CTA unificado)
+```
 
 ---
 
-## Mejora 3: Pulir espaciado y contraste visual
+## Cambios concretos
 
-**Problema**: Algunas secciones se sienten apretadas y los separadores entre secciones son muy sutiles.
+### 1. Consolidar "Que es NEXT" + "Programa" + "Travesia" en 2 secciones
 
-**Solucion**: Ajustes puntuales sin redisenar nada:
+**Eliminar la seccion "Programa diseñado para ti" (ProgramCards)** porque repite contenido que ya esta en "Que es NEXT" (los 4 feature cards ya cubren IA, emprendimiento, comunidad). La Travesia (timeline de 8 semanas) se queda como segunda seccion del programa porque aporta informacion concreta y diferente.
 
-- **Stats del hero** (8 semanas, 100% Virtual, etc.): Agregar un borde sutil o fondo translucido (`bg-white/5 rounded-xl p-4`) para que se lean como un bloque diferenciado y no como texto suelto
-- **Separadores entre secciones en Index**: Cambiar los conectores visuales actuales (lineas y glows muy sutiles) por un espaciado mas generoso (`py-24` en lugar de la superposicion negativa `-mt-16`) para que cada seccion respire mas -- estilo minimalista
-- **Hero subtitle**: Aumentar ligeramente el tamano del subtitulo de `text-base sm:text-lg` a `text-lg sm:text-xl` para mejor legibilidad
+**Resultado**: 3 secciones del programa pasan a ser 2.
 
-**Archivos a modificar**: `src/components/Hero3D.tsx`, `src/pages/Index.tsx`
+**Archivos a modificar**: `src/pages/Index.tsx` (eliminar ProgramCards del layout)
+
+### 2. Subir Testimonios mas arriba + agregar CTA intermedio
+
+Mover testimonios justo despues de Mentores para que la prueba social este mas cerca del principio. Agregar un **CTA intermedio simple** entre la prueba social y los webinars -- una franja centrada con el boton "Aplica ahora" que lleva al mismo Typeform del hero.
+
+**Resultado**: El visitante convencido puede aplicar sin scrollear hasta el footer.
+
+**Archivos a modificar**: `src/pages/Index.tsx` (reordenar secciones + agregar componente CTA intermedio)
+
+**Archivo nuevo**: `src/components/MidPageCTA.tsx` (componente simple: titulo + boton)
+
+### 3. Unificar el link de Typeform en el Footer
+
+El footer actualmente apunta a `CEZ0xq1V` (formulario diferente). Cambiarlo al mismo link del hero (`CZJGX4NT`) y simplificar a un solo boton "Aplica ahora" en lugar de dos botones grandes.
+
+Mantener "Habla con el equipo" como link secundario mas discreto (similar a lo que hicimos en el hero).
+
+**Archivos a modificar**: `src/components/Footer.tsx`
+
+### 4. Resultado final del orden de secciones
+
+| # | Seccion | Proposito |
+|---|---------|-----------|
+| 1 | Hero | Enganchar + CTA principal |
+| 2 | Que es NEXT (con video) | Explicar el programa |
+| 3 | Travesia (timeline) | Detallar semana a semana |
+| 4 | Mentores | Prueba social - quienes enseñan |
+| 5 | Testimonios | Prueba social - resultados reales |
+| 6 | **CTA intermedio** (nuevo) | Conversion a mitad de pagina |
+| 7 | Webinars | Contenido que genera confianza |
+| 8 | FAQ | Resolver objeciones |
+| 9 | Footer | CTA final unificado |
+
+---
+
+## Que sobra y que falta
+
+**Sobra:**
+- La seccion **ProgramCards** ("Programa diseñado para ti") -- es redundante con "Que es NEXT" que ya tiene los 4 pilares
+
+**No falta ninguna pantalla** -- las 2 paginas actuales (Index e Impacto) cubren bien los dos flujos: el visitante que quiere aplicar (Index) y el que quiere entender el impacto social (Impacto, accesible desde el dock)
 
 ---
 
@@ -64,8 +96,8 @@ Se eliminan como items separados: "Que es NEXT", "Travesia", "Testimonios", "Web
 
 | Archivo | Cambio |
 |---------|--------|
-| `src/components/Hero3D.tsx` | Jerarquia de CTAs + stats con fondo + subtitulo mas grande |
-| `src/components/DockDemo.tsx` | Reducir de 9 a 5 items |
-| `src/pages/Index.tsx` | Espaciado entre secciones mas generoso |
+| `src/pages/Index.tsx` | Eliminar ProgramCards, reordenar secciones, agregar MidPageCTA |
+| `src/components/MidPageCTA.tsx` | Nuevo: franja simple con CTA "Aplica ahora" |
+| `src/components/Footer.tsx` | Unificar Typeform link, simplificar a 1 CTA principal + 1 secundario |
 
-Ninguna seccion se elimina ni se redisena. Son ajustes quirurgicos de jerarquia, densidad y contraste.
+No se toca ninguna seccion internamente (ni Hero, ni Mentores, ni FAQ, etc). Solo se cambia el orden y se agrega 1 componente nuevo.
