@@ -1,4 +1,4 @@
-import { ExternalLink, Check } from "lucide-react";
+import { ExternalLink, Check, Laptop, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { LogoCloud } from "@/components/ui/logo-cloud";
@@ -119,8 +119,8 @@ export default function Impacto() {
         <div className="border-t border-white/5" />
 
         {/* 3. Computer donation */}
-        <section className="py-16 text-center max-w-3xl mx-auto">
-          <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
+        <section className="text-center max-w-xl mx-auto mt-8">
+          <p className="text-gray-400 text-sm leading-relaxed">
             Además recolectamos y formateamos computadores por medio de una
             donación condicionada, que si terminan el curso, pueden quedarse con
             el computador.
@@ -128,31 +128,32 @@ export default function Impacto() {
         </section>
 
         {/* 4. Two CTAs */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-16">
-          <Button
-            size="lg"
-            className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
-            asChild>
+        <div className="border-t border-white/5 pt-8 mt-8 pb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Button
+              size="lg"
+              className="min-h-[80px] px-8 py-6 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-500 hover:opacity-90 transition-all duration-200 flex items-center gap-3 justify-center"
+              asChild>
+              <Link to="/donar-computadores">
+                <Laptop size={18} strokeWidth={1.5} />
+                ¿Sin computador? Ayuda a recuperar uno →
+              </Link>
+            </Button>
 
-            <Link to="/donar-computadores">
-              ¿No tienes un computador? Puedes ayudar a financiar la
-              recuperación de los computadores aquí
-            </Link>
-          </Button>
-
-          <Button
-            size="lg"
-            variant="outline"
-            className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
-            asChild>
-
-            <a href="mailto:hola@next.com">
-              ¿Tienes un computador? Escríbenos
-              <ExternalLink className="ml-2 h-4 w-4 shrink-0" strokeWidth={1.5} />
-            </a>
-          </Button>
-        </section>
+            <Button
+              size="lg"
+              variant="outline"
+              className="min-h-[80px] px-8 py-6 rounded-2xl text-sm font-semibold text-white bg-transparent border-2 border-white/20 hover:border-violet-500/50 hover:bg-white/5 transition-all duration-200 flex items-center gap-3 justify-center"
+              asChild>
+              <a href="mailto:hola@next.com">
+                <Monitor size={18} strokeWidth={1.5} />
+                ¿Tienes un computador? Escríbenos
+                <ExternalLink size={14} className="text-gray-400" strokeWidth={1.5} />
+              </a>
+            </Button>
+          </div>
+        </div>
       </main>
-    </div>);
-
+    </div>
+  );
 }
