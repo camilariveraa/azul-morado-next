@@ -35,7 +35,7 @@ export default function Impacto() {
         {/* 2. Sección central – 2 columnas */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Columna izquierda – Mapa placeholder */}
-          <div className="rounded-2xl overflow-hidden">
+          <div className="overflow-hidden h-full flex items-center">
             <LatamMap />
           </div>
 
