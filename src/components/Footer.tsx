@@ -16,17 +16,20 @@ export const Footer = () => {
             Únete a la próxima generación de emprendedores tecnológicos de LATAM
           </p>
           
-          <div className="flex flex-col gap-4 justify-center items-center">
-            <Button size="lg" variant="hero" className="text-lg" asChild>
-              <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
-                Aplica a nuestros cohortes →
+          <div className="flex flex-col gap-3 justify-center items-center">
+            <Button size="lg" variant="hero" className="text-lg min-h-14 px-8" asChild>
+              <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">
+                Aplica ahora →
               </a>
             </Button>
-            <Button size="lg" variant="hero" className="text-lg" asChild>
-              <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="mx-px my-px text-3xl">
-                Habla con el equipo →
-              </a>
-            </Button>
+            <a
+              href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-muted-foreground hover:text-accent transition-colors"
+            >
+              ¿Dudas? Habla con el equipo
+            </a>
           </div>
         </div>
         
