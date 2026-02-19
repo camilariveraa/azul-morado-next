@@ -11,7 +11,7 @@ const fundacionesLogos = [
   { src: "/fundaciones/karis-lnv.png", alt: "Fundación Karis & Liceo Nueva Vida" },
   { src: "/fundaciones/manos-corazon.jpeg", alt: "Fundación Manos y Corazón" },
   { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos" },
-  { src: "/fundaciones/fundacion-acres.png", alt: "Fundación Acres" },
+  { src: "/fundaciones/fundacion-acres.png", alt: "Fundación Acres", width: 180, height: 60 },
   { src: "/fundaciones/tecnolochicas.png", alt: "Tecnolochicas México" },
 ];
 
