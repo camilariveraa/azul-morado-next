@@ -46,9 +46,9 @@ export const Hero3D = () => {
                   </Button>
                   <span className="text-muted-foreground/30">|</span>
                   <Button variant="ghost" size="sm" className="text-sm text-muted-foreground hover:text-foreground" asChild>
-                    <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">
-                      ¿Dudas? Hablemos
-                    </a>
+                    <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="text-justify">
+
+                  </a>
                   </Button>
                 </div>
               </div>
