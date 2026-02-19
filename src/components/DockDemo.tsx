@@ -33,34 +33,14 @@ function DockDemo() {
       onClick: () => scrollToSection('hero')
     },
     { 
-      icon: Info, 
-      label: "¿Qué es NEXT?", 
-      onClick: () => scrollToSection('what-is-next')
-    },
-    { 
       icon: BookOpen, 
       label: "Programa", 
-      onClick: () => scrollToSection('program')
-    },
-    { 
-      icon: Map, 
-      label: "Travesía", 
-      onClick: () => scrollToSection('journey')
+      onClick: () => scrollToSection('what-is-next')
     },
     { 
       icon: Users, 
       label: "Mentores", 
       onClick: () => scrollToSection('mentors')
-    },
-    { 
-      icon: MessageSquare, 
-      label: "Testimonios", 
-      onClick: () => scrollToSection('testimonials')
-    },
-    { 
-      icon: Video, 
-      label: "Webinars", 
-      onClick: () => scrollToSection('webinars')
     },
     { 
       icon: HelpCircle, 
