@@ -68,7 +68,7 @@ export default function Impacto() {
         </section>
 
         {/* 3. Bloque de aliados */}
-        <section className="rounded-2xl border border-border bg-card py-10 px-6 flex flex-col items-center gap-8 overflow-hidden">
+        <section className="flex flex-col items-center gap-8 overflow-hidden py-4">
           <div className="text-center space-y-2">
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
               Fundaciones aliadas
