@@ -33,7 +33,7 @@ export const WhatIsNext = () => {
       className="py-8 lg:py-12 bg-gradient-to-b from-background via-background to-muted/20"
     >
       <div className="container px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-6 lg:mb-8">
+        <div className="max-w-3xl mx-auto text-center space-y-5 mb-10 lg:mb-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold">
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
@@ -47,13 +47,13 @@ export const WhatIsNext = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto items-start">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto items-start">
           {/* Left side - Features */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group relative p-4 lg:p-5 rounded-xl bg-card border border-accent/20 hover:border-accent/50 transition-all duration-300"
+                className="group relative p-5 lg:p-6 rounded-2xl bg-card border border-border shadow-card hover:border-accent/50 transition-all duration-300"
               >
                 <div className="flex items-start space-x-3 lg:space-x-4">
                   <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-primary flex items-center justify-center flex-shrink-0 mt-0.5">
