@@ -22,7 +22,7 @@ const AMERICAS_IDS = new Set([
   "840","124","484","170","604","032","068", // highlighted
   "076","152","218","600","858","862","328","740","254","320",
   "340","558","188","591","214","332","044","192","388","780",
-  "222","084","862","862","304","630","238","533","136","052",
+  "222","084","630","238","533","136","052",
   "660","670","500","796","092","850",
 ]);
 
@@ -41,7 +41,7 @@ function LatamMap() {
 
   return (
     <div className="w-full h-full flex flex-col gap-2">
-      <h3 className="text-sm font-medium text-muted-foreground text-center">
+      <h3 className="text-base sm:text-lg font-bold text-center bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] bg-clip-text text-transparent">
         Países con builders becados
       </h3>
       <div className="relative w-full h-full overflow-hidden">
