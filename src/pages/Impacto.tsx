@@ -12,7 +12,6 @@ const fundacionesLogos = [
   { src: "/fundaciones/manos-corazon.jpeg", alt: "Fundación Manos y Corazón" },
   { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos" },
   { src: "/fundaciones/fundacion-acres.png", alt: "Fundación Acres" },
-  { src: "/fundaciones/posible-2026.png", alt: "POSiBLE 2026" },
   { src: "/fundaciones/tecnolochicas.png", alt: "Tecnolochicas México" },
 ];
 
