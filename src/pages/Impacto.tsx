@@ -134,7 +134,7 @@ export default function Impacto() {
               size="lg"
               className="min-h-[80px] px-8 py-6 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-500 hover:opacity-90 transition-all duration-200 flex items-center gap-3 justify-center"
               asChild>
-              <Link to="/donar-computadores">
+              <Link to="/donar-computadores">¿No tienes computador? Ayuda a recuperar uno →
                 <Laptop size={18} strokeWidth={1.5} />
                 ¿Sin computador? Ayuda a recuperar uno →
               </Link>
@@ -154,6 +154,6 @@ export default function Impacto() {
           </div>
         </div>
       </main>
-    </div>
-  );
+    </div>);
+
 }
