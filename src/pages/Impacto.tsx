@@ -7,7 +7,6 @@ import LatamMap from "@/components/LatamMap";
 const fundacionesLogos = [
   { src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
   { src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
-  { src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" },
   { src: "/fundaciones/proyecto-de-vida.png", alt: "Fundación Proyecto de Vida" },
   { src: "/fundaciones/karis-lnv.png", alt: "Fundación Karis & Liceo Nueva Vida" },
   { src: "/fundaciones/manos-corazon.jpeg", alt: "Fundación Manos y Corazón" },

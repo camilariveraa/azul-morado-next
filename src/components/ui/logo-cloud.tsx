@@ -19,7 +19,7 @@ export function LogoCloud({ className, logos, ...props }: LogoCloudProps) {
         {logos.map((logo) => (
           <div
             key={logo.alt}
-            className="flex items-center justify-center h-20 sm:h-24 px-6 rounded-xl bg-white/10 backdrop-blur-sm"
+            className="flex items-center justify-center h-20 sm:h-24 px-6"
           >
             <img
               src={logo.src}
