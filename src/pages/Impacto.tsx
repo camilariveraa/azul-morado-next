@@ -5,16 +5,16 @@ import { LogoCloud } from "@/components/ui/logo-cloud";
 import LatamMap from "@/components/LatamMap";
 
 const fundacionesLogos = [
-  { src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
-  { src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
-  { src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" },
-];
+{ src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
+{ src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
+{ src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" }];
+
 
 const CHECKLIST = [
-  "Sin requisitos técnicos",
-  "100% online y flexible",
-  "Mentoría personalizada",
-];
+"Sin requisitos técnicos",
+"100% online y flexible",
+"Mentoría personalizada"];
+
 
 export default function Impacto() {
   return (
@@ -23,8 +23,8 @@ export default function Impacto() {
       <div className="max-w-6xl mx-auto px-6 pt-8">
         <Link
           to="/"
-          className="text-gray-400 hover:text-foreground transition-colors text-sm inline-flex items-center gap-1"
-        >
+          className="text-gray-400 hover:text-foreground transition-colors text-sm inline-flex items-center gap-1">
+
           ← Volver al inicio
         </Link>
       </div>
@@ -50,12 +50,12 @@ export default function Impacto() {
                 className="rounded-2xl border border-violet-900/40 p-7 flex flex-col"
                 style={{
                   backgroundColor: "#13131a",
-                  boxShadow: "0 0 40px rgba(124,58,237,0.15)",
-                }}
-              >
-              <span className="bg-violet-600/20 border border-violet-500/30 text-violet-400 text-xs px-3 py-1 rounded-full w-fit mb-5">
-                🎯 Beca Next
-              </span>
+                  boxShadow: "0 0 40px rgba(124,58,237,0.15)"
+                }}>
+
+              
+
+
 
               <p className="text-white text-lg font-medium leading-snug mb-5">
                 Buscamos personas proactivas y curiosas hacia la tecnología y el emprendimiento
@@ -64,21 +64,21 @@ export default function Impacto() {
               <div className="border-t border-white/[0.08] my-4" />
 
               <div className="space-y-3">
-                {CHECKLIST.map((item) => (
+                {CHECKLIST.map((item) =>
                   <div key={item} className="flex items-center gap-2 text-gray-300 text-sm">
                     <Check className="h-4 w-4 text-violet-400 shrink-0" />
                     <span>{item}</span>
                   </div>
-                ))}
+                  )}
               </div>
 
               <div className="border-t border-white/[0.08] my-4" />
 
               <Button
-                size="lg"
-                className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold py-3.5 rounded-xl mt-1 hover:opacity-90 transition text-sm"
-                asChild
-              >
+                  size="lg"
+                  className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold py-3.5 rounded-xl mt-1 hover:opacity-90 transition text-sm"
+                  asChild>
+
                 <Link to="/becas">APLICA YA →</Link>
               </Button>
 
@@ -110,8 +110,8 @@ export default function Impacto() {
             size="lg"
             variant="outline"
             className="mt-10 py-4 px-8 rounded-xl text-base border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
-            asChild
-          >
+            asChild>
+
             <Link to="/aliados">INSCRIBE TU FUNDACIÓN</Link>
           </Button>
         </section>
@@ -132,8 +132,8 @@ export default function Impacto() {
           <Button
             size="lg"
             className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
-            asChild
-          >
+            asChild>
+
             <Link to="/donar-computadores">
               ¿No tienes un computador? Puedes ayudar a financiar la
               recuperación de los computadores aquí
@@ -144,8 +144,8 @@ export default function Impacto() {
             size="lg"
             variant="outline"
             className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
-            asChild
-          >
+            asChild>
+
             <a href="mailto:hola@next.com">
               ¿Tienes un computador? Escríbenos
               <ExternalLink className="ml-2 h-4 w-4 shrink-0" strokeWidth={1.5} />
@@ -153,6 +153,6 @@ export default function Impacto() {
           </Button>
         </section>
       </main>
-    </div>
-  );
+    </div>);
+
 }
