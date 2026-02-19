@@ -43,7 +43,7 @@ function LatamMap() {
       <div
         className="relative w-full overflow-hidden"
         style={{
-          minHeight: 420,
+          height: 480,
           background: "radial-gradient(ellipse at center, rgba(124,58,237,0.08) 0%, transparent 70%)",
         }}
       >
@@ -57,9 +57,9 @@ function LatamMap() {
         )}
         <ComposableMap
           projection="geoNaturalEarth1"
-          projectionConfig={{ scale: 220, center: [-75, 0] }}
-          width={800}
-          height={850}
+          projectionConfig={{ scale: 180, center: [-80, 5] }}
+          width={500}
+          height={500}
           style={{ width: "100%", height: "100%", background: "transparent" }}
         >
           <Geographies geography={GEO_URL}>
