@@ -87,7 +87,7 @@ export default function Impacto() {
                   className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold py-3.5 rounded-xl mt-1 hover:opacity-90 transition text-sm"
                   asChild>
 
-                <Link to="/becas">APLICA YA →</Link>
+                <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">APLICA YA →</a>
               </Button>
 
               <p className="text-gray-500 text-xs italic text-center mt-3">
