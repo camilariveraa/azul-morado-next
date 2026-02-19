@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 import { Link } from "react-router-dom";
-import santaHat from "@/assets/santa-hat.png";
+import AnimatedGitHubButton from "@/components/ui/animated-github-button";
 export const Hero3D = () => {
   return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
       
@@ -50,6 +50,8 @@ export const Hero3D = () => {
 
                   </a>
                   </Button>
+                  <span className="text-muted-foreground/30">|</span>
+                  <AnimatedGitHubButton href="https://github.com/next-fellowship" label="GitHub" />
                 </div>
               </div>
 
