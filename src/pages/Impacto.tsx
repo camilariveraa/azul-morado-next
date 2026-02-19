@@ -120,7 +120,7 @@ export default function Impacto() {
             className="mt-10 py-4 px-8 rounded-xl text-base border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
             asChild>
 
-            <Link to="/aliados">INSCRIBE TU FUNDACIÓN</Link>
+            <a href="https://form.typeform.com/to/ENgZNNTS?utm_source=pagweb" target="_blank" rel="noopener noreferrer">INSCRIBE TU FUNDACIÓN</a>
           </Button>
         </section>
 
