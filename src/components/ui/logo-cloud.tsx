@@ -17,14 +17,18 @@ export function LogoCloud({ className, logos, ...props }: LogoCloudProps) {
     <div className={cn("flex flex-col items-center gap-6", className)} {...props}>
       <InfiniteSlider gap={40} duration={30} durationOnHover={60}>
         {logos.map((logo) => (
-          <img
+          <div
             key={logo.alt}
-            src={logo.src}
-            alt={logo.alt}
-            width={logo.width ?? 120}
-            height={logo.height ?? 40}
-            className="h-16 sm:h-20 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-          />
+            className="flex items-center justify-center h-20 sm:h-24 px-6 rounded-xl bg-white/10 backdrop-blur-sm"
+          >
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width ?? 120}
+              height={logo.height ?? 40}
+              className="h-12 sm:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+            />
+          </div>
         ))}
       </InfiniteSlider>
     </div>
