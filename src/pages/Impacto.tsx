@@ -30,28 +30,39 @@ export default function Impacto() {
       </div>
 
       <main className="max-w-6xl mx-auto px-6">
-        {/* 1. Scholarships section */}
+        {/* 1. Map + Card section */}
         <section className="py-16">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight max-w-4xl mb-10">
-            En Next, por cada estudiante pago becamos a 2 estudiantes que no
-            tienen la capacidad económica para acceder al programa
-          </h1>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+            {/* Left column — heading + map + legend */}
+            <div className="md:col-span-3 flex flex-col">
+              <span className="text-xs tracking-widest text-violet-400 uppercase mb-2">
+                Países con presencia
+              </span>
+              <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
+                Por cada estudiante pago, becamos a 2 que no pueden pagar
+              </h1>
+              <LatamMap />
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            {/* Left — Map */}
-            <LatamMap />
-
-            {/* Right — Redesigned card */}
-            <div className="bg-zinc-900 border border-white/10 rounded-2xl p-8 flex flex-col">
-              <span className="bg-violet-600/20 text-violet-400 text-xs px-3 py-1 rounded-full inline-block self-start mb-5">
+            {/* Right column — card */}
+            <div
+              className="md:col-span-2 rounded-2xl border border-violet-900/40 p-7 flex flex-col"
+              style={{
+                backgroundColor: "#13131a",
+                boxShadow: "0 0 40px rgba(124,58,237,0.15)",
+              }}
+            >
+              <span className="bg-violet-600/20 border border-violet-500/30 text-violet-400 text-xs px-3 py-1 rounded-full w-fit mb-5">
                 🎯 Beca Next
               </span>
 
-              <p className="text-white text-xl font-medium leading-relaxed text-center mb-6">
+              <p className="text-white text-lg font-medium leading-snug mb-5">
                 Buscamos personas proactivas y curiosas hacia la tecnología y el emprendimiento
               </p>
 
-              <div className="space-y-3 mb-6">
+              <div className="border-t border-white/[0.08] my-4" />
+
+              <div className="space-y-3">
                 {CHECKLIST.map((item) => (
                   <div key={item} className="flex items-center gap-2 text-gray-300 text-sm">
                     <Check className="h-4 w-4 text-violet-400 shrink-0" />
@@ -60,15 +71,17 @@ export default function Impacto() {
                 ))}
               </div>
 
+              <div className="border-t border-white/[0.08] my-4" />
+
               <Button
                 size="lg"
-                className="w-full py-4 font-bold text-base bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-xl hover:opacity-90 transition"
+                className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold py-3.5 rounded-xl mt-1 hover:opacity-90 transition text-sm"
                 asChild
               >
                 <Link to="/becas">APLICA YA →</Link>
               </Button>
 
-              <p className="text-gray-500 text-xs italic text-center mt-4">
+              <p className="text-gray-500 text-xs italic text-center mt-3">
                 "Por cada estudiante pago, becamos a 2 más"
               </p>
             </div>

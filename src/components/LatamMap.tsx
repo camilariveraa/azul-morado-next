@@ -40,11 +40,13 @@ function LatamMap() {
 
   return (
     <div className="w-full flex flex-col">
-      <span className="text-xs font-semibold tracking-widest text-violet-500 uppercase mb-3">
-        Países con presencia
-      </span>
-
-      <div className="relative w-full overflow-hidden" style={{ height: 480 }}>
+      <div
+        className="relative w-full overflow-hidden"
+        style={{
+          minHeight: 420,
+          background: "radial-gradient(ellipse at center, rgba(124,58,237,0.08) 0%, transparent 70%)",
+        }}
+      >
         {tooltip && (
           <div
             className="pointer-events-none absolute z-50 rounded-lg bg-gray-900/90 px-3 py-1.5 text-xs text-white shadow-lg whitespace-nowrap"
@@ -55,9 +57,9 @@ function LatamMap() {
         )}
         <ComposableMap
           projection="geoNaturalEarth1"
-          projectionConfig={{ scale: 200, center: [-75, 5] }}
+          projectionConfig={{ scale: 220, center: [-75, 0] }}
           width={800}
-          height={900}
+          height={850}
           style={{ width: "100%", height: "100%", background: "transparent" }}
         >
           <Geographies geography={GEO_URL}>
@@ -90,12 +92,11 @@ function LatamMap() {
                       onMouseMove={(evt) => {
                         const rect = (evt.currentTarget as SVGElement).closest("div")?.getBoundingClientRect();
                         if (!rect) return;
-                        const x = evt.clientX - rect.left;
-                        const y = evt.clientY - rect.top;
-                        const name = highlighted
-                          ? `${highlighted.name} ${highlighted.flag}`
-                          : geo.properties.name || "País";
-                        setTooltip({ x, y, content: name });
+                        setTooltip({
+                          x: evt.clientX - rect.left,
+                          y: evt.clientY - rect.top,
+                          content: highlighted ? `${highlighted.name} ${highlighted.flag}` : geo.properties.name || "País",
+                        });
                       }}
                       onMouseLeave={() => setTooltip(null)}
                     />
@@ -106,11 +107,13 @@ function LatamMap() {
         </ComposableMap>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4">
+      {/* Legend */}
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
         {LEGEND.map((item) => (
-          <div key={item.name} className="flex items-center gap-1.5 text-xs text-gray-400 whitespace-nowrap">
-            <span className="inline-block h-2 w-2 rounded-sm shrink-0 bg-violet-600" />
-            <span>{item.flag} {item.name}</span>
+          <div key={item.name} className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+            <span className="inline-block h-1.5 w-1.5 rounded-full shrink-0 bg-violet-600" />
+            <span className="text-gray-500">{item.flag}</span>
+            <span className="text-gray-300">{item.name}</span>
           </div>
         ))}
       </div>
