@@ -54,7 +54,7 @@ export const Hero3D = () => {
               </div>
 
               {/* Stats or badges */}
-              <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8 bg-foreground/5 rounded-xl p-5 border border-border/30">
+              <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8 bg-foreground/5 rounded-xl p-5">
                 <div>
                   <div className="text-2xl sm:text-3xl font-bold text-accent">8</div>
                   <div className="text-sm text-muted-foreground">Semanas</div>
