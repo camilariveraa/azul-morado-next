@@ -36,7 +36,7 @@ export const Hero3D = () => {
                   </a>
                 </Button>
                 <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer">Aplica a la beca
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer">Impacto
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
