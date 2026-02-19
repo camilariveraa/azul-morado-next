@@ -14,13 +14,8 @@ const HIGHLIGHTED_COUNTRIES: Record<string, { name: string; flag: string }> = {
   "032": { name: "Argentina", flag: "🇦🇷" },
   "068": { name: "Bolivia", flag: "🇧🇴" },
   "840": { name: "USA", flag: "🇺🇸" },
+  "124": { name: "Canadá", flag: "🇨🇦" },
 };
-
-const LATAM_IDS = new Set([
-  "076","152","218","600","858","862","328","740","254","320",
-  "340","558","188","591","214","332","044","192","388","780",
-  "222","084",
-]);
 
 const LEGEND = [
   { name: "México", flag: "🇲🇽" },
@@ -28,20 +23,16 @@ const LEGEND = [
   { name: "Perú", flag: "🇵🇪" },
   { name: "Argentina", flag: "🇦🇷" },
   { name: "Bolivia", flag: "🇧🇴" },
+  { name: "USA", flag: "🇺🇸" },
+  { name: "Canadá", flag: "🇨🇦" },
 ];
 
 function LatamMap() {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; content: string } | null>(null);
 
-  const getFill = (geoId: string) => {
-    if (HIGHLIGHTED_COUNTRIES[geoId]) return "#7C3AED";
-    if (LATAM_IDS.has(geoId)) return "#4C1D95";
-    return "#3B1578";
-  };
-
   return (
     <div className="w-full h-full flex flex-col gap-4">
-      <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#1a1a1a]">
+      <div className="relative w-full h-full overflow-hidden">
         {tooltip && (
           <div
             className="pointer-events-none absolute z-50 rounded-lg bg-gray-900 px-3 py-1.5 text-xs text-white shadow-lg whitespace-nowrap"
@@ -60,25 +51,21 @@ function LatamMap() {
           <Geographies geography={GEO_URL}>
             {({ geographies }) =>
               geographies
-                .filter((geo) => {
-                  const id = geo.id;
-                  return HIGHLIGHTED_COUNTRIES[id] || LATAM_IDS.has(id);
-                })
+                .filter((geo) => HIGHLIGHTED_COUNTRIES[geo.id])
                 .map((geo) => {
-                  const geoId = geo.id;
-                  const highlighted = HIGHLIGHTED_COUNTRIES[geoId];
+                  const highlighted = HIGHLIGHTED_COUNTRIES[geo.id];
                   return (
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
-                      fill={getFill(geoId)}
+                      fill="#7C3AED"
                       stroke="#FFFFFF"
-                      strokeWidth={0.8}
+                      strokeWidth={1}
                       style={{
                         default: {
                           outline: "none",
                           transition: "all 0.2s ease",
-                          filter: highlighted ? "drop-shadow(0 2px 6px rgba(124,58,237,0.4))" : "none",
+                          filter: "drop-shadow(0 2px 6px rgba(124,58,237,0.4))",
                         },
                         hover: {
                           outline: "none",
@@ -93,10 +80,7 @@ function LatamMap() {
                         if (!rect) return;
                         const x = evt.clientX - rect.left;
                         const y = evt.clientY - rect.top;
-                        const name = highlighted
-                          ? `${highlighted.name} ${highlighted.flag}`
-                          : geo.properties.name || "País";
-                        setTooltip({ x, y, content: name });
+                        setTooltip({ x, y, content: `${highlighted.name} ${highlighted.flag}` });
                       }}
                       onMouseLeave={() => setTooltip(null)}
                     />
@@ -107,7 +91,6 @@ function LatamMap() {
         </ComposableMap>
       </div>
 
-      {/* Legend */}
       <div className="flex flex-wrap justify-center gap-4 px-2">
         {LEGEND.map((item) => (
           <div key={item.name} className="flex items-center gap-2 text-sm text-foreground">
