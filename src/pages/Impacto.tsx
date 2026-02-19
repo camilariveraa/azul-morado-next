@@ -17,92 +17,101 @@ export default function Impacto() {
       <div className="max-w-6xl mx-auto px-6 pt-8">
         <Link
           to="/"
-          className="text-muted-foreground hover:text-foreground transition-colors text-sm inline-flex items-center gap-1"
+          className="text-gray-400 hover:text-foreground transition-colors text-sm inline-flex items-center gap-1"
         >
           ← Volver al inicio
         </Link>
       </div>
 
-      <main className="max-w-6xl mx-auto px-6 py-12 space-y-10">
-        {/* 1. Título principal */}
-        <section>
+      <main className="max-w-6xl mx-auto px-6">
+        {/* 1. Hero heading */}
+        <section className="py-20">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-left max-w-4xl">
             En Next, por cada estudiante pago becamos a 2 estudiantes que no
             tienen la capacidad económica para acceder al programa
           </h1>
         </section>
 
-        {/* 2. Sección central – 2 columnas */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Columna izquierda – Mapa placeholder */}
-          <div className="overflow-hidden h-full flex items-center">
-            <LatamMap />
-          </div>
+        <div className="border-t border-white/5" />
 
-          {/* Columna derecha – Texto + botón */}
-          <div className="rounded-2xl border border-border bg-card flex flex-col items-center justify-center gap-8 p-8 min-h-72 md:min-h-96">
-            <p className="text-center text-base sm:text-lg leading-relaxed text-foreground font-medium max-w-sm">
-              Para las becas buscamos a personas
-              <br />
-              que sean proactivas y que sean
-              <br />
-              curiosas hacia
-              <br />
-              la tecnología y el emprendimiento
-              <br />
-              <br />
-              <span className="text-muted-foreground font-normal">
-                no hay ningún requisito técnico
-              </span>
-            </p>
+        {/* 2. Map + Card — two columns */}
+        <section className="py-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {/* Left — Map */}
+            <div className="flex flex-col h-full">
+              <LatamMap />
+            </div>
 
-            <Button
-              size="lg"
-              className="w-full max-w-xs text-base min-h-12 font-semibold bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity rounded-xl"
-              asChild
-            >
-              <Link to="/becas">APLICA YA</Link>
-            </Button>
+            {/* Right — Info card */}
+            <div className="rounded-2xl border border-white/10 bg-[#111118] flex flex-col items-center justify-center gap-8 p-8">
+              <p className="text-center text-base sm:text-lg leading-relaxed text-foreground font-medium max-w-sm">
+                Para las becas buscamos a personas
+                <br />
+                que sean proactivas y que sean
+                <br />
+                curiosas hacia
+                <br />
+                la tecnología y el emprendimiento
+                <br />
+                <br />
+                <span className="text-gray-400 font-normal">
+                  no hay ningún requisito técnico
+                </span>
+              </p>
+
+              <Button
+                size="lg"
+                className="w-full max-w-xs text-base py-4 px-8 font-semibold bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity rounded-xl"
+                asChild
+              >
+                <Link to="/becas">APLICA YA</Link>
+              </Button>
+            </div>
           </div>
         </section>
 
-        {/* 3. Bloque de aliados */}
-        <section className="flex flex-col items-center gap-8 overflow-hidden py-4">
-          <div className="text-center space-y-2">
-            <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
-              Fundaciones aliadas
-            </h2>
-            <p className="text-muted-foreground text-sm">
-              Organizaciones que confían en Next para transformar vidas
-            </p>
-          </div>
+        <div className="border-t border-white/5" />
+
+        {/* 3. Foundations */}
+        <section className="py-20 flex flex-col items-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED] mb-4">
+            Nuestros aliados
+          </span>
+          <h2 className="text-xl sm:text-2xl font-semibold text-foreground text-center">
+            Fundaciones aliadas
+          </h2>
+          <p className="text-gray-400 text-sm text-center mt-2 mb-12">
+            Organizaciones que confían en Next para transformar vidas
+          </p>
 
           <LogoCloud logos={fundacionesLogos} className="w-full" />
 
           <Button
             size="lg"
             variant="outline"
-            className="min-h-12 px-8 rounded-xl text-base border-border hover:bg-muted"
+            className="mt-10 py-4 px-8 rounded-xl text-base border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
             asChild
           >
             <Link to="/aliados">INSCRIBE TU FUNDACIÓN</Link>
           </Button>
         </section>
 
-        {/* 4. Texto donación de computadores */}
-        <section className="text-center max-w-3xl mx-auto">
-          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+        <div className="border-t border-white/5" />
+
+        {/* 4. Computer donation text */}
+        <section className="py-20 text-center max-w-3xl mx-auto">
+          <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
             Además recolectamos y formateamos computadores por medio de una
             donación condicionada, que si terminan el curso, pueden quedarse con
             el computador.
           </p>
         </section>
 
-        {/* 5. Dos CTAs finales */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-16">
+        {/* 5. Two CTAs */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-20">
           <Button
             size="lg"
-            className="min-h-20 h-auto px-6 py-5 rounded-2xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
+            className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:opacity-90 transition-opacity"
             asChild
           >
             <Link to="/donar-computadores">
@@ -114,7 +123,7 @@ export default function Impacto() {
           <Button
             size="lg"
             variant="outline"
-            className="min-h-20 h-auto px-6 py-5 rounded-2xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal border-border hover:bg-muted"
+            className="h-auto py-5 px-8 rounded-xl text-sm sm:text-base font-medium leading-snug text-center whitespace-normal border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
             asChild
           >
             <a href="mailto:hola@next.com">
