@@ -33,25 +33,26 @@ export default function Impacto() {
         {/* 1. Map + Card section */}
         <section className="py-16">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
-            {/* Left column — heading + map + legend */}
+            {/* Left column — label + map + legend */}
             <div className="md:col-span-3 flex flex-col">
               <span className="text-xs tracking-widest text-violet-400 uppercase mb-2">
                 Países con presencia
               </span>
-              <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
-                Por cada estudiante pago, becamos a 2 que no pueden pagar
-              </h1>
               <LatamMap />
             </div>
 
-            {/* Right column — card */}
-            <div
-              className="md:col-span-2 rounded-2xl border border-violet-900/40 p-7 flex flex-col"
-              style={{
-                backgroundColor: "#13131a",
-                boxShadow: "0 0 40px rgba(124,58,237,0.15)",
-              }}
-            >
+            {/* Right column — heading + card */}
+            <div className="md:col-span-2 flex flex-col">
+              <h1 className="text-2xl font-bold text-white leading-snug mb-4">
+                En Next, por cada estudiante pago becamos a 2 estudiantes que no tienen la capacidad económica para acceder al programa
+              </h1>
+              <div
+                className="rounded-2xl border border-violet-900/40 p-7 flex flex-col"
+                style={{
+                  backgroundColor: "#13131a",
+                  boxShadow: "0 0 40px rgba(124,58,237,0.15)",
+                }}
+              >
               <span className="bg-violet-600/20 border border-violet-500/30 text-violet-400 text-xs px-3 py-1 rounded-full w-fit mb-5">
                 🎯 Beca Next
               </span>
@@ -84,6 +85,7 @@ export default function Impacto() {
               <p className="text-gray-500 text-xs italic text-center mt-3">
                 "Por cada estudiante pago, becamos a 2 más"
               </p>
+              </div>
             </div>
           </div>
         </section>
