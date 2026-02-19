@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { LogoCloud } from "@/components/ui/logo-cloud";
+import LatamMap from "@/components/LatamMap";
 
 const fundacionesLogos = [
   { src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
@@ -34,10 +35,8 @@ export default function Impacto() {
         {/* 2. Sección central – 2 columnas */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Columna izquierda – Mapa placeholder */}
-          <div className="rounded-2xl border border-border bg-card flex items-center justify-center min-h-72 md:min-h-96">
-            <span className="text-muted-foreground font-semibold tracking-widest text-sm uppercase text-center px-6">
-              MAPA DE LATAM
-            </span>
+          <div className="rounded-2xl overflow-hidden">
+            <LatamMap />
           </div>
 
           {/* Columna derecha – Texto + botón */}
