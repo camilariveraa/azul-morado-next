@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
+import { Link } from "react-router-dom";
 import santaHat from "@/assets/santa-hat.png";
 export const Hero3D = () => {
   return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
@@ -36,9 +37,9 @@ export const Hero3D = () => {
                   </a>
                 </Button>
                 <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer">Impacto
+                  <Link to="/impacto">Impacto
                   <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
-                  </a>
+                  </Link>
                 </Button>
                 <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
                   <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">¿Dudas? Hablemos
