@@ -38,7 +38,7 @@ export const TestimonialsColumn = (props: {
           ...new Array(2).fill(0).map((_, index) => (
             <React.Fragment key={index}>
               {props.testimonials.map(({ text, name, role }, i) => (
-                <div className="p-10 rounded-3xl border border-border shadow-lg shadow-primary/10 max-w-sm sm:max-w-md lg:max-w-xs w-full bg-card" key={i}>
+                <div className="p-8 rounded-2xl border border-border bg-card shadow-card max-w-sm sm:max-w-md lg:max-w-xs w-full" key={i}>
                   <div className="text-foreground">{text}</div>
                   <div className="flex items-center gap-2 mt-5">
                     <div className="h-10 w-10 rounded-full bg-gradient-primary flex items-center justify-center">
@@ -123,7 +123,7 @@ export const Testimonials = () => {
           className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
         >
 
-          <h2 className="text-6xl md:text-7xl font-semibold tracking-tighter mt-5 text-foreground text-center">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight mt-5 text-foreground text-center">
             Lo que dicen nuestros <span className="text-accent">estudiantes</span>
           </h2>
           <p className="text-center mt-5 opacity-75 text-muted-foreground text-lg">
