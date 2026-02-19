@@ -27,7 +27,7 @@ export function LogoCloud({ className, logos, ...props }: LogoCloudProps) {
               alt={logo.alt}
               width={logo.width ?? 120}
               height={logo.height ?? 40}
-              className="h-12 sm:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity brightness-0 invert"
+              className={cn("h-12 sm:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity", logo.invert && "brightness-0 invert")}
             />
           </div>
         ))}
