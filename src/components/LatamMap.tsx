@@ -17,6 +17,15 @@ const HIGHLIGHTED_COUNTRIES: Record<string, { name: string; flag: string }> = {
   "124": { name: "Canadá", flag: "🇨🇦" },
 };
 
+// All country IDs in the Americas
+const AMERICAS_IDS = new Set([
+  "840","124","484","170","604","032","068", // highlighted
+  "076","152","218","600","858","862","328","740","254","320",
+  "340","558","188","591","214","332","044","192","388","780",
+  "222","084","862","862","304","630","238","533","136","052",
+  "660","670","500","796","092","850",
+]);
+
 const LEGEND = [
   { name: "México", flag: "🇲🇽" },
   { name: "Colombia", flag: "🇨🇴" },
@@ -51,27 +60,27 @@ function LatamMap() {
           <Geographies geography={GEO_URL}>
             {({ geographies }) =>
               geographies
-                .filter((geo) => HIGHLIGHTED_COUNTRIES[geo.id])
+                .filter((geo) => AMERICAS_IDS.has(geo.id))
                 .map((geo) => {
                   const highlighted = HIGHLIGHTED_COUNTRIES[geo.id];
                   return (
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
-                      fill="#7C3AED"
+                      fill={highlighted ? "#7C3AED" : "transparent"}
                       stroke="#FFFFFF"
-                      strokeWidth={1}
+                      strokeWidth={highlighted ? 1 : 0.8}
                       style={{
                         default: {
                           outline: "none",
                           transition: "all 0.2s ease",
-                          filter: "drop-shadow(0 2px 6px rgba(124,58,237,0.4))",
+                          filter: highlighted ? "drop-shadow(0 2px 6px rgba(124,58,237,0.4))" : "none",
                         },
                         hover: {
                           outline: "none",
-                          fill: "#8B5CF6",
+                          fill: highlighted ? "#8B5CF6" : "rgba(139,92,246,0.15)",
                           cursor: "pointer",
-                          filter: "drop-shadow(0 2px 8px rgba(139,92,246,0.5))",
+                          filter: highlighted ? "drop-shadow(0 2px 8px rgba(139,92,246,0.5))" : "none",
                         },
                         pressed: { outline: "none" },
                       }}
@@ -80,7 +89,10 @@ function LatamMap() {
                         if (!rect) return;
                         const x = evt.clientX - rect.left;
                         const y = evt.clientY - rect.top;
-                        setTooltip({ x, y, content: `${highlighted.name} ${highlighted.flag}` });
+                        const name = highlighted
+                          ? `${highlighted.name} ${highlighted.flag}`
+                          : geo.properties.name || "País";
+                        setTooltip({ x, y, content: name });
                       }}
                       onMouseLeave={() => setTooltip(null)}
                     />
