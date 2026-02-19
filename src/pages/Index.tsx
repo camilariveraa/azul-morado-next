@@ -30,61 +30,36 @@ const Index = () => {
         <div className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none bg-gradient-to-b from-transparent via-background/50 to-background" />
       </div>
       
-      {/* Visual connector line */}
-      <div className="relative">
-        <div className="absolute left-1/2 -translate-x-1/2 w-px h-20 bg-gradient-to-b from-accent/60 via-accent/30 to-transparent -mt-10" />
-      </div>
-      
-      {/* Sections with fluid spacing and overlaps */}
-      <div className="relative">
+      {/* Sections with generous spacing */}
+      <div className="py-24">
         <WhatIsNext />
-        
-        {/* Transition overlay */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none bg-gradient-to-b from-transparent to-muted/20" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-16">
+      <div className="py-24">
         <ProgramCards />
-        
-        {/* Glowing connector */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-50" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-12">
+      <div className="py-24">
         <Journey />
-        
-        {/* Radial glow transition */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-16">
+      <div className="py-24">
         <Mentors />
-        
-        {/* Subtle gradient overlay */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none bg-gradient-to-b from-transparent via-background/30 to-background/60" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-12">
+      <div className="py-24">
         <TestimonialsSlider />
       </div>
       
-      <div id="webinars" className="relative -mt-0 lg:-mt-8">
+      <div id="webinars" className="py-24">
         <Webinars />
-        
-        {/* Transition overlay */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none bg-gradient-to-b from-transparent to-muted/20" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-8">
+      <div className="py-24">
         <FAQ />
-        
-        {/* Final transition to footer */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none bg-gradient-to-b from-transparent to-muted/30" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-8">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 };

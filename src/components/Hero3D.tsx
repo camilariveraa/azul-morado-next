@@ -25,31 +25,36 @@ export const Hero3D = () => {
                   </span>
                 </h1>
                 
-                <p className="text-base sm:text-lg text-muted-foreground">
+                <p className="text-lg sm:text-xl text-muted-foreground">
                   Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 w-full">
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">Aplica ahora
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
+              <div className="flex flex-col gap-4 w-full">
+                {/* Primary CTA */}
+                <Button size="lg" variant="hero" className="text-base min-h-14 px-8 w-full sm:max-w-md" asChild>
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">
+                    Aplica ahora
+                    <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <Link to="/impacto">Impacto
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">¿Dudas? Hablemos
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
-                  </a>
-                </Button>
+                
+                {/* Secondary links */}
+                <div className="flex items-center gap-4">
+                  <Button variant="ghost" size="sm" className="text-sm text-muted-foreground hover:text-foreground" asChild>
+                    <Link to="/impacto">Impacto</Link>
+                  </Button>
+                  <span className="text-muted-foreground/30">|</span>
+                  <Button variant="ghost" size="sm" className="text-sm text-muted-foreground hover:text-foreground" asChild>
+                    <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">
+                      ¿Dudas? Hablemos
+                    </a>
+                  </Button>
+                </div>
               </div>
 
               {/* Stats or badges */}
-              <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8">
+              <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8 bg-foreground/5 rounded-xl p-5 border border-border/30">
                 <div>
                   <div className="text-2xl sm:text-3xl font-bold text-accent">8</div>
                   <div className="text-sm text-muted-foreground">Semanas</div>
