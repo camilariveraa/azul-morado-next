@@ -1,6 +1,13 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { LogoCloud } from "@/components/ui/logo-cloud";
+
+const fundacionesLogos = [
+  { src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
+  { src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
+  { src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" },
+];
 
 export default function Impacto() {
   return (
@@ -61,10 +68,18 @@ export default function Impacto() {
         </section>
 
         {/* 3. Bloque de aliados */}
-        <section className="rounded-2xl border border-border bg-card p-10 flex flex-col items-center gap-6">
-          <span className="text-muted-foreground font-semibold tracking-widest text-sm uppercase text-center">
-            ROOSTER DE LOGOS DE FUNDACIONES ALIADAS
-          </span>
+        <section className="rounded-2xl border border-border bg-card py-10 px-6 flex flex-col items-center gap-8 overflow-hidden">
+          <div className="text-center space-y-2">
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
+              Fundaciones aliadas
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              Organizaciones que confían en Next para transformar vidas
+            </p>
+          </div>
+
+          <LogoCloud logos={fundacionesLogos} className="w-full" />
+
           <Button
             size="lg"
             variant="outline"
