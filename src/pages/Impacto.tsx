@@ -113,53 +113,70 @@ export default function Impacto() {
 
           <LogoCloud logos={fundacionesLogos} className="w-full" />
 
-          <Button
-            size="lg"
-            variant="outline"
-            className="mt-10 py-4 px-8 rounded-xl text-base border border-white/20 bg-transparent text-foreground hover:bg-white/5 transition-colors"
-            asChild>
-
-            <a href="https://form.typeform.com/to/ENgZNNTS?utm_source=pagweb" target="_blank" rel="noopener noreferrer">INSCRIBE TU FUNDACIÓN</a>
-          </Button>
+          {/* Inscribe tu fundación — mini-section */}
+          <div className="bg-[#0f0f18] border border-violet-900/30 rounded-2xl p-10 text-center max-w-2xl mx-auto my-12 shadow-[0_0_60px_rgba(124,58,237,0.12)]">
+            <h3 className="text-2xl font-bold text-white mb-3">
+              ¿Tu fundación trabaja con jóvenes sin acceso a la tecnología?
+            </h3>
+            <p className="text-sm text-gray-400 leading-relaxed mb-8 max-w-md mx-auto">
+              Únete a nuestra red de fundaciones aliadas y permite que tus becados accedan al programa Next sin costo alguno.
+            </p>
+            <a
+              href="https://form.typeform.com/to/ENgZNNTS?utm_source=pagweb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-violet-600 hover:bg-violet-500 text-white font-bold px-10 py-4 rounded-xl text-base transition-all duration-200 inline-flex items-center gap-2"
+            >
+              🤝 INSCRIBE TU FUNDACIÓN →
+            </a>
+          </div>
         </section>
 
         <div className="border-t border-white/5" />
 
         {/* 3. Computer donation */}
-        <section className="text-center max-w-xl mx-auto mt-8">
-          <p className="text-gray-400 text-sm leading-relaxed">
-            Además recolectamos y formateamos computadores por medio de una
-            donación condicionada, que si terminan el curso, pueden quedarse con
-            el computador.
+        <section className="py-16">
+          <h2 className="text-xl font-bold text-white text-center">
+            Donación de computadores
+          </h2>
+          <p className="text-sm text-gray-400 text-center max-w-lg mx-auto mt-2 mb-8">
+            Recolectamos y formateamos computadores usados para entregarlos a estudiantes becados que no tienen uno. Si completan el programa, se lo quedan. Puedes ayudar de dos formas:
           </p>
-        </section>
 
-        {/* 4. Two CTAs */}
-        <div className="border-t border-white/5 pt-8 mt-8 pb-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Button
-              size="lg"
-              className="min-h-[80px] px-8 py-6 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-500 hover:opacity-90 transition-all duration-200 flex items-center gap-3 justify-center"
-              asChild>
-              <Link to="/donar-computadores">
-                <Laptop size={18} strokeWidth={1.5} />
-                ¿Sin computador? Ayuda a recuperar uno →
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto items-stretch">
+            {/* Left — Donar dinero */}
+            <div className="bg-gradient-to-br from-violet-600/20 to-blue-600/10 border border-violet-500/30 rounded-2xl p-6 flex flex-col gap-3">
+              <p className="text-white font-bold inline-flex items-center gap-2">
+                💸 Dona dinero
+              </p>
+              <p className="text-xs text-gray-400">
+                Si no tienes un computador para donar, puedes aportar para que recuperemos uno.
+              </p>
+              <Link
+                to="/donar-computadores"
+                className="bg-violet-600 text-white text-xs px-4 py-2 rounded-lg w-fit hover:bg-violet-500 transition mt-auto"
+              >
+                Aportar fondos →
               </Link>
-            </Button>
+            </div>
 
-            <Button
-              size="lg"
-              variant="outline"
-              className="min-h-[80px] px-8 py-6 rounded-2xl text-sm font-semibold text-white bg-transparent border-2 border-white/20 hover:border-violet-500/50 hover:bg-white/5 transition-all duration-200 flex items-center gap-3 justify-center"
-              asChild>
-              <a href="mailto:hola@next.com">
-                <Monitor size={18} strokeWidth={1.5} />
-                ¿Tienes un computador? Escríbenos
-                <ExternalLink size={14} className="text-gray-400" strokeWidth={1.5} />
+            {/* Right — Donar computador */}
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col gap-3 hover:border-white/20 transition">
+              <p className="text-white font-bold inline-flex items-center gap-2">
+                🖥️ Dona un computador
+              </p>
+              <p className="text-xs text-gray-400">
+                ¿Tienes un computador que ya no usas? Lo formateamos y se lo entregamos a quien más lo necesita.
+              </p>
+              <a
+                href="mailto:hola@next.com"
+                className="border border-white/20 text-white text-xs px-4 py-2 rounded-lg w-fit hover:bg-white/10 transition mt-auto"
+              >
+                Escríbenos ↗
               </a>
-            </Button>
+            </div>
           </div>
-        </div>
+        </section>
       </main>
     </div>);
 
