@@ -10,10 +10,10 @@ const fundacionesLogos = [
   { src: "/fundaciones/proyecto-de-vida.png", alt: "Fundación Proyecto de Vida" },
   { src: "/fundaciones/karis-lnv.png", alt: "Fundación Karis & Liceo Nueva Vida" },
   { src: "/fundaciones/manos-corazon.jpeg", alt: "Fundación Manos y Corazón" },
-  { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos" },
+  { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos", invert: true },
   { src: "/fundaciones/fundacion-acres.png", alt: "Fundación Acres", width: 180, height: 60 },
   { src: "/fundaciones/tecnolochicas.png", alt: "Tecnolochicas México" },
-  { src: "/fundaciones/posible-2026.png", alt: "POSiBLE 2026" },
+  { src: "/fundaciones/posible-2026.png", alt: "POSiBLE 2026", invert: true },
 ];
 
 
