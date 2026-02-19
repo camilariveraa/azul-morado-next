@@ -52,9 +52,9 @@ function LatamMap() {
         )}
         <ComposableMap
           projection="geoNaturalEarth1"
-          projectionConfig={{ scale: 280, center: [-70, -15] }}
+          projectionConfig={{ scale: 180, center: [-80, 10] }}
           width={800}
-          height={650}
+          height={900}
           style={{ width: "100%", height: "100%", background: "transparent" }}
         >
           <Geographies geography={GEO_URL}>
