@@ -5,9 +5,17 @@ import { LogoCloud } from "@/components/ui/logo-cloud";
 import LatamMap from "@/components/LatamMap";
 
 const fundacionesLogos = [
-{ src: "/fundaciones/make-a-wish.svg", alt: "Make-A-Wish" },
-{ src: "/fundaciones/logo-white.webp", alt: "Fundación Únicah" },
-{ src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" }];
+  { src: "/fundaciones/posible.png", alt: "POSiBLE 2026" },
+  { src: "/fundaciones/fundacion-talentos.png", alt: "Fundación Talentos" },
+  { src: "/fundaciones/proyecto-de-vida.png", alt: "Fundación Proyecto de Vida" },
+  { src: "/fundaciones/karis-lnv.png", alt: "Fundación Karis & Liceo Nueva Vida" },
+  { src: "/fundaciones/corazon.jpeg", alt: "Fundación Corazón" },
+  { src: "/fundaciones/acres.png", alt: "Fundación Acres" },
+  { src: "/fundaciones/tecnolochicas.png", alt: "Tecnolochicas México" },
+  { src: "/fundaciones/make-a-wish-new.svg", alt: "Make-A-Wish" },
+  { src: "/fundaciones/unicah.webp", alt: "Fundación Únicah" },
+  { src: "/fundaciones/fundacion-televisa.png", alt: "Fundación Televisa" },
+];
 
 
 const CHECKLIST = [
