@@ -1,108 +1,68 @@
 
-## Plan: Arreglar el fondo de gradiente líquido animado en la página de Webinars
+# Reorganizar jerarquia de CTAs en toda la pagina
 
-### Diagnóstico del Problema
+## Objetivo
+Implementar una jerarquia clara de llamados a accion donde "Aplica ahora" sea la accion dominante, reduciendo la fatiga de decision para papas y jovenes.
 
-El fondo animado (`LiquidGradientBackground`) no se muestra porque:
+## Cambios
 
-1. **Problema de inicialización con dimensiones 0**: El componente Three.js obtiene las dimensiones del contenedor (`container.clientWidth`, `container.clientHeight`) en el momento del montaje. Si estas son 0, el canvas se crea invisible.
+### 1. Hero (`src/components/Hero3D.tsx`)
 
-2. **Problema de timing**: El `div` contenedor tiene `position: absolute`, y aunque el padre tiene `position: relative`, las dimensiones pueden no estar calculadas cuando el `useEffect` se ejecuta.
+**Antes:** 3 botones iguales con gradiente (Aplica ahora, Aplica a la beca, Dudas)
 
-3. **Falta de verificación de dimensiones**: El componente no verifica si las dimensiones son válidas antes de inicializar Three.js.
+**Despues:**
+- **Boton principal:** "Aplica ahora" -- unico boton grande con `variant="hero"`, gradiente de marca
+- **Link secundario:** "No puedes pagar? Aplica a la beca" -- texto simple debajo del boton, sin boton, solo un `<a>` con estilo `text-muted-foreground hover:text-accent underline`
+- **Link terciario:** "Dudas? Hablemos" -- texto aun mas sutil, mismo estilo pero sin subrayado o mas pequeno
 
----
+Layout: el boton principal ocupa ancho completo en mobile (`w-full sm:w-auto`), los dos links van debajo como texto centrado o alineado a la izquierda.
 
-### Solución Propuesta
+### 2. Footer (`src/components/Footer.tsx`)
 
-#### Paso 1: Modificar el componente `LiquidGradientBackground`
+**Antes:** 2 botones grandes con gradiente ("Aplica a nuestros cohortes", "Habla con el equipo") + heading grande
 
-Se agregarán las siguientes mejoras al componente:
+**Despues:**
+- Mantener el heading "Listo para construir tu MVP?"
+- Mantener el subtitulo
+- **Un solo boton:** "Aplica ahora" con `variant="hero"`
+- **Link de texto:** "Dudas? Habla con el equipo" como link simple debajo
+- Eliminar el segundo boton grande para evitar competencia visual
 
-1. **Verificación de dimensiones antes de inicializar**: Verificar que el contenedor tenga dimensiones válidas (> 0) antes de crear el renderer.
+### 3. Archivos que NO se tocan
+- `Index.tsx` -- sin cambios
+- `DockDemo.tsx` -- sin cambios
+- `button.tsx` -- sin cambios
+- Ninguna otra seccion de la pagina
 
-2. **Usar ResizeObserver para detectar cuando el contenedor tiene dimensiones**: En lugar de depender únicamente del montaje inicial, observar cambios en las dimensiones del contenedor.
+## Seccion tecnica
 
-3. **Reintentar la inicialización si las dimensiones son 0**: Usar un pequeño delay o esperar al siguiente frame si las dimensiones iniciales son 0.
-
-**Cambios específicos en `src/components/ui/liquid-gradient-background.tsx`**:
-
-```typescript
-useEffect(() => {
-  const container = containerRef.current;
-  if (!container) return;
-
-  // Función para inicializar cuando las dimensiones son válidas
-  const initializeApp = () => {
-    if (container.clientWidth === 0 || container.clientHeight === 0) {
-      return false;
-    }
-    if (appRef.current) appRef.current.cleanup();
-    appRef.current = new App(container, color1, color2, speed, intensity);
-    return true;
-  };
-
-  // Intentar inicializar inmediatamente
-  if (!initializeApp()) {
-    // Si falla, usar ResizeObserver para esperar dimensiones válidas
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
-          initializeApp();
-          resizeObserver.disconnect();
-          break;
-        }
-      }
-    });
-    resizeObserver.observe(container);
-    
-    return () => {
-      resizeObserver.disconnect();
-      if (appRef.current) appRef.current.cleanup();
-    };
-  }
-
-  return () => {
-    if (appRef.current) appRef.current.cleanup();
-  };
-}, [color1, color2, speed, intensity]);
+### Hero3D.tsx -- zona de CTAs (lineas 32-48)
+Reemplazar los 3 botones por:
+```
+<div className="flex flex-col gap-4">
+  <Button size="lg" variant="hero" className="text-lg w-full sm:w-auto">
+    <a href="typeform-link">Aplica ahora <ExternalLink /></a>
+  </Button>
+  <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+    <a href="beca-link" className="text-muted-foreground hover:text-accent transition-colors underline">
+      No puedes pagar? Aplica a la beca
+    </a>
+    <a href="cal-link" className="text-muted-foreground hover:text-accent transition-colors">
+      Dudas? Hablemos
+    </a>
+  </div>
+</div>
 ```
 
-#### Paso 2: Asegurar dimensiones explícitas en el contenedor
-
-Agregar estilos inline como fallback para garantizar que el contenedor tenga dimensiones mínimas:
-
-```tsx
-return (
-  <div 
-    ref={containerRef} 
-    className={className}
-    style={{ minWidth: '100%', minHeight: '100%' }}
-  />
-);
+### Footer.tsx -- zona de CTAs (lineas 19-30)
+Reemplazar los 2 botones por:
 ```
-
-#### Paso 3: Verificar el wrapper en Webinars.tsx
-
-Confirmar que la sección padre tiene una altura definida. Actualmente usa padding (`py-16 sm:py-24`), lo que debería funcionar, pero se puede agregar una altura mínima si es necesario:
-
-```tsx
-<section className="relative min-h-[400px] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+<div className="flex flex-col gap-4 items-center">
+  <Button size="lg" variant="hero" className="text-lg">
+    <a href="typeform-link">Aplica ahora</a>
+  </Button>
+  <a href="cal-link" className="text-muted-foreground hover:text-accent text-sm transition-colors">
+    Dudas? Habla con el equipo →
+  </a>
+</div>
 ```
-
----
-
-### Resumen de archivos a modificar
-
-| Archivo | Cambio |
-|---------|--------|
-| `src/components/ui/liquid-gradient-background.tsx` | Agregar verificación de dimensiones + ResizeObserver |
-| `src/pages/Webinars.tsx` | Agregar `min-h-[400px]` al section del hero (opcional, como respaldo) |
-
----
-
-### Detalles Técnicos
-
-- **ResizeObserver**: API nativa del navegador que observa cambios en las dimensiones de un elemento. Tiene excelente soporte (97%+ global).
-- **El problema de fondo oscuro**: El color de fondo que ves (`#0a0b19`) proviene de `this.scene.background = new THREE.Color(0x0a0b19)` en la clase `App`. Esto confirma que Three.js sí se inicializa, pero el canvas podría tener 0x0 píxeles.
-- **Rendimiento**: ResizeObserver es muy eficiente y solo se desconectará una vez que detecte dimensiones válidas.
