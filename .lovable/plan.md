@@ -1,78 +1,46 @@
 
 
-# 3 Mejoras rapidas de UX y UI
+# Optimizar flujo principal: quitar Webinars y agregar al Dock
 
-Basado en tus respuestas: el CTA sigue siendo "Aplica ahora", hay demasiados items en el dock y contenido repetitivo, y quieres mantener el estilo actual pero mas pulido.
-
----
-
-## Mejora 1: Simplificar el Dock de navegacion (9 items a 5)
-
-**Problema:** 9 items en el dock causa paralisis de decision. Ademas, "Que es NEXT?", "Programa", "Travesia" y "Testimonios" son granulares y confusos para un papa que llega por primera vez.
-
-**Solucion:** Reducir a 5 items claros:
-
-| Antes (9 items) | Despues (5 items) |
-|---|---|
-| Inicio | Inicio |
-| Que es NEXT? | Programa (agrupa What is Next + ProgramCards + Journey) |
-| Programa | Mentores |
-| Travesia | FAQ |
-| Mentores | Impacto |
-| Testimonios | *(eliminado)* |
-| Webinars | *(eliminado)* |
-| FAQ | |
-| Impacto | |
-
-**Archivo:** `src/components/DockDemo.tsx` -- reducir el array `items` de 9 a 5 entradas.
+## Objetivo
+Eliminar la sección de Webinars de la página principal para mantener el flujo de conversión limpio, y agregarla como item en el dock de navegación que lleve a `/webinars`.
 
 ---
 
-## Mejora 2: Eliminar la seccion Testimonios de la pagina principal
+## Flujo resultante de la página principal
 
-**Problema:** Los testimonios actuales son texto generico sin foto ni datos verificables. No agregan credibilidad real y alargan la pagina innecesariamente. El contenido es similar a lo que ya dice la seccion "Que es NEXT?" y los mentores.
+```text
+Hero (gancho + CTA)
+  |
+WhatIsNext (qué es NEXT + pilares)
+  |
+Journey (semana a semana)
+  |
+Mentors (prueba social)
+  |
+FAQ (resolver objeciones)
+  |
+Footer (CTA final)
+```
 
-**Solucion:** Remover `TestimonialsSlider` del flujo principal. Esto acorta el scroll, reduce la fatiga y deja que las secciones de mayor valor (Mentores, Webinars, FAQ) respiren mejor.
-
-**Archivo:** `src/pages/Index.tsx` -- eliminar el bloque que renderiza `<TestimonialsSlider />` (lineas 67-69).
-
----
-
-## Mejora 3: Eliminar la seccion ProgramCards (contenido redundante con WhatIsNext + Journey)
-
-**Problema:** "ProgramCards" muestra 3 pilares (Tecnologia e IA, Validacion y MVP, Red y Mentores) que ya estan cubiertos por:
-- **WhatIsNext:** lista los mismos 4 pilares (IA Aplicada, Emprendimiento, Comunidad, Compromiso Social)
-- **Journey:** detalla semana por semana lo mismo
-
-Tener las 3 secciones seguidas genera la sensacion de "informacion repetida" que mencionaste.
-
-**Solucion:** Eliminar `ProgramCards` del flujo. "WhatIsNext" da el overview y "Journey" da el detalle. No se pierde informacion, solo redundancia.
-
-**Archivo:** `src/pages/Index.tsx` -- eliminar el bloque que renderiza `<ProgramCards />` (lineas 46-51).
+De 6 secciones de contenido a 5. Flujo más directo hacia la conversión.
 
 ---
 
-## Resumen de cambios por archivo
+## Cambios por archivo
 
-### `src/components/DockDemo.tsx`
-- Reducir el array `items` de 9 a 5 items: Inicio, Programa (scroll a `what-is-next`), Mentores, FAQ, Impacto
-- Eliminar imports no usados (Info, BookOpen, Map, MessageSquare, Video)
+### 1. `src/pages/Index.tsx`
+- Eliminar el import de `Webinars`
+- Eliminar el bloque JSX que renderiza `<Webinars />` con su wrapper div (lineas 58-63)
+- Ajustar spacing de la sección FAQ que le sigue
 
-### `src/pages/Index.tsx`
-- Eliminar import de `ProgramCards` y `TestimonialsSlider`
-- Eliminar el bloque `<ProgramCards />` con su wrapper div
-- Eliminar el bloque `<TestimonialsSlider />` con su wrapper div
-- Ajustar los margenes negativos de las secciones restantes para que el flujo siga siendo fluido
+### 2. `src/components/DockDemo.tsx`
+- Agregar un nuevo item "Webinars" al dock con icono `Video` que navegue a `/webinars`
+- El dock quedaría con 5 items: Inicio, Programa, Mentores, Webinars, Impacto
 
 ### Archivos que NO se tocan
-- Hero3D.tsx -- sin cambios
-- Footer.tsx -- sin cambios
-- WhatIsNext.tsx -- sin cambios
-- Journey.tsx -- sin cambios
-- Mentors.tsx -- sin cambios
-- FAQ.tsx -- sin cambios
-- Webinars.tsx -- sin cambios
-- Ningun archivo de estilos o configuracion
+- La página `/webinars` (src/pages/Webinars.tsx) se mantiene intacta con sus CTAs actuales
+- Hero3D, WhatIsNext, Journey, Mentors, FAQ, Footer -- sin cambios
 
 ---
 
@@ -81,30 +49,14 @@ Tener las 3 secciones seguidas genera la sensacion de "informacion repetida" que
 ### DockDemo.tsx -- nuevo array de items
 ```text
 items = [
-  { icon: Home,       label: "Inicio",    scrollTo: "hero" },
-  { icon: BookOpen,   label: "Programa",  scrollTo: "what-is-next" },
-  { icon: Users,      label: "Mentores",  scrollTo: "mentors" },
-  { icon: HelpCircle, label: "FAQ",       scrollTo: "faq" },
-  { icon: Sparkles,   label: "Impacto",   navigate: "/impacto" },
+  { icon: Home,     label: "Inicio",    scrollTo: "hero" },
+  { icon: BookOpen, label: "Programa",  scrollTo: "what-is-next" },
+  { icon: Users,    label: "Mentores",  scrollTo: "mentors" },
+  { icon: Video,    label: "Webinars",  navigate: "/webinars" },
+  { icon: Sparkles, label: "Impacto",   navigate: "/impacto" },
 ]
 ```
 
-### Index.tsx -- flujo resultante
-```text
-Hero3D
-  |
-WhatIsNext (que es NEXT + pilares)
-  |
-Journey (semana a semana)
-  |
-Mentors
-  |
-Webinars
-  |
-FAQ
-  |
-Footer
-```
-
-De 8 secciones a 6. Menos scroll, menos redundancia, misma informacion.
+### Index.tsx -- eliminar bloque Webinars
+Remover las lineas 58-63 (el div con id="webinars" que contiene el componente Webinars y su overlay de transicion).
 
