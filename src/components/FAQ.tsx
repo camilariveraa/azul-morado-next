@@ -30,7 +30,7 @@ const faqs = [
 
 export const FAQ = () => {
   return (
-    <section id="faq" className="py-12 lg:py-16 bg-gradient-to-b from-muted/20 via-background to-muted/30">
+    <section id="faq" className="py-12 lg:py-24 bg-gradient-to-b from-muted/20 via-background to-muted/30">
       <div className="container px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-8">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">

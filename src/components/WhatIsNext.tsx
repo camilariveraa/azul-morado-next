@@ -30,11 +30,11 @@ export const WhatIsNext = () => {
   return (
     <section
       id="what-is-next"
-      className="py-8 lg:py-12 bg-gradient-to-b from-background via-background to-muted/20"
+      className="py-12 lg:py-24 bg-gradient-to-b from-background via-background to-muted/20"
     >
       <div className="container px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-6 lg:mb-8">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold">
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-8 lg:mb-12">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
