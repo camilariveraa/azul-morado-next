@@ -1,9 +1,7 @@
 import { Hero3D } from "@/components/Hero3D";
 import { WhatIsNext } from "@/components/WhatIsNext";
-import { ProgramCards } from "@/components/ProgramCards";
 import { Journey } from "@/components/Journey";
 import { Mentors } from "@/components/Mentors";
-import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 import { Webinars } from "@/components/Webinars";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -43,13 +41,6 @@ const Index = () => {
         <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none bg-gradient-to-b from-transparent to-muted/20" />
       </div>
       
-      <div className="relative -mt-0 lg:-mt-16">
-        <ProgramCards />
-        
-        {/* Glowing connector */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-50" />
-      </div>
-      
       <div className="relative -mt-0 lg:-mt-12">
         <Journey />
         
@@ -62,10 +53,6 @@ const Index = () => {
         
         {/* Subtle gradient overlay */}
         <div className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none bg-gradient-to-b from-transparent via-background/30 to-background/60" />
-      </div>
-      
-      <div className="relative -mt-0 lg:-mt-12">
-        <TestimonialsSlider />
       </div>
       
       <div id="webinars" className="relative -mt-0 lg:-mt-8">
