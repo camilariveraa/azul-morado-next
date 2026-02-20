@@ -1,36 +1,17 @@
-import { Button } from "@/components/ui/button";
-import { Instagram, Linkedin, Music } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 export const Footer = () => {
   return <footer id="footer" className="relative py-12 lg:py-16 bg-gradient-to-b from-muted/30 via-muted/50 to-muted/70">
       <div className="container px-4">
-        {/* CTA Section */}
-        <div className="max-w-4xl mx-auto text-center space-y-8 mb-8">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-            ¿Listo para construir{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              tu MVP
-            </span>?
-          </h2>
-          
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Únete a la próxima generación de emprendedores tecnológicos de LATAM
-          </p>
-          
-          <div className="flex flex-col gap-3 justify-center items-center">
-            <Button size="lg" variant="hero" className="text-lg min-h-14 px-8" asChild>
-              <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">
-                Aplica ahora →
-              </a>
-            </Button>
-            <a
-              href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-accent transition-colors"
-            >
-              ¿Dudas? Habla con el equipo
-            </a>
-          </div>
+        {/* Simple footer CTA — not competing with MidPageCTA */}
+        <div className="max-w-4xl mx-auto text-center mb-8">
+          <a
+            href="https://form.typeform.com/to/CZJGX4NT?utm_source=website"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-accent hover:text-accent/80 font-medium transition-colors"
+          >
+            Aplica ahora →
+          </a>
         </div>
         
         {/* Divider */}

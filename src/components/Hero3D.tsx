@@ -3,7 +3,6 @@ import { ExternalLink } from "lucide-react";
 import { Spotlight } from "@/components/ui/interactive-spotlight";
 import { SplineScene } from "@/components/ui/splite";
 import { Link } from "react-router-dom";
-import AnimatedGitHubButton from "@/components/ui/animated-github-button";
 export const Hero3D = () => {
   return <section id="hero" className="relative min-h-[calc(100vh-80px)] lg:min-h-screen flex items-center justify-center overflow-hidden">
       
@@ -31,27 +30,23 @@ export const Hero3D = () => {
               </div>
               
               <div className="flex flex-col gap-4 w-full">
-                {/* Primary CTA */}
-                <Button size="lg" variant="hero" className="text-base min-h-14 px-8 w-full sm:max-w-md" asChild>
+                {/* Primary CTA — single dominant action */}
+                <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-[56px] px-8 w-full sm:max-w-md" asChild>
                   <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=website" target="_blank" rel="noopener noreferrer">
                     Aplica ahora
                     <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
                 
-                {/* Secondary links */}
-                <div className="flex items-center gap-4">
-                  <Button variant="ghost" size="sm" className="text-sm text-muted-foreground hover:text-foreground" asChild>
-                    <Link to="/impacto">Impacto</Link>
-                  </Button>
-                  <span className="text-muted-foreground/30">|</span>
-                  <Button variant="ghost" size="sm" className="text-sm text-muted-foreground hover:text-foreground" asChild>
-                    <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">Hablemos
-
+                {/* Secondary — minimal text links only */}
+                <div className="flex items-center gap-3 text-sm">
+                  <Link to="/impacto" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Nuestro impacto
+                  </Link>
+                  <span className="text-muted-foreground/20">·</span>
+                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+                    ¿Dudas? Hablemos
                   </a>
-                  </Button>
-                  <span className="text-muted-foreground/30">|</span>
-                  <AnimatedGitHubButton href="https://github.com/next-fellowship" label="GitHub" />
                 </div>
               </div>
 
