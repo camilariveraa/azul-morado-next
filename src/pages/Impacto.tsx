@@ -106,20 +106,7 @@ export default function Impacto() {
 
           <LogoCloud logos={fundacionesLogos} className="w-full" />
 
-          {/* Inscribe tu fundación — mini-section */}
-          <div
-            className="rounded-2xl border border-violet-900/30 p-10 text-center max-w-2xl mx-auto mt-12"
-            style={{
-              backgroundColor: "#0f0f18",
-              boxShadow: "0 0 60px rgba(124,58,237,0.12)",
-            }}
-          >
-            <h3 className="text-2xl font-bold text-white mb-3">
-              ¿Tu fundación trabaja con jóvenes sin acceso a la tecnología?
-            </h3>
-            <p className="text-sm text-gray-400 leading-relaxed mb-8 max-w-md mx-auto">
-              Únete a nuestra red de fundaciones aliadas y permite que tus becados accedan al programa Next sin costo alguno.
-            </p>
+          <div className="mt-12 text-center">
             <Link
               to="/aliados"
               className="bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold px-10 py-4 rounded-xl text-sm hover:opacity-90 transition-all duration-200 inline-flex items-center"
