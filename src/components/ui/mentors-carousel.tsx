@@ -36,7 +36,7 @@ function MentorsCarousel() {
   };
 
   return (
-    <div className="w-full py-12 lg:py-24 overflow-hidden">
+    <div className="w-full py-12 lg:py-24 overflow-hidden" id="mentors-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">

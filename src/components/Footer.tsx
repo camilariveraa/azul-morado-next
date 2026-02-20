@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Instagram, Linkedin, Music } from "lucide-react";
 export const Footer = () => {
-  return <footer id="footer" className="relative py-12 lg:py-16 bg-gradient-to-b from-muted/30 via-muted/50 to-muted/70">
+  return <footer id="footer" className="relative py-12 lg:py-24 bg-gradient-to-b from-muted/30 via-muted/50 to-muted/70">
       <div className="container px-4">
         {/* CTA Section */}
         <div className="max-w-4xl mx-auto text-center space-y-8 mb-8">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight">
             ¿Listo para construir{" "}
             <span className="bg-gradient-primary bg-clip-text text-transparent">
               tu MVP
