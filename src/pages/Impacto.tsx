@@ -1,4 +1,4 @@
-import { ExternalLink, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { LogoCloud } from "@/components/ui/logo-cloud";
@@ -122,9 +122,9 @@ export default function Impacto() {
             </p>
             <Link
               to="/aliados"
-              className="bg-violet-600 hover:bg-violet-500 text-white font-bold px-10 py-4 rounded-xl text-base transition-all duration-200 inline-flex items-center gap-2"
+              className="bg-gradient-to-r from-violet-600 to-blue-500 text-white font-bold px-10 py-4 rounded-xl text-sm hover:opacity-90 transition-all duration-200 inline-flex items-center"
             >
-              🤝 INSCRIBE TU FUNDACIÓN →
+              INSCRIBE TU FUNDACIÓN
             </Link>
           </div>
         </section>
@@ -133,7 +133,7 @@ export default function Impacto() {
 
         {/* 3. Donación de computadores */}
         <section className="py-16 pb-20">
-          <h2 className="text-xl font-bold text-white text-center">
+          <h2 className="text-2xl font-bold text-white text-center">
             Donación de computadores
           </h2>
           <p className="text-sm text-gray-400 text-center max-w-lg mx-auto mt-2 mb-8">
@@ -143,29 +143,29 @@ export default function Impacto() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch max-w-3xl mx-auto">
             {/* Dona dinero */}
             <div className="bg-gradient-to-br from-violet-600/20 to-blue-600/10 border border-violet-500/30 rounded-2xl p-6 flex flex-col gap-3">
-              <p className="text-white font-bold text-base">💸 Dona dinero</p>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <p className="text-white font-bold text-lg">Dona dinero</p>
+              <p className="text-sm text-gray-400 leading-relaxed">
                 Si no tienes un computador para donar, puedes aportar para que recuperemos uno.
               </p>
               <Link
                 to="/donar-computadores"
-                className="bg-violet-600 text-white text-xs px-4 py-2 rounded-lg w-fit hover:bg-violet-500 transition mt-auto"
+                className="bg-gradient-to-r from-violet-600 to-blue-500 text-white font-semibold text-sm px-6 py-2.5 rounded-xl w-fit hover:opacity-90 transition-all duration-200 mt-auto"
               >
-                Aportar fondos →
+                Aportar fondos
               </Link>
             </div>
 
             {/* Dona un computador */}
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col gap-3 hover:border-white/20 transition">
-              <p className="text-white font-bold text-base">🖥️ Dona un computador</p>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <p className="text-white font-bold text-lg">Dona un computador</p>
+              <p className="text-sm text-gray-400 leading-relaxed">
                 ¿Tienes un computador que ya no usas? Lo formateamos y se lo entregamos a quien más lo necesita.
               </p>
               <a
                 href="mailto:hola@next.com"
-                className="border border-white/20 text-white text-xs px-4 py-2 rounded-lg w-fit hover:bg-white/10 transition mt-auto inline-flex items-center gap-1"
+                className="border border-white/20 bg-transparent text-white font-semibold text-sm px-6 py-2.5 rounded-xl w-fit hover:bg-white/5 transition-all duration-200 mt-auto"
               >
-                Escríbenos <ExternalLink size={12} />
+                Escríbenos
               </a>
             </div>
           </div>
