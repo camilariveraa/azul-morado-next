@@ -13,7 +13,7 @@ export default {
       },
     },
     fontFamily: {
-      sans: ['Satoshi', 'system-ui', 'sans-serif'],
+      sans: ['Satoshi', 'Inter', 'system-ui', 'sans-serif'],
     },
     extend: {
       colors: {
@@ -59,7 +59,6 @@ export default {
       boxShadow: {
         'glow-purple': 'var(--glow-purple)',
         'glow-blue': 'var(--glow-blue)',
-        'card': 'var(--shadow-card)',
       },
       borderRadius: {
         lg: "var(--radius)",

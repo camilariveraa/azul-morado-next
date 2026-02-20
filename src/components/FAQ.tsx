@@ -32,7 +32,7 @@ export const FAQ = () => {
   return (
     <section id="faq" className="py-12 lg:py-16 bg-gradient-to-b from-muted/20 via-background to-muted/30">
       <div className="container px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-5 mb-12">
+        <div className="text-center space-y-4 mb-8">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
             Preguntas <span className="text-accent">frecuentes</span>
           </h2>
@@ -42,12 +42,12 @@ export const FAQ = () => {
         </div>
         
         <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="space-y-5">
+          <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="rounded-2xl border border-border bg-card shadow-card px-6 data-[state=open]:border-accent/50 transition-colors"
+                className="rounded-xl border border-accent/20 bg-card px-6 data-[state=open]:border-accent/50 transition-colors"
               >
                 <AccordionTrigger className="text-left text-base sm:text-lg lg:text-xl font-semibold hover:no-underline py-4 sm:py-6 min-h-12">
                   {faq.question}

@@ -1,103 +1,108 @@
 
+## Plan: Arreglar el fondo de gradiente líquido animado en la página de Webinars
 
-# Mejora del flujo principal (UX) de la app
+### Diagnóstico del Problema
 
-## Analisis del flujo actual
+El fondo animado (`LiquidGradientBackground`) no se muestra porque:
 
-Hoy un visitante en tu homepage recorre **9 secciones** antes de llegar al footer:
+1. **Problema de inicialización con dimensiones 0**: El componente Three.js obtiene las dimensiones del contenedor (`container.clientWidth`, `container.clientHeight`) en el momento del montaje. Si estas son 0, el canvas se crea invisible.
 
-```text
-Hero --> Que es NEXT --> Programa --> Travesia --> Mentores --> Testimonios --> Webinars --> FAQ --> Footer
+2. **Problema de timing**: El `div` contenedor tiene `position: absolute`, y aunque el padre tiene `position: relative`, las dimensiones pueden no estar calculadas cuando el `useEffect` se ejecuta.
+
+3. **Falta de verificación de dimensiones**: El componente no verifica si las dimensiones son válidas antes de inicializar Three.js.
+
+---
+
+### Solución Propuesta
+
+#### Paso 1: Modificar el componente `LiquidGradientBackground`
+
+Se agregarán las siguientes mejoras al componente:
+
+1. **Verificación de dimensiones antes de inicializar**: Verificar que el contenedor tenga dimensiones válidas (> 0) antes de crear el renderer.
+
+2. **Usar ResizeObserver para detectar cuando el contenedor tiene dimensiones**: En lugar de depender únicamente del montaje inicial, observar cambios en las dimensiones del contenedor.
+
+3. **Reintentar la inicialización si las dimensiones son 0**: Usar un pequeño delay o esperar al siguiente frame si las dimensiones iniciales son 0.
+
+**Cambios específicos en `src/components/ui/liquid-gradient-background.tsx`**:
+
+```typescript
+useEffect(() => {
+  const container = containerRef.current;
+  if (!container) return;
+
+  // Función para inicializar cuando las dimensiones son válidas
+  const initializeApp = () => {
+    if (container.clientWidth === 0 || container.clientHeight === 0) {
+      return false;
+    }
+    if (appRef.current) appRef.current.cleanup();
+    appRef.current = new App(container, color1, color2, speed, intensity);
+    return true;
+  };
+
+  // Intentar inicializar inmediatamente
+  if (!initializeApp()) {
+    // Si falla, usar ResizeObserver para esperar dimensiones válidas
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+          initializeApp();
+          resizeObserver.disconnect();
+          break;
+        }
+      }
+    });
+    resizeObserver.observe(container);
+    
+    return () => {
+      resizeObserver.disconnect();
+      if (appRef.current) appRef.current.cleanup();
+    };
+  }
+
+  return () => {
+    if (appRef.current) appRef.current.cleanup();
+  };
+}, [color1, color2, speed, intensity]);
 ```
 
-**Problemas detectados:**
+#### Paso 2: Asegurar dimensiones explícitas en el contenedor
 
-1. **3 secciones explican lo mismo** (Que es NEXT, Programa, Travesia) -- el visitante se pierde en detalles antes de convencerse
-2. **0 CTAs intermedios** -- hay un CTA en el hero y otro al final. Si alguien scrollea 5 secciones y esta convencido, no tiene donde hacer click hasta llegar abajo
-3. **El Footer tiene un Typeform distinto** al del Hero -- hay que unificar
-4. **Demasiado scroll** para llegar a la prueba social (testimonios estan en la seccion 6 de 9)
+Agregar estilos inline como fallback para garantizar que el contenedor tenga dimensiones mínimas:
 
----
+```tsx
+return (
+  <div 
+    ref={containerRef} 
+    className={className}
+    style={{ minWidth: '100%', minHeight: '100%' }}
+  />
+);
+```
 
-## Flujo propuesto: 5 pasos claros
+#### Paso 3: Verificar el wrapper en Webinars.tsx
 
-La logica es: **Enganchar --> Explicar --> Probar --> Resolver dudas --> Convertir**
+Confirmar que la sección padre tiene una altura definida. Actualmente usa padding (`py-16 sm:py-24`), lo que debería funcionar, pero se puede agregar una altura mínima si es necesario:
 
-```text
-PASO 1: Hero (enganchar + CTA principal)
-   |
-PASO 2: Que es NEXT + Programa (explicar -- consolidado en 1 seccion)
-   |
-PASO 3: Mentores + Testimonios (prueba social)
-   |
-   --- CTA intermedio: "Aplica ahora" ---
-   |
-PASO 4: Webinars + FAQ (resolver dudas restantes)
-   |
-PASO 5: Footer (ultimo CTA unificado)
+```tsx
+<section className="relative min-h-[400px] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
 ```
 
 ---
 
-## Cambios concretos
-
-### 1. Consolidar "Que es NEXT" + "Programa" + "Travesia" en 2 secciones
-
-**Eliminar la seccion "Programa diseñado para ti" (ProgramCards)** porque repite contenido que ya esta en "Que es NEXT" (los 4 feature cards ya cubren IA, emprendimiento, comunidad). La Travesia (timeline de 8 semanas) se queda como segunda seccion del programa porque aporta informacion concreta y diferente.
-
-**Resultado**: 3 secciones del programa pasan a ser 2.
-
-**Archivos a modificar**: `src/pages/Index.tsx` (eliminar ProgramCards del layout)
-
-### 2. Subir Testimonios mas arriba + agregar CTA intermedio
-
-Mover testimonios justo despues de Mentores para que la prueba social este mas cerca del principio. Agregar un **CTA intermedio simple** entre la prueba social y los webinars -- una franja centrada con el boton "Aplica ahora" que lleva al mismo Typeform del hero.
-
-**Resultado**: El visitante convencido puede aplicar sin scrollear hasta el footer.
-
-**Archivos a modificar**: `src/pages/Index.tsx` (reordenar secciones + agregar componente CTA intermedio)
-
-**Archivo nuevo**: `src/components/MidPageCTA.tsx` (componente simple: titulo + boton)
-
-### 3. Unificar el link de Typeform en el Footer
-
-El footer actualmente apunta a `CEZ0xq1V` (formulario diferente). Cambiarlo al mismo link del hero (`CZJGX4NT`) y simplificar a un solo boton "Aplica ahora" en lugar de dos botones grandes.
-
-Mantener "Habla con el equipo" como link secundario mas discreto (similar a lo que hicimos en el hero).
-
-**Archivos a modificar**: `src/components/Footer.tsx`
-
-### 4. Resultado final del orden de secciones
-
-| # | Seccion | Proposito |
-|---|---------|-----------|
-| 1 | Hero | Enganchar + CTA principal |
-| 2 | Que es NEXT (con video) | Explicar el programa |
-| 3 | Travesia (timeline) | Detallar semana a semana |
-| 4 | Mentores | Prueba social - quienes enseñan |
-| 5 | Testimonios | Prueba social - resultados reales |
-| 6 | **CTA intermedio** (nuevo) | Conversion a mitad de pagina |
-| 7 | Webinars | Contenido que genera confianza |
-| 8 | FAQ | Resolver objeciones |
-| 9 | Footer | CTA final unificado |
-
----
-
-## Que sobra y que falta
-
-**Sobra:**
-- La seccion **ProgramCards** ("Programa diseñado para ti") -- es redundante con "Que es NEXT" que ya tiene los 4 pilares
-
-**No falta ninguna pantalla** -- las 2 paginas actuales (Index e Impacto) cubren bien los dos flujos: el visitante que quiere aplicar (Index) y el que quiere entender el impacto social (Impacto, accesible desde el dock)
-
----
-
-## Resumen de archivos a modificar
+### Resumen de archivos a modificar
 
 | Archivo | Cambio |
 |---------|--------|
-| `src/pages/Index.tsx` | Eliminar ProgramCards, reordenar secciones, agregar MidPageCTA |
-| `src/components/MidPageCTA.tsx` | Nuevo: franja simple con CTA "Aplica ahora" |
-| `src/components/Footer.tsx` | Unificar Typeform link, simplificar a 1 CTA principal + 1 secundario |
+| `src/components/ui/liquid-gradient-background.tsx` | Agregar verificación de dimensiones + ResizeObserver |
+| `src/pages/Webinars.tsx` | Agregar `min-h-[400px]` al section del hero (opcional, como respaldo) |
 
-No se toca ninguna seccion internamente (ni Hero, ni Mentores, ni FAQ, etc). Solo se cambia el orden y se agrega 1 componente nuevo.
+---
+
+### Detalles Técnicos
+
+- **ResizeObserver**: API nativa del navegador que observa cambios en las dimensiones de un elemento. Tiene excelente soporte (97%+ global).
+- **El problema de fondo oscuro**: El color de fondo que ves (`#0a0b19`) proviene de `this.scene.background = new THREE.Color(0x0a0b19)` en la clase `App`. Esto confirma que Three.js sí se inicializa, pero el canvas podría tener 0x0 píxeles.
+- **Rendimiento**: ResizeObserver es muy eficiente y solo se desconectará una vez que detecte dimensiones válidas.

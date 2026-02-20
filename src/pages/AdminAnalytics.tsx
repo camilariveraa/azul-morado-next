@@ -6,10 +6,7 @@ import { SourcesChart } from '@/components/analytics/SourcesChart';
 import { VisitsTable } from '@/components/analytics/VisitsTable';
 import { UTMGenerator } from '@/components/analytics/UTMGenerator';
 import { Button } from '@/components/ui/button';
-import { LoadingState } from '@/components/ui/loading-state';
-import { ErrorState } from '@/components/ui/error-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { RefreshCw, ArrowLeft, LogOut, BarChart3 } from 'lucide-react';
+import { RefreshCw, ArrowLeft, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { subDays } from 'date-fns';
 import { User } from '@supabase/supabase-js';
@@ -87,22 +84,14 @@ const AdminAnalytics = () => {
     navigate('/auth');
   };
 
-  const [error, setError] = useState<string | null>(null);
-
   const fetchVisits = async () => {
     setLoading(true);
-    setError(null);
-    const { data, error: fetchError } = await supabase
+    const { data } = await supabase
       .from('visits')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(500);
     
-    if (fetchError) {
-      setError(fetchError.message);
-      setLoading(false);
-      return;
-    }
     setVisits(data || []);
     setLoading(false);
   };
@@ -152,7 +141,7 @@ const AdminAnalytics = () => {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <LoadingState />
+        <div className="text-muted-foreground">Loading...</div>
       </div>
     );
   }
@@ -188,40 +177,25 @@ const AdminAnalytics = () => {
           </div>
         </div>
 
-        {/* Content states */}
-        {loading ? (
-          <>
-            <LoadingState variant="cards" rows={4} />
-            <LoadingState variant="table" rows={6} />
-          </>
-        ) : error ? (
-          <ErrorState
-            title="Error al cargar visitas"
-            description={error}
-            onRetry={fetchVisits}
-          />
-        ) : visits.length === 0 ? (
-          <EmptyState
-            icon={<BarChart3 className="w-7 h-7 text-muted-foreground" strokeWidth={1.5} />}
-            title="Sin visitas registradas"
-            description="Cuando alguien visite tu sitio con parámetros UTM, aparecerán aquí."
-          />
-        ) : (
-          <>
-            <StatsCards
-              totalVisits={totalVisits}
-              last7DaysVisits={last7DaysVisits}
-              topSource={topSource}
-              topAccount={topAccount}
-            />
-            <UTMGenerator />
-            <SourcesChart sourceData={sourceData} accountData={accountData} />
-            <div className="space-y-2">
-              <h2 className="text-lg font-semibold">Visitas Recientes</h2>
-              <VisitsTable visits={visits.slice(0, 50)} />
-            </div>
-          </>
-        )}
+        {/* Stats Cards */}
+        <StatsCards
+          totalVisits={totalVisits}
+          last7DaysVisits={last7DaysVisits}
+          topSource={topSource}
+          topAccount={topAccount}
+        />
+
+        {/* UTM Generator */}
+        <UTMGenerator />
+
+        {/* Charts */}
+        <SourcesChart sourceData={sourceData} accountData={accountData} />
+
+        {/* Recent Visits Table */}
+        <div className="space-y-2">
+          <h2 className="text-lg font-semibold">Visitas Recientes</h2>
+          <VisitsTable visits={visits.slice(0, 50)} />
+        </div>
       </div>
     </div>
   );
