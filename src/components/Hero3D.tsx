@@ -29,22 +29,21 @@ export const Hero3D = () => {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 w-full">
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CEZ0xq1V" target="_blank" rel="noopener noreferrer">Aplica ahora
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
+              <div className="flex flex-col gap-4">
+                <Button size="lg" variant="hero" className="text-lg w-full sm:w-auto" asChild>
+                  <a href="https://form.typeform.com/to/CZJGX4NT" target="_blank" rel="noopener noreferrer">
+                    Aplica ahora
+                    <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
                   </a>
                 </Button>
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=cambiar_esto" target="_blank" rel="noopener noreferrer">Aplica a la beca
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  <a href="https://form.typeform.com/to/CZJGX4NT?utm_source=beca" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors underline">
+                    ¿No puedes pagar? Aplica a la beca
                   </a>
-                </Button>
-                <Button size="lg" variant="hero" className="text-base min-h-12 px-4 w-full sm:flex-1" asChild>
-                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer">¿Dudas? Hablemos
-                  <ExternalLink className="ml-2 h-4 w-4" strokeWidth={1.5} />
+                  <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+                    ¿Dudas? Hablemos
                   </a>
-                </Button>
+                </div>
               </div>
 
               {/* Stats or badges */}
