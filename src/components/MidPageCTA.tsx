@@ -13,7 +13,7 @@ export const MidPageCTA = () => {
           <p className="text-muted-foreground text-lg">
             Aplica hoy y construye el futuro de LATAM con nosotros
           </p>
-          <Button size="lg" variant="hero" className="text-base min-h-14 px-8" asChild>
+          <Button size="lg" variant="hero" className="text-base sm:text-lg min-h-[56px] px-8 w-full sm:w-auto" asChild>
             <a
               href="https://form.typeform.com/to/CZJGX4NT?utm_source=website"
               target="_blank"
