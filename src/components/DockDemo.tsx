@@ -6,6 +6,7 @@ import {
   BookOpen,
   Users,
   Menu,
+  Video,
   Sparkles
 } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -25,6 +26,7 @@ function DockDemo() {
     { icon: Home, label: "Inicio", onClick: () => scrollToSection('hero') },
     { icon: BookOpen, label: "Programa", onClick: () => scrollToSection('what-is-next') },
     { icon: Users, label: "Mentores", onClick: () => scrollToSection('mentors') },
+    { icon: Video, label: "Webinars", onClick: () => navigate('/webinars') },
     { icon: Sparkles, label: "Impacto", onClick: () => navigate('/impacto') },
   ]
 
