@@ -5,7 +5,6 @@ import {
   Home,
   BookOpen,
   Users,
-  HelpCircle,
   Menu,
   Sparkles
 } from "lucide-react"
@@ -26,7 +25,6 @@ function DockDemo() {
     { icon: Home, label: "Inicio", onClick: () => scrollToSection('hero') },
     { icon: BookOpen, label: "Programa", onClick: () => scrollToSection('what-is-next') },
     { icon: Users, label: "Mentores", onClick: () => scrollToSection('mentors') },
-    { icon: HelpCircle, label: "FAQ", onClick: () => scrollToSection('faq') },
     { icon: Sparkles, label: "Impacto", onClick: () => navigate('/impacto') },
   ]
 
