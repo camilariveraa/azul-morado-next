@@ -37,7 +37,33 @@ export default function Impacto() {
       </div>
 
       <main className="max-w-6xl mx-auto px-6">
-        {/* 1. Map + Card section */}
+        {/* 1. Foundations — Inscribe tu fundación */}
+        <section className="py-24 flex flex-col items-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
+            Nuestros aliados
+          </span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-foreground text-center">
+            Fundaciones aliadas
+          </h2>
+          <p className="text-base sm:text-lg text-muted-foreground text-center mt-4 mb-12">
+            Organizaciones que confían en Next para transformar vidas
+          </p>
+
+          <LogoCloud logos={fundacionesLogos} className="w-full" />
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/aliados"
+              className="bg-gradient-primary text-foreground font-bold px-10 py-4 rounded-xl text-sm hover:opacity-90 transition-all duration-200 inline-flex items-center"
+            >
+              INSCRIBE TU FUNDACIÓN
+            </Link>
+          </div>
+        </section>
+
+        <div className="border-t border-border" />
+
+        {/* 2. Map + Card section */}
         <section className="py-24">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
             {/* Left column — label + map + legend */}
@@ -85,32 +111,6 @@ export default function Impacto() {
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <div className="border-t border-border" />
-
-        {/* 2. Foundations — Inscribe tu fundación */}
-        <section className="py-24 flex flex-col items-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
-            Nuestros aliados
-          </span>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-foreground text-center">
-            Fundaciones aliadas
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground text-center mt-4 mb-12">
-            Organizaciones que confían en Next para transformar vidas
-          </p>
-
-          <LogoCloud logos={fundacionesLogos} className="w-full" />
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/aliados"
-              className="bg-gradient-primary text-foreground font-bold px-10 py-4 rounded-xl text-sm hover:opacity-90 transition-all duration-200 inline-flex items-center"
-            >
-              INSCRIBE TU FUNDACIÓN
-            </Link>
           </div>
         </section>
 
