@@ -1,39 +1,29 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import CardFlipCarousel from "./card-flip-carousel";
-import { motion, useAnimation } from "framer-motion";
 
 function MentorsCarousel() {
-  const [isPaused, setIsPaused] = useState(false);
-  const controls = useAnimation();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
-  useEffect(() => {
-    if (!isPaused) {
-      controls.start({
-        x: "-50%",
-        transition: {
-          duration: 15,
-          ease: "linear",
-        },
-      });
-    } else {
-      controls.stop();
-    }
-  }, [isPaused, controls]);
-
-  const handleAnimationComplete = () => {
-    if (!isPaused) {
-      controls.set({ x: 0 });
-      controls.start({
-        x: "-50%",
-        transition: {
-          duration: 15,
-          ease: "linear",
-        },
-      });
-    }
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.pageX - (scrollRef.current?.offsetLeft || 0));
+    setScrollLeft(scrollRef.current?.scrollLeft || 0);
   };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUp = () => setIsDragging(false);
 
   return (
     <div className="w-full py-12 lg:py-24 overflow-hidden" id="mentors-section">
@@ -46,18 +36,16 @@ function MentorsCarousel() {
             Mentores de las empresas más innovadoras de Latinoamérica
           </p>
         </div>
-        <div className="relative">
-          <motion.div
-            className="flex gap-6"
-            animate={controls}
-            onAnimationComplete={handleAnimationComplete}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onTouchStart={() => setIsPaused(true)}
-            onTouchEnd={() => setIsPaused(false)}
-          >
-            <CardFlipCarousel />
-          </motion.div>
+        <div
+          ref={scrollRef}
+          className="overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+        >
+          <CardFlipCarousel />
         </div>
       </div>
     </div>
