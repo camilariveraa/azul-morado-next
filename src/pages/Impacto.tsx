@@ -38,7 +38,7 @@ export default function Impacto() {
 
       <main className="max-w-6xl mx-auto px-6">
         {/* 1. Foundations — Inscribe tu fundación */}
-        <section className="py-24 flex flex-col items-center">
+        <section className="py-12 md:py-24 flex flex-col items-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
             Nuestros aliados
           </span>
@@ -64,8 +64,8 @@ export default function Impacto() {
         <div className="border-t border-border" />
 
         {/* 2. Map + Card section */}
-        <section className="py-24">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+        <section className="py-12 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-8 items-start">
             {/* Left column — label + map + legend */}
             <div className="md:col-span-3 flex flex-col">
               <span className="text-xs tracking-widest text-accent uppercase mb-2">
@@ -76,10 +76,10 @@ export default function Impacto() {
 
             {/* Right column — heading + card */}
             <div className="md:col-span-2 flex flex-col self-start">
-              <h1 className="text-xl md:text-2xl font-semibold text-foreground leading-snug mb-4">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground leading-snug mb-4">
                 En Next, por cada estudiante pago becamos a 2 estudiantes que no tienen la capacidad económica para acceder al programa
               </h1>
-              <div className="rounded-2xl border border-accent/20 bg-card p-7 flex flex-col shadow-glow-purple/20">
+              <div className="rounded-2xl border border-accent/20 bg-card p-5 md:p-7 flex flex-col shadow-glow-purple/20">
                 <p className="text-foreground text-lg font-medium leading-snug mb-5">
                   Buscamos personas proactivas y curiosas hacia la tecnología y el emprendimiento
                 </p>
@@ -114,10 +114,8 @@ export default function Impacto() {
           </div>
         </section>
 
-        <div className="border-t border-border" />
-
         {/* 3. Donación de computadores */}
-        <section className="py-24">
+        <section className="py-12 md:py-24">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-foreground text-center">
             Donación de computadores
           </h2>
