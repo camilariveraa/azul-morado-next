@@ -112,9 +112,17 @@ const CardFlipCarousel = () => {
       name: "Daniel Bilbao",
       title: "Co-founder & CEO Truora",
       description:
-        "Lo más ‘interesante’ de mi perfil, es que soy cándido y directo en mis perspectivas, y tengo una compulsión por compartir lo que he aprendido para que nadie tenga que sufrir lo que hemos sufrido en este mundo de emprendimiento.",
+        "Lo más 'interesante' de mi perfil, es que soy cándido y directo en mis perspectivas, y tengo una compulsión por compartir lo que he aprendido para que nadie tenga que sufrir lo que hemos sufrido en este mundo de emprendimiento.",
       image: "/mentors/daniel-bilbao.jpg",
       linkedin: "https://linkedin.com/in/danielbilbao",
+    },
+    {
+      name: "Isabela Rodríguez",
+      title: "Co-founder & CEO Zolvo",
+      description:
+        "Fundadora colombiana que desarrolla la infraestructura de préstamos comerciales. Cofundadora y CEO de Zolvo. Experta en IA y contratada en Domu YCS24.",
+      image: "/mentors/isabela-rodriguez.jpg",
+      linkedin: "https://www.linkedin.com/in/isabela-rodriguez-438785170",
     },
   ];
 
