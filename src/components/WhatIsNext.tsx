@@ -37,13 +37,10 @@ export const WhatIsNext = () => {
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
-          <p className="text-sm sm:text-base text-muted-foreground">
-            Un programa intensivo de 8 semanas, 100% virtual, donde aprenderás
-            <span className="text-foreground font-medium">
-              {" "}
-              Inteligencia Artificial
-            </span>{" "}
-            construyendo proyectos reales.
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            NEXT es un programa intensivo de 8 semanas, 100% virtual, para estudiantes de 13 a 18 años. Aquí vas a dominar la
+            <span className="text-foreground font-medium"> Inteligencia Artificial </span>
+            de la manera más práctica: construyendo. Desde la primera semana vas a identificar un problema y empezarás a crear un producto y un negocio real apalancado en IA. Durante este proceso vas a conectar con los mejores estudiantes de toda Latinoamérica que tienen tu misma mentalidad. Además, estarás acompañado por una red de mentores de clase mundial que te ayudarán a llevar tus ideas a la realidad.
           </p>
         </div>
 
