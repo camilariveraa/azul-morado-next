@@ -38,12 +38,12 @@ export const WhatIsNext = () => {
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Un programa intensivo que transforma jóvenes con curiosidad en
+            Un programa intensivo de 8 semanas, 100% virtual, donde aprenderás
             <span className="text-foreground font-medium">
               {" "}
-              creadores tecnológicos
+              Inteligencia Artificial
             </span>{" "}
-            listos para construir el futuro de LATAM.
+            construyendo proyectos reales.
           </p>
         </div>
 
