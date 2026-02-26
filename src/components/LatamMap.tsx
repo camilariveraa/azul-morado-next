@@ -72,20 +72,20 @@ function LatamMap() {
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
-                      fill={highlighted ? "#7C3AED" : "transparent"}
+                      fill={highlighted ? "#A78BFA" : "transparent"}
                       stroke="#FFFFFF"
                       strokeWidth={highlighted ? 1 : 0.8}
                       style={{
                         default: {
                           outline: "none",
                           transition: "all 0.2s ease",
-                          filter: highlighted ? "drop-shadow(0 2px 6px rgba(124,58,237,0.4))" : "none",
+                          filter: highlighted ? "drop-shadow(0 2px 6px rgba(167,139,250,0.4))" : "none",
                         },
                         hover: {
                           outline: "none",
-                          fill: highlighted ? "#8B5CF6" : "rgba(139,92,246,0.15)",
+                          fill: highlighted ? "#C4B5FD" : "rgba(167,139,250,0.15)",
                           cursor: "pointer",
-                          filter: highlighted ? "drop-shadow(0 2px 8px rgba(139,92,246,0.5))" : "none",
+                          filter: highlighted ? "drop-shadow(0 2px 8px rgba(196,181,253,0.5))" : "none",
                         },
                         pressed: { outline: "none" },
                       }}
