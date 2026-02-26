@@ -38,9 +38,9 @@ export const WhatIsNext = () => {
             ¿Qué es <span className="text-accent">NEXT</span>?
           </h2>
           <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-4">
-            <p>NEXT es un programa intensivo de 8 semanas, 100% virtual, para estudiantes de 13 a 18 años.</p>
-            <p>Aquí vas a dominar la <span className="text-foreground font-medium">Inteligencia Artificial</span> de la manera más práctica: construyendo. Desde la primera semana vas a identificar un problema y empezarás a crear un producto y un negocio real apalancado en IA.</p>
-            <p>Durante este proceso vas a conectar con los mejores estudiantes de toda Latinoamérica que tienen tu misma mentalidad. Además, estarás acompañado por una red de mentores de clase mundial que te ayudarán a llevar tus ideas a la realidad.</p>
+            <p><span className="text-foreground font-medium">NEXT</span> es un programa intensivo de <span className="text-foreground font-medium">8 semanas</span>, <span className="text-foreground font-medium">100% virtual</span>, para estudiantes de <span className="text-foreground font-medium">13 a 18 años</span>.</p>
+            <p>Aquí vas a dominar la <span className="text-foreground font-medium">Inteligencia Artificial</span> de la manera más práctica: <span className="text-foreground font-medium">construyendo</span>. Desde la primera semana vas a identificar un problema y empezarás a crear un <span className="text-foreground font-medium">producto y un negocio real apalancado en IA</span>.</p>
+            <p>Durante este proceso vas a <span className="text-foreground font-medium">conectar con los mejores estudiantes de toda Latinoamérica</span> que tienen tu misma mentalidad. Además, estarás acompañado por una <span className="text-foreground font-medium">red de mentores de clase mundial</span> que te ayudarán a llevar tus ideas a la realidad.</p>
           </div>
         </div>
 
