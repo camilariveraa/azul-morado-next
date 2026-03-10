@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Video, Calendar } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
+import { AnimatedText } from "@/components/ui/animated-text";
 import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
