@@ -4,6 +4,15 @@ import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
+  id: 0,
+  title: "Ciberseguridad para Beginners x Opportuni",
+  description: "Alguien podría estar viendo tu pantalla ahora mismo y no lo sabrías. Aprende cómo funcionan los ataques más comunes, por qué tú ya eres un objetivo y qué hacer para protegerte sin ser experto en tecnología. Sobre Opportuni: comunidad de +10,000 jóvenes en México y Colombia que conecta talento con becas, empleos y programas de desarrollo.",
+  date: "10 de marzo / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
   id: 1,
   title: "101 Notion",
   description: "Aprende desde cero: cómo descargar Notion, crear tu cuenta y entender su interfaz, hasta cómo usarla de manera práctica para organizar tu vida personal o gestionar tu negocio. Saldrás con una base lista para empezar a aplicarla en tu día a día.",
