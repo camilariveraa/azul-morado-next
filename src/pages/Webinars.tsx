@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Video, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -96,6 +97,16 @@ const webinars = [{
 }];
 
 const Webinars = () => {
+  const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
+
+  const toggleExpand = (id: number) => {
+    setExpandedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
   return <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
@@ -153,7 +164,10 @@ const Webinars = () => {
                     {webinar.title}
                   </h3>
                   
-                  <p className="text-muted-foreground text-sm line-clamp-2">
+                  <p 
+                    onClick={() => toggleExpand(webinar.id)}
+                    className={`text-muted-foreground text-sm cursor-pointer hover:text-foreground/70 transition-colors ${expandedIds.has(webinar.id) ? '' : 'line-clamp-2'}`}
+                  >
                     {webinar.description}
                   </p>
                 </div>
