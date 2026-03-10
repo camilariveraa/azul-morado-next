@@ -3,6 +3,7 @@ import { WhatIsNext } from "@/components/WhatIsNext";
 import { Journey } from "@/components/Journey";
 import { Mentors } from "@/components/Mentors";
 import { FAQ } from "@/components/FAQ";
+import { Webinars } from "@/components/Webinars";
 import { Footer } from "@/components/Footer";
 import { DockDemo } from "@/components/DockDemo";
 
