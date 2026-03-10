@@ -164,7 +164,10 @@ const Webinars = () => {
                     {webinar.title}
                   </h3>
                   
-                  <p className="text-muted-foreground text-sm line-clamp-2">
+                  <p 
+                    onClick={() => toggleExpand(webinar.id)}
+                    className={`text-muted-foreground text-sm cursor-pointer hover:text-foreground/70 transition-colors ${expandedIds.has(webinar.id) ? '' : 'line-clamp-2'}`}
+                  >
                     {webinar.description}
                   </p>
                 </div>
