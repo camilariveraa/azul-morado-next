@@ -7,7 +7,7 @@ const webinars = [{
   id: -4,
   title: "Agente para mejorar comunicación entre áreas",
   description: "Crea un agente de voz que responda las preguntas repetitivas de tu equipo por ti. En este webinar aprenderás cómo diseñarlo y conectarlo a tu información interna para reducir interrupciones, ahorrar tiempo y enfocarte en lo estratégico.",
-  date: "3 de marzo / 2026",
+  date: "17 de febrero / 2026",
   duration: "60 min",
   attendees: "100+",
   status: "upcoming",
