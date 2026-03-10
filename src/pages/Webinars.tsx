@@ -4,6 +4,33 @@ import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
+  id: -4,
+  title: "Agente para mejorar comunicación entre áreas",
+  description: "Crea un agente de voz que responda las preguntas repetitivas de tu equipo por ti. En este webinar aprenderás cómo diseñarlo y conectarlo a tu información interna para reducir interrupciones, ahorrar tiempo y enfocarte en lo estratégico.",
+  date: "3 de marzo / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
+  id: -3,
+  title: "Toolkit para Metas Reales x Women In Tech",
+  description: "La mayoría de las metas no fallan por falta de disciplina, sino por falta de diseño. Aprenderás a estructurar objetivos claros, estratégicos y alineados con lo que realmente te impulsa. Finalizarás con un roadmap de 8 pasos para convertir tus metas en resultados concretos y sostenibles.",
+  date: "24 de febrero / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
+  id: -2,
+  title: "101 Notion",
+  description: "Aprende desde cero: cómo descargar Notion, crear tu cuenta y entender su interfaz, hasta cómo usarla de manera práctica para organizar tu vida personal o gestionar tu negocio. Saldrás con una base lista para empezar a aplicarla en tu día a día.",
+  date: "17 de febrero / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
   id: -1,
   title: "Ingeniería de Prompts y Toolkits para nuevos techies",
   description: "Aprende a dominar el arte de crear prompts efectivos y descubre los toolkits esenciales que todo nuevo profesional tech necesita conocer.",
