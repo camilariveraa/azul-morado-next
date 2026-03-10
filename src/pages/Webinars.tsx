@@ -30,7 +30,7 @@ const webinars = [{
   duration: "60 min",
   attendees: "100+",
   status: "upcoming",
-  recordingUrl: ""
+  recordingUrl: "https://us06web.zoom.us/rec/share/4vFlO_s1FWHENItdsj36cm4YNTwEe4PYVYopqayRBnLZOJbFRgnRYLQ67YQVEjFC.QEs6-D1lzYTsuui-"
 }, {
   id: 3,
   title: "Agente para mejorar comunicación entre áreas",
