@@ -112,10 +112,10 @@ const Webinars = () => {
       {/* Full page liquid gradient background */}
       <LiquidGradientBackground 
         className="fixed inset-0 w-full h-full" 
-        color1={[0.45, 0.2, 0.85]}
-        color2={[0.25, 0.1, 0.55]}
+        color1={[0.25, 0.1, 0.45]}
+        color2={[0.12, 0.05, 0.28]}
         speed={0.5}
-        intensity={1.4}
+        intensity={0.8}
       />
       
       {/* Header */}
