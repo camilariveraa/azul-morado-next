@@ -25,7 +25,7 @@ const webinars = [{
   id: -2,
   title: "101 Notion",
   description: "Aprende desde cero: cómo descargar Notion, crear tu cuenta y entender su interfaz, hasta cómo usarla de manera práctica para organizar tu vida personal o gestionar tu negocio. Saldrás con una base lista para empezar a aplicarla en tu día a día.",
-  date: "17 de febrero / 2026",
+  date: "3 de marzo / 2026",
   duration: "60 min",
   attendees: "100+",
   status: "upcoming",
