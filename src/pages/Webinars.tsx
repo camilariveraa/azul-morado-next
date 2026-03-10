@@ -156,9 +156,6 @@ const Webinars = () => {
                 </div>
 
                 <div className="mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                    <Video className="w-6 h-6 text-accent" strokeWidth={1.5} />
-                  </div>
                   
                   <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
                     {webinar.title}
