@@ -29,6 +29,7 @@ const Index = () => {
       <WhatIsNext />
       <Journey />
       <Mentors />
+      <Webinars />
       <FAQ />
       <Footer />
     </div>
