@@ -135,9 +135,16 @@ const Webinars = () => {
       {/* Hero */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-5xl relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground">
-            Aprende de los mejores
-          </h1>
+          <AnimatedText
+            text="Aprende de los mejores"
+            as="h1"
+            textClassName="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground"
+            underlineGradient="from-accent via-secondary to-accent"
+            underlineHeight="h-1"
+            underlineOffset="-bottom-3"
+            duration={0.08}
+            delay={0.04}
+          />
           
           <p className="text-lg text-muted-foreground max-w-md md:text-right">Acá podrás acceder a las grabaciones de los webinars pasados de los martes.</p>
         </div>
