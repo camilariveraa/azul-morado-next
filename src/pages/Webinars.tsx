@@ -133,17 +133,12 @@ const Webinars = () => {
 
       {/* Hero */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto max-w-4xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
-            <Video className="w-4 h-4 text-accent" strokeWidth={1.5} />
-            <span className="text-sm text-accent font-medium">Webinars NEXT</span>
-          </div>
-          
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground mb-6">
+        <div className="container mx-auto max-w-5xl relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground">
             Aprende de los mejores
           </h1>
           
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Acá podrás acceder a las grabaciones de los webinars pasados de los martes. </p>
+          <p className="text-lg text-muted-foreground max-w-md md:text-right">Acá podrás acceder a las grabaciones de los webinars pasados de los martes.</p>
         </div>
       </section>
 
