@@ -4,25 +4,7 @@ import { Button } from "@/components/ui/button";
 import LiquidGradientBackground from "@/components/ui/liquid-gradient-background";
 
 const webinars = [{
-  id: -4,
-  title: "Agente para mejorar comunicación entre áreas",
-  description: "Crea un agente de voz que responda las preguntas repetitivas de tu equipo por ti. En este webinar aprenderás cómo diseñarlo y conectarlo a tu información interna para reducir interrupciones, ahorrar tiempo y enfocarte en lo estratégico.",
-  date: "17 de febrero / 2026",
-  duration: "60 min",
-  attendees: "100+",
-  status: "upcoming",
-  recordingUrl: ""
-}, {
-  id: -3,
-  title: "Toolkit para Metas Reales x Women In Tech",
-  description: "La mayoría de las metas no fallan por falta de disciplina, sino por falta de diseño. Aprenderás a estructurar objetivos claros, estratégicos y alineados con lo que realmente te impulsa. Finalizarás con un roadmap de 8 pasos para convertir tus metas en resultados concretos y sostenibles.",
-  date: "24 de febrero / 2026",
-  duration: "60 min",
-  attendees: "100+",
-  status: "upcoming",
-  recordingUrl: ""
-}, {
-  id: -2,
+  id: 1,
   title: "101 Notion",
   description: "Aprende desde cero: cómo descargar Notion, crear tu cuenta y entender su interfaz, hasta cómo usarla de manera práctica para organizar tu vida personal o gestionar tu negocio. Saldrás con una base lista para empezar a aplicarla en tu día a día.",
   date: "3 de marzo / 2026",
@@ -31,7 +13,25 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: ""
 }, {
-  id: -1,
+  id: 2,
+  title: "Toolkit para Metas Reales x Women In Tech",
+  description: "La mayoría de las metas no fallan por falta de disciplina, sino por falta de diseño. Aprenderás a estructurar objetivos claros, estratégicos y alineados con lo que realmente te impulsa. Finalizarás con un roadmap de 8 pasos para convertir tus metas en resultados concretos y sostenibles.",
+  date: "24 de febrero / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
+  id: 3,
+  title: "Agente para mejorar comunicación entre áreas",
+  description: "Crea un agente de voz que responda las preguntas repetitivas de tu equipo por ti. En este webinar aprenderás cómo diseñarlo y conectarlo a tu información interna para reducir interrupciones, ahorrar tiempo y enfocarte en lo estratégico.",
+  date: "17 de febrero / 2026",
+  duration: "60 min",
+  attendees: "100+",
+  status: "upcoming",
+  recordingUrl: ""
+}, {
+  id: 4,
   title: "Ingeniería de Prompts y Toolkits para nuevos techies",
   description: "Aprende a dominar el arte de crear prompts efectivos y descubre los toolkits esenciales que todo nuevo profesional tech necesita conocer.",
   date: "10 de febrero / 2026",
@@ -40,7 +40,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/bnmYM19qR7OsZXI3K5pvAhjWHIk932Dsfxl6dxIvSMklYsGSvbm87Mr9Rzu68vZb.CJoReoyJJvErnBXe"
 }, {
-  id: 0,
+  id: 5,
   title: "Startups vs. empresas tradicionales",
   description: "Descubre las diferencias clave entre startups y empresas tradicionales, sus modelos de negocio, cultura organizacional y estrategias de crecimiento.",
   date: "3 de febrero / 2026",
@@ -49,7 +49,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/qNS_aD5eWxHjwdrKKJSzX3I7FtUqwhsvPFxNFrJjeKLdD6BgaDEmrvUhQ-oF5ng2.g-0sQdMB4RAdQHVl?startTime=1770160172000"
 }, {
-  id: 1,
+  id: 6,
   title: "La evolución de las startups",
   description: "Este webinar presenta un recorrido claro por la historia real de las startups, desde sus primeras ideas hasta sus decisiones clave de crecimiento.",
   date: "21 de enero / 2026",
@@ -58,7 +58,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/o7267NP2hlj5gFrwQDJL6diF6-b4W_XK2QxuZumpLXKn1mK-ZUQNC7BxVF7glAE8.RYMhdzouKCWhekIx"
 }, {
-  id: 2,
+  id: 7,
   title: "Contenido Líder",
   description: "En esta clase vas a aprender cómo crear videos y publicidad que realmente vendan, aunque no tengas experiencia previa ni equipos costosos.",
   date: "13 de enero / 2026",
@@ -67,7 +67,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/WUhlXW897r7SSJ9yqD25-wIboYp7k8ef5wE-H4zNM5V7VwvTq9f_A0JHyhY0eNG5.mC6IKVfMwAk4oJUe"
 }, {
-  id: 3,
+  id: 8,
   title: "Uso empresarial con n8n",
   description: "En esta sesión práctica de 60 minutos, aprenderás a construir tu primer flujo de automatización con n8n, la herramienta de flujo de trabajo líder en el mercado.",
   date: "23 de diciembre / 2025",
@@ -76,7 +76,7 @@ const webinars = [{
   status: "upcoming",
   recordingUrl: "https://us06web.zoom.us/rec/share/22vFkprvcCBmNU1_2e9jkL6AiQrRzYE8TmmTiRpd3wo05Y_bh1V61rBqwJS0Y6FN.HpzSJNJbGuL2mAws"
 }, {
-  id: 4,
+  id: 9,
   title: "Crea tu website con agente integrado de atención al cliente",
   description: "Un webinar donde vamos a enseñar paso a paso cómo integrar un agente de atención al cliente que habla, entiende, responde y resuelve… directo en una página web.",
   date: "9 de diciembre / 2025",
