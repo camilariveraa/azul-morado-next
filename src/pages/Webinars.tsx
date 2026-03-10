@@ -21,7 +21,7 @@ const webinars = [{
   duration: "60 min",
   attendees: "100+",
   status: "upcoming",
-  recordingUrl: ""
+  recordingUrl: "https://us06web.zoom.us/rec/share/wFORWrnq2tr_cYVdI0KRkeSbR2fKs3NLkTjvvRhAC-JP4A0tP-IJT2GV37lJ-P6F.amvv5ieDSVJe4mE2"
 }, {
   id: 2,
   title: "Toolkit para Metas Reales x Women In Tech",
