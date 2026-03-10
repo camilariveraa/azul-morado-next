@@ -39,7 +39,7 @@ const webinars = [{
   duration: "60 min",
   attendees: "100+",
   status: "upcoming",
-  recordingUrl: ""
+  recordingUrl: "https://us06web.zoom.us/rec/share/_g170zjRtu9SKk9kFrSHxbppZPJ6Osd4PL80_HAzxryQ204YoLobfM8-St898Qo8.e6B89qjo_7qN0PBC"
 }, {
   id: 4,
   title: "Ingeniería de Prompts y Toolkits para nuevos techies",
