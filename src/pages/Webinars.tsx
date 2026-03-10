@@ -107,9 +107,19 @@ const Webinars = () => {
       return next;
     });
   };
-  return <div className="min-h-screen bg-background text-foreground">
+
+  return <div className="min-h-screen text-foreground relative">
+      {/* Full page liquid gradient background */}
+      <LiquidGradientBackground 
+        className="fixed inset-0 w-full h-full" 
+        color1={[0.45, 0.2, 0.85]}
+        color2={[0.25, 0.1, 0.55]}
+        speed={0.5}
+        intensity={1.4}
+      />
+      
       {/* Header */}
-      <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-white/10 bg-black/20 backdrop-blur-md sticky top-0 z-50 relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
@@ -121,18 +131,10 @@ const Webinars = () => {
         </div>
       </header>
 
-      {/* Hero with Liquid Gradient Background */}
-      <section className="relative min-h-[400px] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <LiquidGradientBackground 
-          className="absolute inset-0 -z-10 w-full h-full" 
-          color1={[0.506, 0.553, 0.969]} // Purple/accent matching your theme
-          color2={[0.129, 0.137, 0.255]} // Dark blue
-          speed={0.8}
-          intensity={1.6}
-        />
-        
+      {/* Hero */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-4xl text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
             <Video className="w-4 h-4 text-accent" strokeWidth={1.5} />
             <span className="text-sm text-accent font-medium">Webinars NEXT</span>
           </div>
@@ -146,10 +148,10 @@ const Webinars = () => {
       </section>
 
       {/* Webinars Grid */}
-      <section className="pt-0 pb-24 px-4 sm:px-6 lg:px-8">
+      <section className="pt-0 pb-24 px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="container mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {webinars.map(webinar => <div key={webinar.id} className="group relative rounded-2xl bg-card border border-border p-6 hover:border-accent/50 transition-all duration-300">
+            {webinars.map(webinar => <div key={webinar.id} className="group relative rounded-2xl bg-black/30 backdrop-blur-sm border border-white/10 p-6 hover:border-accent/50 transition-all duration-300">
                 {/* Status badge */}
                 <div className="absolute top-4 right-4">
                   
