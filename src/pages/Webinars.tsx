@@ -12,8 +12,8 @@ const webinars = [{
   date: "10 de marzo / 2026",
   duration: "60 min",
   attendees: "100+",
-  status: "upcoming",
-  recordingUrl: ""
+  status: "recorded",
+  recordingUrl: "https://us06web.zoom.us/rec/share/FsN-a0c-LEWy3wPrSyp9xdAc5yjjI2HGfc_-WCcMPPJv3e-6vqlFOhIAXGNdXEeW.fkjSYeHdzzv07GNn"
 }, {
   id: 1,
   title: "101 Notion",
