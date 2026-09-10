@@ -31,7 +31,7 @@ export const Hero3D = () => {
               
               <div className="flex flex-col gap-4">
                 <Button size="lg" variant="hero" className="text-lg w-full sm:w-auto" asChild>
-                  <a href="https://form.typeform.com/to/CEZ0xq1V?utm_source=websitenext" target="_blank" rel="noopener noreferrer">
+                  <a href="https://form.typeform.com/to/CEZ0xq1V?utm_source=cta9sept" target="_blank" rel="noopener noreferrer">
                     Aplica ahora
                   </a>
                 </Button>
