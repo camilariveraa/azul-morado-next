@@ -135,6 +135,8 @@ export const RobotViewer = ({ className }: { className?: string }) => {
         alt="Bit, el robot de Next, saludando"
         width={960}
         height={1200}
+        {...{ fetchpriority: "high" }}
+        decoding="async"
         className={cn(
           "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
           ready ? "opacity-0" : "opacity-100",
