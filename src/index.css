@@ -63,6 +63,37 @@ All colors MUST be HSL.
   }
 }
 
+/* Tema claro acotado a la landing del Bootcamp (/bootcamp) */
+@layer base {
+  .theme-bootcamp {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 247 76% 70%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 211 100% 64%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 98%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 247 76% 70%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 0% / 0.08;
+    --input: 0 0% 0% / 0.08;
+    --ring: 247 76% 70%;
+    --radius: 0.75rem;
+
+    /* Superficie oscura para el momento de marca */
+    --stage: 0 0% 0%;
+    --stage-foreground: 0 0% 98%;
+    /* Degradado de marca: Malva → Lavanda → Cielo */
+    --gradient-next: linear-gradient(90deg, hsl(288 63% 58%) 0%, hsl(247 76% 70%) 50%, hsl(213 100% 64%) 100%);
+    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.01), 0 2px 6px hsl(0 0% 0% / 0.02), 0 4px 16px hsl(0 0% 0% / 0.04);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

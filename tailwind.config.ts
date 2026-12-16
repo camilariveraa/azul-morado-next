@@ -47,6 +47,10 @@ export default {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+        stage: {
+          DEFAULT: "hsl(var(--stage))",
+          foreground: "hsl(var(--stage-foreground))",
+        },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
@@ -55,10 +59,12 @@ export default {
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
         'gradient-hero': 'var(--gradient-hero)',
+        'gradient-next': 'var(--gradient-next)',
       },
       boxShadow: {
         'glow-purple': 'var(--glow-purple)',
         'glow-blue': 'var(--glow-blue)',
+        'card-soft': 'var(--shadow-card)',
       },
       borderRadius: {
         lg: "var(--radius)",
