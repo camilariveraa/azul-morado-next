@@ -8,23 +8,31 @@ import {
 const faqs = [
   {
     question: "¿Necesito experiencia previa en programación?",
-    answer: "No, NEXT está diseñado para todos los niveles. Te enseñaremos desde cero usando herramientas no-code e IA que facilitan el proceso de creación.",
+    answer: "No necesitan saber programar: muchos llegaron sin saber.",
   },
   {
     question: "¿Cuál es el costo del programa?",
-    answer: "El programa tiene un costo accesible con opciones de becas disponibles para estudiantes destacados. Puedes reservar tu cupo con un pago inicial de 200 USD. Contáctanos para más información sobre planes de pago.",
+    answer: "USD 800 si reservas hasta el 31 de diciembre de 2026: ahorras USD 400. USD 1.200 desde el 1 de enero de 2027. Reserva con USD 500. Hay un 10 % de descuento para el segundo hijo.",
   },
   {
     question: "¿El programa es 100% virtual?",
-    answer: "Sí, NEXT es completamente virtual para que puedas participar desde cualquier parte de Latinoamérica. Las sesiones son en vivo con grabaciones disponibles.",
+    answer: "Sí. Next Fellowship 2027 son 6 semanas 100 % virtuales, con clases en vivo lunes, miércoles y jueves de 6:00 a 7:00 p. m. (hora Colombia), de 1 hora cada una.",
   },
   {
     question: "¿Qué pasa si no puedo asistir a todas las sesiones?",
-    answer: "Todas las sesiones quedan grabadas y disponibles. Sin embargo, recomendamos asistir en vivo para aprovechar al máximo la interacción con mentores y compañeros.",
+    answer: "La clase queda grabada en Nemo, la plataforma de Next, donde también están las entregas y el avance. Entre clases trabajan a su ritmo.",
   },
   {
     question: "¿Recibiré un certificado al finalizar?",
-    answer: "Sí, al completar el programa recibirás un certificado de finalización de NEXT que podrás agregar a tu portafolio y LinkedIn.",
+    answer: "Sí. El programa incluye una presentación final con datos reales y certificado.",
+  },
+  {
+    question: "¿Hay clase los días festivos?",
+    answer: "Sí, hay clase aunque sea festivo: el programa es internacional.",
+  },
+  {
+    question: "¿Cómo vemos el avance los papás?",
+    answer: "Los papás ven el avance desde la plataforma del estudiante.",
   },
 ];
 
@@ -37,7 +45,7 @@ export const FAQ = () => {
             Preguntas <span className="text-accent">frecuentes</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Todo lo que necesitas saber sobre NEXT
+            Todo lo que necesitas saber sobre Next Fellowship 2027
           </p>
         </div>
         

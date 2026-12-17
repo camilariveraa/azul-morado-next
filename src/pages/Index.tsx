@@ -3,7 +3,7 @@ import { WhatIsNext } from "@/components/WhatIsNext";
 import { Journey } from "@/components/Journey";
 import { Mentors } from "@/components/Mentors";
 import { FAQ } from "@/components/FAQ";
-import { Webinars } from "@/components/Webinars";
+import { FellowshipContent } from "@/components/FellowshipContent";
 import { Footer } from "@/components/Footer";
 import { DockDemo } from "@/components/DockDemo";
 
@@ -29,7 +29,7 @@ const Index = () => {
       <WhatIsNext />
       <Journey />
       <Mentors />
-      <Webinars />
+      <FellowshipContent />
       <FAQ />
       <Footer />
     </div>

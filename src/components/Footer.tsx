@@ -6,20 +6,20 @@ export const Footer = () => {
         {/* CTA Section */}
         <div className="max-w-4xl mx-auto text-center space-y-8 mb-8">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight">
-            ¿Listo para construir{" "}
+            Next{" "}
             <span className="bg-gradient-primary bg-clip-text text-transparent">
-              tu MVP
-            </span>?
+              Fellowship 2027
+            </span>
           </h2>
           
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Únete a la próxima generación de emprendedores tecnológicos de LATAM
+            6 semanas para que tu hijo cree un negocio con agentes de IA.
           </p>
           
           <div className="flex flex-col gap-4 items-center">
             <Button size="lg" variant="hero" className="text-lg" asChild>
               <a href="https://form.typeform.com/to/CEZ0xq1V?utm_source=cta9sept" target="_blank" rel="noopener noreferrer">
-                Aplica ahora →
+                Reserva el cupo de tu hijo
               </a>
             </Button>
             <a href="https://cal.com/samuel-giraldo-wei1ct/reunion-de-20-minutos-next" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent text-sm transition-colors">
@@ -50,7 +50,7 @@ export const Footer = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground">
-                La próxima generación de LATAM
+                IA y emprendimiento para jóvenes de 13 a 18 años
               </p>
             </div>
             
@@ -72,7 +72,7 @@ export const Footer = () => {
           
           {/* Copyright */}
           <div className="text-center mt-12 text-sm text-muted-foreground">
-            <p>© 2025 NEXT. Todos los derechos reservados.</p>
+            <p>© NEXT. Todos los derechos reservados.</p>
             <div className="flex justify-center gap-6 mt-2">
               <a href="#" className="hover:text-accent transition-colors">
                 Política de privacidad

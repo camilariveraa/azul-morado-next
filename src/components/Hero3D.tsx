@@ -25,14 +25,17 @@ export const Hero3D = () => {
                 </h1>
                 
                 <p className="text-base sm:text-lg text-muted-foreground">
-                  Programa intensivo de 8 semanas en IA y Emprendimiento para jóvenes de 13 a 18 años.
+                  Next Fellowship 2027: 6 semanas 100 % virtuales en IA y emprendimiento para jóvenes de 13 a 18 años. Cada uno crea un negocio desde cero y lo maneja con agentes de IA.
+                </p>
+                <p className="text-sm sm:text-base text-accent">
+                  Próxima cohorte: lunes 1 de febrero de 2027 · Inscripciones abiertas
                 </p>
               </div>
               
               <div className="flex flex-col gap-4">
                 <Button size="lg" variant="hero" className="text-lg w-full sm:w-auto" asChild>
                   <a href="https://form.typeform.com/to/CEZ0xq1V?utm_source=cta9sept" target="_blank" rel="noopener noreferrer">
-                    Aplica ahora
+                    Reserva el cupo de tu hijo
                   </a>
                 </Button>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -48,20 +51,17 @@ export const Hero3D = () => {
               {/* Stats or badges */}
               <div className="flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8">
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-accent">8</div>
-                  <div className="text-sm text-muted-foreground">Semanas</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">6 semanas</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-accent">100%</div>
-                  <div className="text-sm text-muted-foreground">Virtual</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">100 % virtual</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-accent">LATAM</div>
-                  <div className="text-sm text-muted-foreground">Pan-regional</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">En vivo y grabado</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-accent">2 becas</div>
-                  <div className="text-sm text-muted-foreground">Por cada pago</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-accent">+1.300</div>
+                  <div className="text-sm text-muted-foreground">jóvenes ya pasaron por Next</div>
                 </div>
               </div>
             </div>
